@@ -7,7 +7,7 @@ import { startStaticServer } from "./static-server.mjs";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "..");
 const styleId = process.argv[2] || "01-chromatic-motion";
-const demoDir = path.join(repoRoot, "demos", styleId);
+const demoDir = styleId === "showcase" ? repoRoot : path.join(repoRoot, "demos", styleId);
 const mediaDir = path.join(repoRoot, "assets", "media", styleId);
 
 fs.mkdirSync(mediaDir, { recursive: true });
@@ -31,7 +31,14 @@ try {
     page.on("pageerror", (err) => errors.push(`${name}: ${err.message}`));
 
     await page.goto(url, { waitUntil: "networkidle" });
-    await page.evaluate(() => document.fonts?.ready);
+    await page.evaluate(async () => {
+      await document.fonts?.ready;
+      await Promise.all(
+        Array.from(document.images).map((img) =>
+          img.complete ? img.decode?.().catch(() => {}) : new Promise((r) => { img.onload = img.onerror = r; })
+        )
+      );
+    });
     await page.waitForTimeout(850);
 
     const metrics = await page.evaluate(() => {

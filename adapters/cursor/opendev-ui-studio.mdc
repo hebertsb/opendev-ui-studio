@@ -1,5 +1,5 @@
 ---
-description: OpenDev UI Studio — Sistema de diseño frontend Chromatic Motion sin clichés de IA, interactividad 3D/Canvas real y verificación PC + Móvil.
+description: OpenDev UI Studio v2.0.0 — Suite de 12 estilos frontend (6 Webs + 6 Dashboards) + client-brand-adapter sin clichés de IA, interactividad real y verificación PC + Móvil.
 globs:
   - "**/*.html"
   - "**/*.css"
@@ -13,30 +13,24 @@ globs:
 alwaysApply: true
 ---
 
-# OpenDev UI Studio — Reglas de Diseño Frontend (Estilo #1: Chromatic Motion)
+# OpenDev UI Studio v2.0.0 — Reglas Multi-Estilo de Diseño Frontend
 
-Aplica estas directrices siempre que diseñes o rediseñes una interfaz web, landing page, portafolio o dashboard (salvo que el usuario pida un estilo minimalista monocromático cerrado):
+Aplica estas directrices al diseñar o rediseñar cualquier web, landing page, portafolio o dashboard:
 
-## 1. Cero Clichés de IA
-- Nunca uses por defecto un fondo negro/azul marino vacío con una columna angosta centrada (`max-width: 780px`).
-- Nunca uses emojis como íconos de UI; usa SVG vectoriales geométricos con `stroke-width: 2.2` y `stroke-linecap: round`.
-- Evita botones con texto partido en 2 líneas (`white-space: nowrap`) y etiquetas ALL-CAPS repetitivas.
+## 1. Catálogo de 12 Estilos + Adaptador de Marca
+- **6 Webs & Landings:** `#01 Chromatic Motion`, `#02 Corporate Precision`, `#03 Luxury Editorial`, `#04 Thematic Realism (2027)`, `#05 Kinetic Sport`, `#06 Playful Animated Studio`.
+- **6 Dashboards:** `#07 Fintech & Cash Flow`, `#08 Sales CRM Solar`, `#09 AI & DevOps Command`, `#10 Retail / Bakery / POS`, `#11 Logistics & Order Tracking`, `#12 Interactive Software Sandbox`.
+- **Cliente real:** adapta cualquiera de los 12 estilos con `client-brand-adapter` derivando paleta WCAG AA, tipografía y copy 100% propio del cliente.
 
-## 2. Espacios Vivos y Paletas Combinadas
-- Layout full-width adaptativo (`max-width: 1380px–1460px` en escritorio, fluido a `393px` en móvil).
-- Lienzos luminosos con auroras suaves (`aurora-pearl`, `solar-citrus`, `ocean-prism`, `mint-studio`, `berry-pop`) + selector rápido para `obsidian-neon` armonizado con `color-mix()`.
-- Sincroniza `--active-accent`, `--active-gradient` y `--active-soft` en `:root` según el elemento activo.
-- Tipografía con carácter: `Bricolage Grotesque` (display), `Plus Jakarta Sans` (cuerpo) y `JetBrains Mono` (datos/badges).
+## 2. Cero Clichés de IA y Contraste Impecable
+- Nunca entregues columnas angostas (`max-width: 780px`) sobre fondo negro vacío ni uses emojis como íconos de interfaz (usa SVGs geométricos limpios).
+- Usa layout full-width (`max-width: 1440px` en escritorio, fluido a `393px` móvil), botones sin partir (`white-space: nowrap`) y KPIs alineados en una misma línea base.
+- Evita `transition: background-color` en `body` al cambiar Día/Noche para lograr un cambio atómico sin parpadeos.
 
-## 3. Interactividad Real (Agnóstica al Framework)
-Incluye al menos 1–2 piezas memorables adaptadas al framework activo (React/Next.js `'use client'`, Vue/Nuxt, Angular `runOutsideAngular`, Astro, Svelte o HTML Vanilla):
-- Carrusel Esférico 3D arrastrable con inercia y `mask-image` suave en bordes.
-- Dock de filtros con cápsula elástica (`cubic-bezier(0.22, 1.25, 0.36, 1)`) y cuerda SVG vibrante.
-- Láminas horizontales expansibles en escritorio que pasan a acordeón vertical en móvil (`<= 820px`).
-- Canvas interactivos a 60fps (`devicePixelRatio <= 2`): Campo Magnético de Flechas, Constelación de Nodos con repulsión o Isotipo 3D arrastrable.
-- Botones magnéticos con barrido `.btn-sheen` y tarjetas con micro-tilt 3D.
-- Respeta siempre `@media (prefers-reduced-motion: reduce)` y limpia `requestAnimationFrame` al desmontar.
+## 3. Interactividad Real, Rendimiento y Seguridad
+- Incluye al menos 1–2 piezas interactivas reales (Esfera 3D, Dock SVG, Radar Canvas, Mapa GPS calle por calle, Flujo por nodos SVG, Odometer, Kanban o `flyToCart`).
+- Limita Canvas a `devicePixelRatio <= 2`, pausa fuera de pantalla con `IntersectionObserver`, asegura el primer frame con `ResizeObserver` y respeta `prefers-reduced-motion`.
+- Sanitiza siempre entradas de usuario (`textContent` o escape HTML) evitando XSS.
 
-## 4. Verificación Visual Antes de Entregar
-- Agrega fallback de 500ms a cualquier animación de reveal para que nada quede en `opacity: 0`.
-- Verifica Escritorio (`1440×900`) y Móvil (`393×852`) asegurando cero `pageerror`, cero desborde horizontal y textos íntegros.
+## 4. Verificación Visual Obligatoria
+- Captura y revisa Escritorio (`1440×900`) y Móvil (`393×852`) verificando `pageerror = []`, `overflowX = 0px` y carga íntegra de imágenes antes de entregar.

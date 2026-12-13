@@ -12,7 +12,25 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/Licencia-MIT-2563EB?style=for-the-badge" alt="Licencia MIT" /></a>
   <img src="https://img.shields.io/badge/Agentes-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20Windsurf-059669?style=for-the-badge" alt="Multi-Agente" />
   <img src="https://img.shields.io/badge/Frameworks-React%20%7C%20Next%20%7C%20Vue%20%7C%20Angular%20%7C%20Astro%20%7C%20HTML-7C3AED?style=for-the-badge" alt="Multi-Framework" />
-  <img src="https://img.shields.io/badge/Estilos%20Disponibles-12%20%2F%2012%20(v1.11.0)-6D28D9?style=for-the-badge" alt="Estilos Disponibles 12 de 12" />
+  <img src="https://img.shields.io/badge/Lanzamiento-v2.0.0%20%C2%B7%2012%20Estilos%20%2B%20Brand%20Adapter-2563EB?style=for-the-badge" alt="Lanzamiento v2.0.0" />
+</p>
+
+---
+
+## Galería Showcase Interactiva (`v2.0.0` — Fase 5)
+
+Explora los **12 estilos en vivo** desde la vitrina interactiva ([`index.html`](index.html)) con reproducción automática de videos en hover, visor Escritorio / Móvil (`393px`), dock elástico de filtros y generador **`client-brand-adapter`**:
+
+<p align="center">
+  <img src="assets/media/showcase/demo-preview.gif" alt="Galería Showcase Interactiva de OpenDev UI Studio v2.0.0" width="100%" />
+</p>
+
+<p align="center">
+  <a href="https://hebertsb.github.io/opendev-ui-studio/"><strong>Abrir Galería en Vivo (GitHub Pages)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="assets/media/showcase/demo.mp4"><strong>Video HD Showcase (MP4)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="skills/client-brand-adapter/SKILL.md"><strong>Skill client-brand-adapter</strong></a> &nbsp;&middot;&nbsp;
+  <a href="assets/media/showcase/preview-desktop.png"><strong>Captura 1440px</strong></a> &nbsp;&middot;&nbsp;
+  <a href="assets/media/showcase/preview-mobile.png"><strong>Captura 393px</strong></a>
 </p>
 
 ---
@@ -331,7 +349,8 @@ Definido de forma estructurada en [`catalog.json`](catalog.json) y [`PLAN_MAESTR
 | **10** | **Retail / Bakery / POS** | Dashboard | **Disponible (v1.9.0 + Demo Viva + Video)** |
 | **11** | **Logistics & Order Tracking** | Dashboard | **Disponible (v1.10.0 + Demo Viva + Video)** |
 | **12** | **Interactive Software Sandbox** | Dashboard | **Disponible (v1.11.0 + Demo Viva + Video)** |
-| **+** | **`client-brand-adapter`** | Adaptador de Marca | Fase 4 — Próximamente |
+| **+** | **`client-brand-adapter`** | Adaptador de Marca | **Disponible (v2.0.0 · Fase 4)** |
+| **+** | **Galería Showcase Interactiva** | Vitrina Web | **Disponible (v2.0.0 · Fase 5 · `index.html`)** |
 
 ---
 
@@ -402,6 +421,10 @@ npm run record:11
 # Estilo #12: Interactive Software Sandbox
 npm run verify:12
 npm run record:12
+
+# Galería Showcase Interactiva (v2.0.0)
+npm run verify:showcase
+npm run record:showcase
 ```
 
 ---
@@ -410,17 +433,16 @@ npm run record:12
 
 ```text
 opendev-ui-studio/
-├── plugin.json                  # Manifiesto oficial Antigravity
-├── catalog.json                 # Registro estructurado de los 10 estilos
+├── index.html                   # Galería Showcase Interactiva (12 estilos + Brand Adapter)
+├── showcase/                    # CSS y JS seguro (CSP + sanitización) de la vitrina
+├── plugin.json                  # Manifiesto oficial Antigravity (v2.0.0)
+├── catalog.json                 # Registro estructurado de los 12 estilos + adaptador
 ├── install.ps1 / install.sh     # Instaladores universales multi-agente
 ├── rules/AGENTS.md              # Reglas permanentes de diseño frontend
-├── skills/
-│   └── chromatic-motion-frontend/
-│       ├── SKILL.md
-│       └── references/          # Paletas, 3D/Dock/Láminas, Canvas y Multi-Framework
-├── adapters/                    # Plantillas para Claude Code, Codex, Cursor y Windsurf
-├── demos/01-chromatic-motion/   # Demo interactiva viva autocontenida
-├── assets/media/                # Videos MP4/WebM, GIF y capturas verificadas
+├── skills/                      # 13 skills (12 estilos maestros + client-brand-adapter)
+├── adapters/                    # Plantillas v2.0.0 para Claude Code, Codex, Cursor y Windsurf
+├── demos/                       # 12 demos interactivas vivas 100% autocontenidas
+├── assets/media/                # Videos MP4/WebM, GIFs, portadas y capturas PC/Móvil
 └── scripts/                     # Verificación visual + grabador Playwright/FFmpeg
 ```
 

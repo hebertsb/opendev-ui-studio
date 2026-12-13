@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "suite": "OpenDev UI Studio",
-  "version": "1.11.0",
+  "version": "2.0.0",
   "repository": "https://github.com/hebertsb/opendev-ui-studio",
   "agents": [
     { "id": "antigravity", "name": "Antigravity", "target": "~/.gemini/config/plugins/opendev-ui-studio" },
@@ -316,8 +316,15 @@
   ],
   "brandAdapter": {
     "id": "client-brand-adapter",
-    "status": "planned",
+    "status": "available",
     "phase": 4,
-    "description": "Adapta cualquiera de los 12 estilos al rubro, logo y paleta de un cliente real."
+    "skill": "skills/client-brand-adapter",
+    "description": "Adapta cualquiera de los 12 estilos al rubro, logo, tipografía y paleta WCAG AA de un cliente real."
+  },
+  "showcase": {
+    "status": "available",
+    "phase": 5,
+    "entry": "index.html",
+    "url": "https://hebertsb.github.io/opendev-ui-studio/"
   }
 }

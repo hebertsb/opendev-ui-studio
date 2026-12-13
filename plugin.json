@@ -1,8 +1,8 @@
 {
   "name": "opendev-ui-studio",
   "displayName": "OpenDev UI Studio",
-  "version": "1.11.0",
-  "description": "Suite Open Source multi-agente y multi-estilo con los 12 estilos completos (6 Webs & Landings + 6 Dashboards interactivos), movimiento real, cero clichés de IA y demos verificadas en PC y móvil.",
+  "version": "2.0.0",
+  "description": "Suite Open Source multi-agente y multi-estilo con los 12 estilos completos (6 Webs & Landings + 6 Dashboards), adaptador de marca de cliente (client-brand-adapter) y Galería Showcase Interactiva con videos en vivo.",
   "logo": "assets/logo.svg",
   "author": "OpenDev.lab (@hebertsb)",
   "license": "MIT",

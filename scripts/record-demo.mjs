@@ -9,7 +9,7 @@ import { startStaticServer } from "./static-server.mjs";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "..");
 const styleId = process.argv[2] || "01-chromatic-motion";
-const demoDir = path.join(repoRoot, "demos", styleId);
+const demoDir = styleId === "showcase" ? repoRoot : path.join(repoRoot, "demos", styleId);
 const mediaDir = path.join(repoRoot, "assets", "media", styleId);
 const tmpDir = path.join(__dirname, ".tmp-recordings");
 
@@ -847,6 +847,56 @@ async function choreographInteractiveSandbox(page) {
   await page.waitForTimeout(540);
 }
 
+async function choreographShowcase(page) {
+  // Acto 1: Cambiar video destacado en el reproductor Cinema (04 Thematic -> 11 Logistics GPS)
+  await page.waitForTimeout(450);
+  for (const idx of [4, 11]) {
+    const pill = await centerOf(page, `.c-pill:nth-child(${idx})`);
+    await page.mouse.move(pill.x, pill.y, { steps: 7 });
+    await page.mouse.click(pill.x, pill.y);
+    await page.waitForTimeout(680);
+  }
+
+  // Acto 2: Bajar a la Galería de 12 Estilos y probar el Dock elástico (Dashboards -> Todos)
+  await smoothScrollTo(page, await sectionScrollY(page, "galeria", 92), 540);
+  await page.waitForTimeout(260);
+  for (const cat of ["dashboard", "all"]) {
+    const btn = await centerOf(page, `.dock-btn[data-cat="${cat}"]`);
+    await page.mouse.move(btn.x, btn.y, { steps: 7 });
+    await page.mouse.click(btn.x, btn.y);
+    await page.waitForTimeout(580);
+  }
+
+  // Acto 3: Hover sobre una tarjeta para disparar su video HD en vivo
+  const firstCard = await centerOf(page, `.style-card[data-style-id="01-chromatic-motion"]`);
+  await page.mouse.move(firstCard.x, firstCard.y, { steps: 8 });
+  await page.waitForTimeout(760);
+
+  // Acto 4: Bajar al generador Client Brand Adapter -> cambiar color de marca
+  await smoothScrollTo(page, await sectionScrollY(page, "adaptador", 92), 560);
+  await page.waitForTimeout(260);
+  const sw = await centerOf(page, `.swatch-btn[data-hex="#059669"]`);
+  await page.mouse.move(sw.x, sw.y, { steps: 7 });
+  await page.mouse.click(sw.x, sw.y);
+  await page.waitForTimeout(580);
+
+  // Acto 5: Subir al Hero, probar Modo Noche y volver a Día para loop limpio
+  await smoothScrollTo(page, 0, 560);
+  const themeBtn = await centerOf(page, "#themeToggleBtn");
+  await page.mouse.move(themeBtn.x, themeBtn.y, { steps: 7 });
+  await page.mouse.click(themeBtn.x, themeBtn.y);
+  await page.waitForTimeout(850);
+
+  const p1 = await centerOf(page, `.c-pill:nth-child(1)`);
+  await page.mouse.move(p1.x, p1.y, { steps: 6 });
+  await page.mouse.click(p1.x, p1.y);
+  const themeBack = await centerOf(page, "#themeToggleBtn");
+  await page.mouse.move(themeBack.x, themeBack.y, { steps: 6 });
+  await page.mouse.click(themeBack.x, themeBack.y);
+  await page.mouse.move(640, 320, { steps: 10 });
+  await page.waitForTimeout(500);
+}
+
 const CHOREOGRAPHIES = {
   "01-chromatic-motion": choreographChromaticMotion,
   "02-corporate-precision": choreographCorporatePrecision,
@@ -860,6 +910,7 @@ const CHOREOGRAPHIES = {
   "10-retail-pos-warm": choreographRetailPosWarm,
   "11-logistics-order-tracking": choreographLogisticsTracking,
   "12-interactive-software-sandbox": choreographInteractiveSandbox,
+  "showcase": choreographShowcase,
 };
 
 const runChoreography = CHOREOGRAPHIES[styleId];

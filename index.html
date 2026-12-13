@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; frame-src 'self'; connect-src 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>OpenDev UI Studio v2.0.0 — 12 Estilos Maestros de Diseño Frontend</title>
+  <meta name="description" content="Galería interactiva oficial de OpenDev UI Studio v2.0.0: 12 estilos frontend verificados (6 Webs &amp; Landings + 6 Dashboards), client-brand-adapter y soporte multi-agente (Antigravity, Claude Code, Codex, Cursor y Windsurf)." />
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./showcase/styles.css" />
+</head>
+<body>
+  <div class="aurora-bg" aria-hidden="true"></div>
+
+  <div class="shell">
+    <!-- NAVEGACIÓN PRINCIPAL -->
+    <header class="topbar">
+      <a href="#top" class="brand" aria-label="OpenDev UI Studio Inicio">
+        <img src="./assets/logo.svg" alt="" width="34" height="34" />
+        <div>
+          <strong class="brand__name">OpenDev UI Studio</strong>
+          <span class="brand__sub">SUITE OPEN SOURCE · v2.0.0</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Secciones principales">
+        <a href="#galeria">12 Estilos</a>
+        <a href="#adaptador">Adaptador de Marca</a>
+        <a href="#instalar">Instalación</a>
+      </nav>
+
+      <div class="topbar__actions">
+        <a href="https://github.com/hebertsb/opendev-ui-studio" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.86.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.35 9.35 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button type="button" class="theme-btn" id="themeToggleBtn" aria-label="Alternar tema Día y Noche">
+          <svg id="iconMoon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg id="iconSun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2M20 12h2m-15.66 5.66-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <span id="themeLabel">Noche</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- HERO SHOWCASE + REPRODUCTOR CINEMA EN VIVO -->
+    <section class="hero" id="top">
+      <div class="hero__copy">
+        <div class="hero__badges">
+          <span class="pill-accent">v2.0.0 · 12 / 12 ESTILOS COMPLETOS</span>
+          <span class="pill-ok">MIT OPEN SOURCE</span>
+        </div>
+
+        <h1>12 Estilos Maestros.<br /><span class="grad-text">Cero Clichés de IA.</span></h1>
+
+        <p class="hero__lead">
+          Suite multi-agente para <strong>Antigravity, Claude Code, Codex CLI, Cursor y Windsurf</strong>.
+          Genera landing pages y dashboards con física real, mapas GPS, nodos SVG animados y verificación visual obligatoria en PC y móvil.
+        </p>
+
+        <div class="install-box" id="instalar">
+          <div class="install-tabs" role="tablist" aria-label="Sistema operativo">
+            <button type="button" class="os-btn is-active" data-os="win" role="tab" aria-selected="true">Windows (PowerShell)</button>
+            <button type="button" class="os-btn" data-os="unix" role="tab" aria-selected="false">macOS / Linux (Bash)</button>
+          </div>
+          <div class="install-row">
+            <code id="heroInstallCmd">irm https://raw.githubusercontent.com/hebertsb/opendev-ui-studio/main/install.ps1 | iex</code>
+            <button type="button" class="btn btn--primary btn--sm" id="heroCopyBtn">Copiar</button>
+          </div>
+        </div>
+
+        <div class="hero__stats">
+          <div class="stat-chip"><strong>12</strong><span>Estilos + Videos</span></div>
+          <div class="stat-chip"><strong>5</strong><span>Agentes IA</span></div>
+          <div class="stat-chip"><strong>7</strong><span>Frameworks</span></div>
+          <div class="stat-chip"><strong>+1</strong><span>Brand Adapter</span></div>
+        </div>
+      </div>
+
+      <!-- VISOR DESTACADO EN VIVO -->
+      <div class="hero__cinema">
+        <div class="cinema-frame">
+          <div class="cinema-bar">
+            <div class="cinema-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="cinema-label" id="cinemaLabel">01 · Chromatic Motion</span>
+            <span class="pill-live">DEMO HD</span>
+          </div>
+
+          <div class="cinema-media">
+            <video id="heroVideo" autoplay muted loop playsinline poster="./assets/media/01-chromatic-motion/cover-blade.png">
+              <source src="./assets/media/01-chromatic-motion/demo.mp4" type="video/mp4" />
+            </video>
+          </div>
+
+          <div class="cinema-foot">
+            <div class="cinema-pills" id="cinemaPills" role="tablist" aria-label="Selector rápido de video destacado">
+              <!-- Botones 01..12 inyectados por app.js -->
+            </div>
+            <div class="cinema-actions">
+              <button type="button" class="btn btn--soft btn--sm" id="heroPreviewModalBtn">Vista interactiva</button>
+              <a href="./demos/01-chromatic-motion/index.html" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm" id="heroOpenDemoLink">Abrir demo ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOCK DE FILTROS ELÁSTICO + BUSCADOR -->
+    <section class="gallery-section" id="galeria">
+      <div class="gallery-head">
+        <div>
+          <span class="eyebrow">VITRINA INTERACTIVA · PASA EL CURSOR PARA REPRODUCIR CADA VIDEO DEMO</span>
+          <h2>Explora los 12 Estilos Maestros</h2>
+        </div>
+
+        <div class="gallery-controls">
+          <div class="filter-dock" id="filterDock" role="tablist" aria-label="Filtrar categoría de estilos">
+            <span class="dock-indicator" id="dockIndicator" aria-hidden="true"></span>
+            <button type="button" class="dock-btn is-active" data-cat="all" role="tab" aria-selected="true">Todos (12)</button>
+            <button type="button" class="dock-btn" data-cat="web-landing" role="tab" aria-selected="false">Webs &amp; Landings (6)</button>
+            <button type="button" class="dock-btn" data-cat="dashboard" role="tab" aria-selected="false">Dashboards (6)</button>
+          </div>
+
+          <label class="search-field" aria-label="Buscar estilo">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="searchInput" placeholder="Buscar estilo, GPS, CRM, 3D..." maxlength="60" />
+          </label>
+        </div>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- 12 tarjetas generadas de forma segura por showcase/app.js -->
+      </div>
+    </section>
+
+    <!-- FASE 4 EN ACCIÓN: GENERADOR INTERACTIVO CLIENT-BRAND-ADAPTER -->
+    <section class="adapter-section" id="adaptador">
+      <div class="adapter-card">
+        <div class="adapter-left">
+          <span class="eyebrow">FASE 4 · SKILL CLIENT-BRAND-ADAPTER INCLUIDA EN v2.0.0</span>
+          <h2>Adapta cualquier estilo a tu cliente real en 10 segundos</h2>
+          <p>
+            Elige uno de los 12 arquetipos, define el nombre de la empresa y su color de marca.
+            Calculamos contraste WCAG AA y generamos el prompt exacto para que tu agente IA construya el proyecto listo para producción.
+          </p>
+
+          <div class="adapter-form">
+            <label class="field">
+              <span>Estilo base</span>
+              <select id="adapterStyleSelect"></select>
+            </label>
+
+            <label class="field">
+              <span>Nombre del cliente o producto</span>
+              <input type="text" id="adapterBrandName" value="Vértice Salud" maxlength="48" />
+            </label>
+
+            <div class="field-row">
+              <label class="field">
+                <span>Rubro / Objetivo</span>
+                <input type="text" id="adapterIndustry" value="Clínica digital y reservas" maxlength="64" />
+              </label>
+
+              <label class="field field--color">
+                <span>Color de marca</span>
+                <div class="color-wrap">
+                  <input type="color" id="adapterColor" value="#2563EB" />
+                  <span id="adapterColorHex">#2563EB</span>
+                </div>
+              </label>
+            </div>
+
+            <div class="swatch-row" role="group" aria-label="Colores rápidos de cliente">
+              <button type="button" class="swatch-btn" data-hex="#2563EB" style="background:#2563EB" aria-label="Azul Cobalto"></button>
+              <button type="button" class="swatch-btn" data-hex="#059669" style="background:#059669" aria-label="Verde Esmeralda"></button>
+              <button type="button" class="swatch-btn" data-hex="#EA580C" style="background:#EA580C" aria-label="Naranja Solar"></button>
+              <button type="button" class="swatch-btn" data-hex="#E11D48" style="background:#E11D48" aria-label="Carmesí"></button>
+              <button type="button" class="swatch-btn" data-hex="#6D28D9" style="background:#6D28D9" aria-label="Violeta"></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="adapter-right">
+          <div class="brand-preview-card" id="brandPreviewCard">
+            <div class="bp-top">
+              <span class="bp-dot" id="bpDot"></span>
+              <strong id="bpTitle">Vértice Salud</strong>
+              <span class="pill-ok" id="bpWcag">Contraste AA OK</span>
+            </div>
+            <span class="bp-sub" id="bpMeta">Base: #01 Chromatic Motion · Clínica digital y reservas</span>
+            <div class="bp-tokens" id="bpTokens"></div>
+          </div>
+
+          <div class="prompt-box">
+            <div class="prompt-head">
+              <span class="eyebrow">PROMPT LISTO PARA TU AGENTE IA</span>
+              <button type="button" class="btn btn--primary btn--sm" id="copyPromptBtn">Copiar prompt</button>
+            </div>
+            <pre id="generatedPrompt"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <strong>OpenDev UI Studio v2.0.0</strong>
+        <span>Publicado bajo licencia MIT por Hebert SB para OpenDev.lab · 100% datos sintéticos en todas las demos.</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/hebertsb/opendev-ui-studio" target="_blank" rel="noopener noreferrer">Repositorio GitHub</a>
+        <a href="./catalog.json" target="_blank" rel="noopener noreferrer">catalog.json</a>
+        <a href="./LICENSE" target="_blank" rel="noopener noreferrer">Licencia MIT</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL VISOR INTERACTIVO DE DEMO (ESCRITORIO / MÓVIL 393px) -->
+  <div class="modal-backdrop" id="demoModal" hidden>
+    <div class="demo-modal-card" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+      <div class="demo-modal-head">
+        <div>
+          <span class="eyebrow" id="demoModalCat">DEMO INTERACTIVA EN VIVO</span>
+          <h3 id="demoModalTitle">01 · Chromatic Motion</h3>
+        </div>
+
+        <div class="viewport-switch" role="group" aria-label="Simular viewport">
+          <button type="button" class="vp-btn is-active" data-vp="desktop">Escritorio</button>
+          <button type="button" class="vp-btn" data-vp="mobile">Móvil 393px</button>
+        </div>
+
+        <div class="demo-modal-actions">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--soft btn--sm" id="demoModalExternal">Pantalla completa ↗</a>
+          <button type="button" class="close-btn" id="closeDemoModal" aria-label="Cerrar vista previa">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="demo-stage" id="demoStage">
+        <iframe id="demoIframe" title="Vista previa interactiva de OpenDev UI Studio" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./showcase/app.js"></script>
+</body>
+</html>

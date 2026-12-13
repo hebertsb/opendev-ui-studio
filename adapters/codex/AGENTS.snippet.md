@@ -1,10 +1,10 @@
 <!-- OPENDEV-UI-STUDIO:START -->
-## OpenDev UI Studio — Reglas Permanentes de Diseño Frontend
+## OpenDev UI Studio v2.0.0 — Reglas Permanentes Multi-Estilo (12 Estilos + Client Brand Adapter)
 
-Aplica la skill `chromatic-motion-frontend` (instalada en `~/.codex/skills/chromatic-motion-frontend/`) en cualquier proyecto web, landing page, portafolio o dashboard (React, Next.js, Vue, Angular, Astro, Svelte o HTML Vanilla):
+Usa las skills instaladas en `~/.codex/skills/` en cualquier proyecto frontend (React, Next.js, Vue, Angular, Astro, Svelte, Tailwind o HTML Vanilla):
 
-- **Cero clichés de IA:** Evita columnas angostas centradas sobre fondo negro plano, tarjetas grises idénticas y emojis como íconos (usa siempre SVGs geométricos limpios).
-- **Espacios vivos y adaptativos:** Full-width real (`max-width: 1380px–1460px` en escritorio, limpio en `393px` móvil), tipografía editorial (`Bricolage Grotesque` + `Plus Jakarta Sans` + `JetBrains Mono`) y 6 ambientes globales (`aurora-pearl` hasta `obsidian-neon`) con sincronización cromática en vivo.
-- **Movimiento con física real:** Carrusel Esférico 3D, Dock Elástico con cuerda SVG, Láminas Expansibles, Campo Magnético de Flechas, Constelación Orbital, Botones Magnéticos y Micro-Tilt 3D con soporte `prefers-reduced-motion`.
-- **Verificación visual obligatoria:** Verifica visualmente en `1440×900` y `393×852` con cero errores en consola antes de entregar.
+- **Catálogo de 12 Estilos + Adaptador:** 6 Webs & Landings (`chromatic-motion-frontend`, `corporate-precision-frontend`, `luxury-editorial-frontend`, `thematic-realism-frontend`, `kinetic-sport-frontend`, `playful-animated-studio`), 6 Dashboards (`fintech-cashflow-dashboard`, `sales-crm-solar`, `ai-devops-command`, `retail-pos-warm`, `logistics-order-tracking`, `interactive-software-sandbox`) y `client-brand-adapter` para clientes reales.
+- **Cero clichés de IA:** Evita columnas angostas sobre fondo oscuro vacío, tarjetas grises idénticas y emojis como íconos (usa siempre SVGs vectoriales limpios).
+- **Full-width adaptativo y cambio de tema sin parpadeo:** `max-width: 1440px` en escritorio, limpio en `393px` móvil, contraste WCAG AA y soporte Día/Noche atómico.
+- **Interactividad real y seguridad:** Piezas 3D/Canvas/SVG eficientes (`DPR <= 2`, `prefers-reduced-motion`), sanitización XSS de entradas dinámicas y verificación visual obligatoria en `1440×900` y `393×852` con `pageerror = []`.
 <!-- OPENDEV-UI-STUDIO:END -->
