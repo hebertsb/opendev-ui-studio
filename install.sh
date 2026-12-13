@@ -174,7 +174,7 @@ else
 fi
 
 echo ""
-info "OpenDev UI Studio v1.2.0 — Estilos #1 Chromatic Motion, #2 Corporate Precision y #3 Luxury Editorial"
+info "OpenDev UI Studio v1.3.0 — 4 Estilos Disponibles (Catálogo de 12)"
 info "Agentes seleccionados: ${SELECTED[*]}"
 info "Directorio de proyecto: $PROJECT_DIR"
 [[ "$DRY_RUN" -eq 1 ]] && warn "Modo DryRun activo (no se modificarán archivos)."
@@ -207,7 +207,7 @@ for raw_agent in "${SELECTED[@]}"; do
       plugin_dest="$HOME/.claude/plugins/opendev-ui-studio"
       claude_md="$PROJECT_DIR/CLAUDE.md"
       if [[ "$UNINSTALL" -eq 1 ]]; then
-        for s in chromatic-motion-frontend corporate-precision-frontend luxury-editorial-frontend; do
+        for s in chromatic-motion-frontend corporate-precision-frontend luxury-editorial-frontend thematic-realism-frontend; do
           p="$skills_base/$s"
           if [[ -d "$p" ]]; then
             if [[ "$DRY_RUN" -eq 1 ]]; then ok "(DryRun) Eliminar $p"
@@ -234,7 +234,7 @@ for raw_agent in "${SELECTED[@]}"; do
       skills_base="$HOME/.codex/skills"
       agents_md="$PROJECT_DIR/AGENTS.md"
       if [[ "$UNINSTALL" -eq 1 ]]; then
-        for s in chromatic-motion-frontend corporate-precision-frontend luxury-editorial-frontend; do
+        for s in chromatic-motion-frontend corporate-precision-frontend luxury-editorial-frontend thematic-realism-frontend; do
           p="$skills_base/$s"
           if [[ -d "$p" ]]; then
             if [[ "$DRY_RUN" -eq 1 ]]; then ok "(DryRun) Eliminar $p"

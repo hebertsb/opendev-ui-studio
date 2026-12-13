@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es" data-rubro="maritime">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenDev UI Studio — 04 · Thematic Realism (Northline 2027)</title>
+  <meta name="description" content="Demo interactiva viva del Estilo #4 Thematic Realism (2027) de OpenDev UI Studio: Hero realista con desplazamiento al scroll, tipografía monumental de fondo, Scroll Text Reveal, toma aérea marítima y cotizador real de rutas en vivo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Topbar Industrial -->
+  <header class="topbar">
+    <div class="shell topbar__inner">
+      <a class="brand" href="#hero" aria-label="Northline — OpenDev UI Studio 04">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="30" height="30" fill="none">
+            <rect width="32" height="32" rx="7" fill="var(--deep)" />
+            <path d="M7 22V10L16 20V10" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="square" />
+            <rect x="21" y="10" width="4" height="12" fill="var(--electric)" />
+          </svg>
+        </span>
+        <span class="brand__copy">
+          <span class="brand__name">NORTHLINE</span>
+          <span class="brand__sub">04 · THEMATIC REALISM 2027</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#services">Servicios</a>
+        <a href="#reliability">Fiabilidad</a>
+        <a href="#shortsea">Marítimo</a>
+        <a href="#quote">Cotizar</a>
+      </nav>
+
+      <div class="topbar__right">
+        <div class="rubro-switcher" role="group" aria-label="Paleta industrial por rubro">
+          <button type="button" class="rubro-btn is-active" data-rubro-id="maritime">
+            <span class="rubro-dot" style="background:#1652F0"></span>
+            <span>Marítimo</span>
+          </button>
+          <button type="button" class="rubro-btn" data-rubro-id="aviation">
+            <span class="rubro-dot" style="background:#D97706"></span>
+            <span>Aviación</span>
+          </button>
+          <button type="button" class="rubro-btn" data-rubro-id="energy">
+            <span class="rubro-dot" style="background:#059669"></span>
+            <span>Energía</span>
+          </button>
+        </div>
+        <a href="#quote" class="btn btn--electric">Cotizar envío</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO REALISTA SCROLL-DRIVEN (OBJETO PROTAGONISTA + TIPOGRAFÍA GIGANTE DETRÁS) -->
+    <section id="hero" class="hero-stage" style="--hero-p: 0;">
+      <div class="shell hero-stage__top">
+        <div class="hero-eyebrow">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>OPERACIÓN INTERMODAL EUROPEA · ESTILO #4 REALISTA</span>
+        </div>
+
+        <div class="palette-strip" aria-label="Paleta industrial activa de 6 tonos">
+          <span class="palette-swatch" style="background:var(--deep)" title="Deep"></span>
+          <span class="palette-swatch" style="background:var(--mid)" title="Mid"></span>
+          <span class="palette-swatch" style="background:var(--electric)" title="Electric"></span>
+          <span class="palette-swatch palette-swatch--bordered" style="background:var(--paper)" title="Paper"></span>
+          <span class="palette-swatch palette-swatch--bordered" style="background:var(--mist)" title="Mist"></span>
+          <span class="palette-swatch" style="background:var(--steel)" title="Steel"></span>
+        </div>
+      </div>
+
+      <div class="hero-canvas-band">
+        <!-- Tipografía monumental en capa posterior -->
+        <div class="hero-backdrop-type" aria-hidden="true">
+          <span class="backdrop-word">LOGÍSTICA REAL</span>
+        </div>
+
+        <!-- Objeto fotorrealista que se desplaza al hacer scroll -->
+        <div class="hero-object-wrap">
+          <img
+            src="./assets/hero-truck-studio.jpg"
+            alt="Camión intermodal europeo bajo grúa pórtico de contenedores en estudio limpio"
+            class="hero-object-img"
+            width="1408"
+            height="768"
+          />
+        </div>
+      </div>
+
+      <div class="shell hero-stage__bottom">
+        <div class="hero-caption">
+          <span class="mono-kicker">01 · DESPLAZAMIENTO POR SCROLL</span>
+          <strong>Baja para mover la unidad intermodal y revelar la operación en vivo.</strong>
+        </div>
+
+        <div class="hero-scrub" role="group" aria-label="Control manual del desplazamiento de flota">
+          <span class="mono-kicker">SIMULAR SCROLL</span>
+          <input type="range" id="heroScrubInput" min="0" max="100" value="0" aria-label="Simular desplazamiento horizontal del camión" />
+          <span class="mono-kicker" id="heroProgressVal">0%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANDA OPERATIVA OSCURA (3 SERVICIOS INTERACTIVOS) -->
+    <section id="services" class="services-band reveal">
+      <div class="shell services-grid">
+        <div class="services-intro">
+          <span class="mono-kicker mono-kicker--light">NUESTROS SERVICIOS</span>
+          <h1 class="services-headline">Tres divisiones, una sola red sincronizada.</h1>
+          <p class="services-sub">
+            De Rotterdam a Madrid y el Báltico con visibilidad de contenedor en tiempo real y tiempos de tránsito garantizados por contrato.
+          </p>
+        </div>
+
+        <div class="service-pillars" role="tablist" aria-label="Divisiones logísticas">
+          <button type="button" class="pillar is-active" role="tab" aria-selected="true" data-service="road">
+            <span class="pillar__num">01</span>
+            <h2 class="pillar__title">CARGA EUROPEA</h2>
+            <p class="pillar__desc">Rutas terrestres dedicadas FTL y LTL con seguimiento GPS cada 30 segundos y cruce aduanero digital.</p>
+            <span class="pillar__meta">48h · 22 Países</span>
+          </button>
+
+          <button type="button" class="pillar" role="tab" aria-selected="false" data-service="sea">
+            <span class="pillar__num">02</span>
+            <h2 class="pillar__title">MARÍTIMO &amp; 3PL</h2>
+            <p class="pillar__desc">Consolidación portuaria, almacenaje automatizado y salidas semanales fijas en corredor Atlántico y Norte.</p>
+            <span class="pillar__meta">Semanal · 14 Puertos</span>
+          </button>
+
+          <button type="button" class="pillar" role="tab" aria-selected="false" data-service="air">
+            <span class="pillar__num">03</span>
+            <h2 class="pillar__title">CARGA CRÍTICA</h2>
+            <p class="pillar__desc">Despacho aéreo prioritario y maquinaria industrial sobredimensionada con escolta y póliza puerta a puerta.</p>
+            <span class="pillar__meta">&lt; 24h · Express</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIABILIDAD + SCROLL TEXT REVEAL + TELEMETRÍA -->
+    <section id="reliability" class="reliability-section shell reveal">
+      <div class="reliability-top">
+        <div class="reliability-copy">
+          <span class="mono-kicker">PRECISIÓN EN CADA HITO</span>
+          <h2 class="display-block">FIABILIDAD EN CADA KILÓMETRO.</h2>
+          <p class="scroll-reveal-paragraph" id="scrollRevealText">
+            Cada contenedor, cada ventana portuaria y cada entrega se monitorean desde una sola plataforma operativa que predice demoras antes de que ocurran.
+          </p>
+        </div>
+
+        <div class="route-card">
+          <div class="route-card__head">
+            <span class="mono-kicker">CORREDOR ACTIVO</span>
+            <span class="status-pill">EN RUTA · A TIEMPO</span>
+          </div>
+          <div class="route-nodes">
+            <div class="route-node is-done">
+              <span class="route-node__dot"></span>
+              <div>
+                <strong>Rotterdam, NL</strong>
+                <span>Despacho portuario · 06:12 UTC</span>
+              </div>
+            </div>
+            <div class="route-node is-current">
+              <span class="route-node__dot"></span>
+              <div>
+                <strong>Amberes Hub, BE</strong>
+                <span>Transferencia intermodal · 11:40 UTC</span>
+              </div>
+            </div>
+            <div class="route-node">
+              <span class="route-node__dot"></span>
+              <div>
+                <strong>Madrid Terminal, ES</strong>
+                <span>Llegada estimada · Mañana 08:30</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="metrics-bar">
+        <div class="metric-cell">
+          <span class="metric-cell__val">98.6%</span>
+          <span class="metric-cell__label">Entregas puntuales verificadas</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-cell__val">0.03%</span>
+          <span class="metric-cell__label">Tasa de incidencias anuales</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-cell__val">38 s</span>
+          <span class="metric-cell__label">Cotización instantánea de ruta</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESCENA CINEMATOGRÁFICA FULL-BLEED: CARGUERO AÉREO -->
+    <section id="shortsea" class="shortsea-band reveal" style="--ship-p: 0;">
+      <div class="shortsea-bg" aria-hidden="true">
+        <img src="./assets/aerial-vessel.jpg" alt="Vista aérea cenital de buque portacontenedores navegando en mar profundo" class="shortsea-img" />
+        <div class="shortsea-scrim"></div>
+      </div>
+
+      <div class="shell shortsea-content">
+        <div class="shortsea-left">
+          <span class="mono-kicker mono-kicker--light">CORREDOR MARÍTIMO DIRECTO</span>
+          <h2 class="shortsea-title">MARÍTIMO DE CORTA DISTANCIA, CADA SEMANA.</h2>
+          <p class="shortsea-desc">
+            Conectamos los puertos del Norte de Europa con el Mediterráneo reduciendo hasta un 42% las emisiones frente al transporte exclusivo por carretera.
+          </p>
+        </div>
+
+        <aside class="schedule-card" aria-label="Próximas salidas marítimas">
+          <span class="mono-kicker mono-kicker--light">PRÓXIMAS SALIDAS</span>
+          <div class="schedule-row">
+            <strong>MV Northline 04</strong>
+            <span>RTM → BIO</span>
+            <span class="schedule-time">06:40 UTC</span>
+          </div>
+          <div class="schedule-row">
+            <strong>MV Baltic Core</strong>
+            <span>HAM → OSL</span>
+            <span class="schedule-time">14:15 UTC</span>
+          </div>
+          <div class="schedule-row">
+            <strong>MV Atlantic Link</strong>
+            <span>ANR → VLC</span>
+            <span class="schedule-time">21:00 UTC</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- HERRAMIENTA FUNCIONAL REAL: COTIZADOR INTERACTIVO DE ENVÍO -->
+    <section id="quote" class="quote-band reveal">
+      <div class="shell quote-grid">
+        <div class="quote-copy">
+          <span class="mono-kicker mono-kicker--light">MOTOR DE TARIFAS EN VIVO</span>
+          <h2 class="quote-title">DINOS HACIA DÓNDE VA TU CARGA.</h2>
+          <p class="quote-desc">
+            Calcula al instante costo estimado, días de tránsito y huella de carbono según origen, destino, tonelaje y modalidad de transporte.
+          </p>
+          <div class="quote-guarantees">
+            <div class="guarantee-item">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Tarifa transparente sin cargos ocultos en puerto</span>
+            </div>
+            <div class="guarantee-item">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Reserva directa y código de seguimiento inmediato</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="quote-widget" id="quoteForm">
+          <div class="quote-widget__head">
+            <h3>Solicitar cotización instantánea</h3>
+            <span class="mono-kicker mono-kicker--light" id="quoteModeTag">CARRETERA FTL</span>
+          </div>
+
+          <div class="mode-tabs" role="group" aria-label="Modalidad de transporte">
+            <button type="button" class="mode-tab is-active" data-mode="road">Carretera</button>
+            <button type="button" class="mode-tab" data-mode="sea">Marítimo</button>
+            <button type="button" class="mode-tab" data-mode="air">Aéreo</button>
+          </div>
+
+          <div class="form-row">
+            <label class="field">
+              <span>Origen</span>
+              <select id="originSelect">
+                <option value="RTM" selected>Rotterdam, NL</option>
+                <option value="HAM">Hamburgo, DE</option>
+                <option value="ANR">Amberes, BE</option>
+                <option value="VLC">Valencia, ES</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Destino</span>
+              <select id="destSelect">
+                <option value="MAD" selected>Madrid, ES</option>
+                <option value="MIL">Milán, IT</option>
+                <option value="OSL">Oslo, NO</option>
+                <option value="WAW">Varsovia, PL</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field field--full">
+            <span class="field-top">
+              <span>Peso de carga</span>
+              <strong id="weightDisplay">12,000 kg</strong>
+            </span>
+            <input type="range" id="weightRange" min="2000" max="24000" step="1000" value="12000" />
+          </label>
+
+          <div class="estimate-box" aria-live="polite">
+            <div class="estimate-main">
+              <span class="estimate-label">Estimación operativa</span>
+              <strong class="estimate-price" id="priceOutput">€2,180 – €2,640</strong>
+            </div>
+            <div class="estimate-meta">
+              <div>
+                <span>Tránsito</span>
+                <strong id="daysOutput">3–4 días</strong>
+              </div>
+              <div>
+                <span>Huella CO₂</span>
+                <strong id="co2Output">0.86 t</strong>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn--electric btn--full" id="submitQuoteBtn">
+            Confirmar solicitud de ruta
+          </button>
+          <p class="quote-confirm" id="quoteConfirm" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer shell">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <strong>OpenDev UI Studio</strong>
+        <span>Estilo #4: Thematic Realism (2027) · Licencia MIT</span>
+      </div>
+      <div class="footer__cmd">
+        <code id="installCmd">irm https://raw.githubusercontent.com/hebertsb/opendev-ui-studio/main/install.ps1 | iex</code>
+        <button type="button" class="btn btn--mini" id="copyBtn">Copiar</button>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

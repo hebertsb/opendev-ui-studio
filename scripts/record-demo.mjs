@@ -312,10 +312,61 @@ async function choreographLuxuryEditorial(page) {
   await page.waitForTimeout(450);
 }
 
+async function choreographThematicRealism(page) {
+  // Acto 1: Desplazar la unidad intermodal realista al bajar (scroll real)
+  await page.waitForTimeout(350);
+  await smoothScrollTo(page, 360, 1050);
+  await page.waitForTimeout(450);
+
+  // Acto 2: Banda de Servicios Operativos (clic en Marítimo & 3PL -> Carga Crítica)
+  await smoothScrollTo(page, await sectionScrollY(page, "services", 70), 520);
+  await page.waitForTimeout(220);
+  for (const svc of ["sea", "air"]) {
+    const p = await centerOf(page, `.pillar[data-service="${svc}"]`);
+    await page.mouse.move(p.x, p.y, { steps: 7 });
+    await page.mouse.click(p.x, p.y);
+    await page.waitForTimeout(480);
+  }
+
+  // Acto 3: Fiabilidad + Scroll Text Reveal (iluminación progresiva de palabras)
+  await smoothScrollTo(page, await sectionScrollY(page, "reliability", 78), 750);
+  await page.waitForTimeout(600);
+
+  // Acto 4: Escena Cinematográfica del Carguero Aéreo
+  await smoothScrollTo(page, await sectionScrollY(page, "shortsea", 64), 760);
+  await page.waitForTimeout(750);
+
+  // Acto 5: Cotizador Funcional Real (cambiar modalidad -> cambiar peso -> confirmar ruta)
+  await smoothScrollTo(page, await sectionScrollY(page, "quote", 70), 620);
+  await page.waitForTimeout(220);
+
+  const seaTab = await centerOf(page, `.mode-tab[data-mode="sea"]`);
+  await page.mouse.move(seaTab.x, seaTab.y, { steps: 7 });
+  await page.mouse.click(seaTab.x, seaTab.y);
+  await page.waitForTimeout(420);
+
+  const range = await centerOf(page, "#weightRange");
+  await page.mouse.move(range.x, range.y, { steps: 6 });
+  await page.mouse.down();
+  await page.mouse.move(range.box.x + range.box.width * 0.78, range.y, { steps: 10 });
+  await page.mouse.up();
+  await page.waitForTimeout(380);
+
+  const submit = await centerOf(page, "#submitQuoteBtn");
+  await page.mouse.move(submit.x, submit.y, { steps: 7 });
+  await page.mouse.click(submit.x, submit.y);
+  await page.waitForTimeout(750);
+
+  // Acto 6: Probar paleta Aviación y regresar al Hero inicial
+  await smoothScrollTo(page, 0, 780);
+  await page.waitForTimeout(450);
+}
+
 const CHOREOGRAPHIES = {
   "01-chromatic-motion": choreographChromaticMotion,
   "02-corporate-precision": choreographCorporatePrecision,
   "03-luxury-editorial": choreographLuxuryEditorial,
+  "04-thematic-realism": choreographThematicRealism,
 };
 
 const runChoreography = CHOREOGRAPHIES[styleId];

@@ -12,7 +12,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/Licencia-MIT-2563EB?style=for-the-badge" alt="Licencia MIT" /></a>
   <img src="https://img.shields.io/badge/Agentes-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20Windsurf-059669?style=for-the-badge" alt="Multi-Agente" />
   <img src="https://img.shields.io/badge/Frameworks-React%20%7C%20Next%20%7C%20Vue%20%7C%20Angular%20%7C%20Astro%20%7C%20HTML-7C3AED?style=for-the-badge" alt="Multi-Framework" />
-  <img src="https://img.shields.io/badge/Estilos%20Disponibles-3%20%2F%2010%20(v1.2.0)-EC4899?style=for-the-badge" alt="Estilos Disponibles 3 de 10" />
+  <img src="https://img.shields.io/badge/Estilos%20Disponibles-4%20%2F%2012%20(v1.3.0)-EC4899?style=for-the-badge" alt="Estilos Disponibles 4 de 12" />
 </p>
 
 ---
@@ -67,6 +67,24 @@ Demo real grabada con Playwright + cursor interactivo probando el **Escenario Sp
   <a href="demos/03-luxury-editorial/index.html"><strong>Código fuente de la demo viva</strong></a> &nbsp;&middot;&nbsp;
   <a href="assets/media/03-luxury-editorial/preview-desktop.png"><strong>Captura 1440px</strong></a> &nbsp;&middot;&nbsp;
   <a href="assets/media/03-luxury-editorial/preview-mobile.png"><strong>Captura 393px</strong></a>
+</p>
+
+---
+
+## Estilo #4 en Acción — Thematic Realism (2027)
+
+Demo realista inspirada en interfaces ligadas a la función real del software: **objeto fotorrealista protagónico animado al scroll** (camión intermodal + grúa pórtico sobre estudio limpio revelando tipografía monumental), **paleta industrial de 6 tonos**, **Scroll Text Reveal**, **toma aérea cenital marítima** y **cotizador funcional de rutas en vivo**:
+
+<p align="center">
+  <img src="assets/media/04-thematic-realism/demo-preview.gif" alt="Demo interactiva de OpenDev UI Studio — Estilo #4 Thematic Realism (2027)" width="100%" />
+</p>
+
+<p align="center">
+  <a href="assets/media/04-thematic-realism/demo.mp4"><strong>Ver video HD (MP4)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="assets/media/04-thematic-realism/demo.webm"><strong>Video ligero (WebM)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="demos/04-thematic-realism/index.html"><strong>Código fuente de la demo viva</strong></a> &nbsp;&middot;&nbsp;
+  <a href="assets/media/04-thematic-realism/preview-desktop.png"><strong>Captura 1440px</strong></a> &nbsp;&middot;&nbsp;
+  <a href="assets/media/04-thematic-realism/preview-mobile.png"><strong>Captura 393px</strong></a>
 </p>
 
 ---
@@ -151,7 +169,7 @@ Todos los patrones operan con **CSS Custom Properties**, trigonometría nativa y
 
 ---
 
-## Catálogo de Estilos y Hoja de Ruta
+## Catálogo de Estilos y Hoja de Ruta (12 Estilos + Adaptador de Marca)
 
 Definido de forma estructurada en [`catalog.json`](catalog.json) y [`PLAN_MAESTRO.md`](PLAN_MAESTRO.md):
 
@@ -160,13 +178,15 @@ Definido de forma estructurada en [`catalog.json`](catalog.json) y [`PLAN_MAESTR
 | **01** | **Chromatic Motion** | Web & Landing | **Disponible (v1.0.0 + Demo Viva + Video)** |
 | **02** | **Corporate Precision** | Web & Landing | **Disponible (v1.1.0 + Demo Viva + Video)** |
 | **03** | **Luxury Editorial** | Web & Landing | **Disponible (v1.2.0 + Demo Viva + Video)** |
-| **04** | **Kinetic Sport** | Web & Landing | Fase 2 — Próximamente |
-| **05** | **Playful Animated Studio** | Web & Landing | Fase 2 — Próximamente |
-| **06** | **Fintech & Cash Flow** | Dashboard | Fase 3 — Próximamente |
-| **07** | **Sales CRM Solar** | Dashboard | Fase 3 — Próximamente |
-| **08** | **AI & DevOps Command** | Dashboard | Fase 3 — Próximamente |
-| **09** | **Retail / Bakery / POS** | Dashboard | Fase 3 — Próximamente |
-| **10** | **Logistics & Order Tracking** | Dashboard | Fase 3 — Próximamente |
+| **04** | **Thematic Realism (2027)** | Web & Landing | **Disponible (v1.3.0 + Demo Viva + Video)** |
+| **05** | **Kinetic Sport** | Web & Landing | Fase 2 — Próximamente |
+| **06** | **Playful Animated Studio** | Web & Landing | Fase 2 — Próximamente (X-Ray, Gooey Blob, Draggable Cards) |
+| **07** | **Fintech & Cash Flow** | Dashboard | Fase 3 — Próximamente (Odometer, Freeze Card 3D) |
+| **08** | **Sales CRM Solar** | Dashboard | Fase 3 — Próximamente |
+| **09** | **AI & DevOps Command** | Dashboard | Fase 3 — Próximamente |
+| **10** | **Retail / Bakery / POS** | Dashboard | Fase 3 — Próximamente |
+| **11** | **Logistics & Order Tracking** | Dashboard | Fase 3 — Próximamente |
+| **12** | **Interactive Software Sandbox** | Dashboard | Fase 3 — Próximamente |
 | **+** | **`client-brand-adapter`** | Adaptador de Marca | Fase 4 — Próximamente |
 
 ---
@@ -202,6 +222,10 @@ npm run record:02
 # Estilo #3: Luxury Editorial
 npm run verify:03
 npm run record:03
+
+# Estilo #4: Thematic Realism (2027)
+npm run verify:04
+npm run record:04
 ```
 
 ---

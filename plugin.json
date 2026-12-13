@@ -1,8 +1,8 @@
 {
   "name": "opendev-ui-studio",
   "displayName": "OpenDev UI Studio",
-  "version": "1.2.0",
-  "description": "Suite Open Source multi-agente y multi-estilo de diseño frontend con movimiento real, cero clichés de IA y demos verificadas en PC y móvil. Incluye Estilo #1 Chromatic Motion, Estilo #2 Corporate Precision y Estilo #3 Luxury Editorial.",
+  "version": "1.3.0",
+  "description": "Suite Open Source multi-agente y multi-estilo (12 estilos) de diseño frontend con movimiento real, cero clichés de IA y demos verificadas en PC y móvil. Incluye Chromatic Motion, Corporate Precision, Luxury Editorial y Thematic Realism (2027).",
   "logo": "assets/logo.svg",
   "author": "OpenDev.lab (@hebertsb)",
   "license": "MIT",
