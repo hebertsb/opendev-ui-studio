@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es" data-tinta="bermellon">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenDev UI Studio — 06 · Playful Animated Studio (PULSO)</title>
+  <meta name="description" content="Demo interactiva viva del Estilo #6 Playful Animated Studio de OpenDev UI Studio: Modo Rayos-X con tecla X, Gooey Blob líquido SVG, Cursor Swarm colaborativo, Ink Fill al scroll, Monitor por canales y Cartas Arrastrables físicas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Definición de filtro SVG Gooey Metaballs -->
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <filter id="gooeyFilter">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="15" result="blur" />
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -9" result="goo" />
+        <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Retícula blueprint visible en Modo Rayos-X -->
+  <div class="xray-grid-overlay" aria-hidden="true"></div>
+
+  <!-- Barra Superior + 4 Tintas + Interruptor Tecla X -->
+  <header class="topbar">
+    <div class="shell topbar__inner">
+      <a class="brand" href="#hero" aria-label="PULSO Estudio — OpenDev UI Studio 06">
+        <span class="brand__dot" aria-hidden="true"></span>
+        <span class="brand__copy">
+          <span class="brand__name">pulso.lab</span>
+          <span class="brand__tag">06 · PLAYFUL STUDIO</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación del estudio">
+        <a href="#hero">Gooey &amp; Swarm</a>
+        <a href="#ink-section">Ink Fill</a>
+        <a href="#monitor-section">Canales</a>
+        <a href="#cards-section">Cartas</a>
+      </nav>
+
+      <div class="topbar__right">
+        <div class="ink-bar" role="group" aria-label="Selector de 4 paletas lúdicas">
+          <button type="button" class="ink-btn is-active" data-tinta-id="bermellon" aria-label="Tinta Bermellón">
+            <span class="ink-swatch" style="background:#FF3B2F"></span>
+            <span>Bermellón</span>
+          </button>
+          <button type="button" class="ink-btn" data-tinta-id="cobalto" aria-label="Tinta Cobalto">
+            <span class="ink-swatch" style="background:#2563EB"></span>
+            <span>Cobalto</span>
+          </button>
+          <button type="button" class="ink-btn" data-tinta-id="menta" aria-label="Tinta Menta">
+            <span class="ink-swatch" style="background:#059669"></span>
+            <span>Menta</span>
+          </button>
+          <button type="button" class="ink-btn" data-tinta-id="fucsia" aria-label="Tinta Fucsia">
+            <span class="ink-swatch" style="background:#DB2777"></span>
+            <span>Fucsia</span>
+          </button>
+        </div>
+
+        <button type="button" id="xrayToggleBtn" class="xray-btn" aria-pressed="false">
+          <kbd>X</kbd>
+          <span id="xrayBtnText">Rayos-X</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO PLAYGROUND: GOOEY BLOB + CURSOR SWARM + MODO RAYOS-X -->
+    <section id="hero" class="hero shell">
+      <div class="playground" id="heroPlayground" data-xray-tag="HERO · GOOEY BLOB + CURSOR SWARM">
+        <div class="playground__meta">
+          <span class="mono-pill">ESTUDIO CREATIVO · DATOS SINTÉTICOS</span>
+          <span class="mono-pill mono-pill--accent" id="xrayStatusPill">PULSA LA TECLA [X] PARA VER WIREFRAME</span>
+        </div>
+
+        <!-- Capa Gooey Metaballs SVG -->
+        <div class="gooey-layer" aria-hidden="true">
+          <div class="goo-blob goo-blob--1" id="blob1"></div>
+          <div class="goo-blob goo-blob--2" id="blob2"></div>
+          <div class="goo-blob goo-blob--3" id="blob3"></div>
+          <div class="goo-blob goo-blob--pointer" id="blobPointer"></div>
+        </div>
+
+        <!-- Capa Cursor Swarm Colaborativo -->
+        <div class="swarm-layer" id="swarmLayer" aria-hidden="true">
+          <div class="swarm-cursor" data-swarm="0" style="--swarm-color:#2563EB">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path d="M3 2l13 7.5-5.6 1.5L8 16.5 3 2Z"/></svg>
+            <span>Diseño</span>
+          </div>
+          <div class="swarm-cursor" data-swarm="1" style="--swarm-color:#10B981">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path d="M3 2l13 7.5-5.6 1.5L8 16.5 3 2Z"/></svg>
+            <span>Motion</span>
+          </div>
+          <div class="swarm-cursor" data-swarm="2" style="--swarm-color:#F59E0B">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path d="M3 2l13 7.5-5.6 1.5L8 16.5 3 2Z"/></svg>
+            <span>Código</span>
+          </div>
+          <div class="swarm-cursor" data-swarm="3" style="--swarm-color:#EC4899">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path d="M3 2l13 7.5-5.6 1.5L8 16.5 3 2Z"/></svg>
+            <span>Color</span>
+          </div>
+        </div>
+
+        <!-- Palabra Monumental del Estudio -->
+        <div class="hero-word-stage">
+          <h1 class="giant-word">pulso</h1>
+        </div>
+
+        <div class="playground__bottom">
+          <p class="hero-lead">
+            Diseñamos marcas vivas e interfaces con física real que invitan a tocar, arrastrar y descubrir. Mueve el cursor para fundir el <strong>Gooey Blob</strong> o pulsa <strong>X</strong> para ver el plano de arquitectura.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#monitor-section" class="btn btn--solid">
+              <span>Cambiar de canal</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+            <button type="button" id="heroXrayBtn" class="btn btn--outline">
+              <span>Activar Rayos-X</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: INK FILL REACTIVO AL SCROLL -->
+    <section id="ink-section" class="ink-section shell reveal" style="--ink-p: 0.35;">
+      <div class="ink-canvas-card" data-xray-tag="INK FILL · SCROLL EXPANSION">
+        <div class="ink-drops" aria-hidden="true">
+          <span class="ink-drop ink-drop--main"></span>
+          <span class="ink-drop ink-drop--a"></span>
+          <span class="ink-drop ink-drop--b"></span>
+          <span class="ink-drop ink-drop--c"></span>
+        </div>
+
+        <div class="ink-copy">
+          <span class="mono-pill">02 · INK FILL AL SCROLL</span>
+          <h2 class="ink-title">Todo gran producto empieza con un gesto memorable.</h2>
+          <p class="ink-sub">
+            En lugar de animaciones genéricas, cada bloque tiene nombre técnico y comportamiento propio: <code>gooey-blob</code>, <code>cursor-swarm</code>, <code>ink-fill</code> y <code>draggable-cards</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: MONITOR CREATIVO POR CANALES (CH 01 - CH 04) -->
+    <section id="monitor-section" class="monitor-band reveal">
+      <div class="shell monitor-grid" data-xray-tag="CHANNEL SWITCHER · RETRO MONITOR">
+        <div class="monitor-sidebar">
+          <span class="mono-pill mono-pill--dark">03 · CAMBIA DE CANAL</span>
+          <h2 class="monitor-title">Cuatro marcas sintéticas, <em>cuatro mundos.</em></h2>
+          <p class="monitor-desc">
+            Selecciona un canal o pulsa la perilla del monitor para sintonizar cada proyecto con transición de estática en vivo.
+          </p>
+
+          <div class="channel-list" role="tablist" aria-label="Canales de proyectos sintéticos">
+            <button type="button" class="ch-btn is-active" role="tab" aria-selected="true" data-ch="0">
+              <span>CH 01</span>
+              <strong>Kora Café</strong>
+            </button>
+            <button type="button" class="ch-btn" role="tab" aria-selected="false" data-ch="1">
+              <span>CH 02</span>
+              <strong>Nube Audio</strong>
+            </button>
+            <button type="button" class="ch-btn" role="tab" aria-selected="false" data-ch="2">
+              <span>CH 03</span>
+              <strong>Velo Bici</strong>
+            </button>
+            <button type="button" class="ch-btn" role="tab" aria-selected="false" data-ch="3">
+              <span>CH 04</span>
+              <strong>Solis Botánica</strong>
+            </button>
+          </div>
+        </div>
+
+        <!-- Monitor Retro-Moderno Construido en CSS/SVG -->
+        <div class="retro-tv-wrap">
+          <div class="retro-tv">
+            <div class="retro-tv__bezel">
+              <div class="retro-tv__screen" id="tvScreen">
+                <div class="tv-static" id="tvStatic" aria-hidden="true"></div>
+                <div class="tv-slide" id="tvSlide" style="--ch-bg: linear-gradient(135deg, #FF4D2E 0%, #FF8A3D 100%);">
+                  <div class="tv-slide__top">
+                    <span class="tv-osd" id="tvOsd">CH 01 · KORA CAFÉ</span>
+                    <span class="tv-osd">STEREO 60FPS</span>
+                  </div>
+                  <div class="tv-slide__art" id="tvArt" aria-hidden="true"></div>
+                  <div class="tv-slide__foot">
+                    <h3 id="tvProjectTitle">Kora Tostadores</h3>
+                    <p id="tvProjectDesc">Identidad táctil, empaque modular y tienda interactiva con aroma visual cálido.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="retro-tv__controls">
+                <button type="button" class="tv-dial" id="tvDialBtn" aria-label="Siguiente canal en el monitor">
+                  <span class="tv-dial__notch" id="tvDialNotch"></span>
+                </button>
+                <div class="tv-speaker" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+                <span class="tv-power-led" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: CARTAS ARRASTRABLES FÍSICAS (DRAGGABLE CARD STACK) -->
+    <section id="cards-section" class="cards-section shell reveal">
+      <div class="cards-grid" data-xray-tag="DRAGGABLE CARD STACK · SPRING PHYSICS">
+        <div class="cards-copy">
+          <span class="mono-pill">04 · CARTAS ARRASTRABLES</span>
+          <h2 class="cards-title">Agarra, arrastra y lanza cada tarjeta.</h2>
+          <p class="cards-desc">
+            Física elástica directa al puntero (y accesible en un clic). Al superar el umbral horizontal, la carta superior vuela fuera y rota automáticamente al fondo del mazo.
+          </p>
+
+          <div class="cards-controls">
+            <button type="button" class="btn btn--solid" id="tossCardBtn">
+              <span>Lanzar siguiente carta</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </button>
+            <span class="mono-pill" id="cardCounter">CARTA 01 / 04</span>
+          </div>
+        </div>
+
+        <div class="card-stack-stage">
+          <div class="card-stack" id="cardStack" aria-label="Mazo de tarjetas arrastrables">
+            <!-- Inyectadas y ordenadas dinámicamente por app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer shell">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <strong>OpenDev UI Studio</strong>
+        <span>Estilo #6: Playful Animated Studio (pulso.lab · Datos Sintéticos) · Licencia MIT</span>
+      </div>
+      <div class="footer__cmd">
+        <code id="installCmd">irm https://raw.githubusercontent.com/hebertsb/opendev-ui-studio/main/install.ps1 | iex</code>
+        <button type="button" class="btn btn--mini" id="copyBtn">Copiar</button>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

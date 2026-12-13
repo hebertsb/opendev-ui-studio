@@ -12,7 +12,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/Licencia-MIT-2563EB?style=for-the-badge" alt="Licencia MIT" /></a>
   <img src="https://img.shields.io/badge/Agentes-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20Windsurf-059669?style=for-the-badge" alt="Multi-Agente" />
   <img src="https://img.shields.io/badge/Frameworks-React%20%7C%20Next%20%7C%20Vue%20%7C%20Angular%20%7C%20Astro%20%7C%20HTML-7C3AED?style=for-the-badge" alt="Multi-Framework" />
-  <img src="https://img.shields.io/badge/Estilos%20Disponibles-5%20%2F%2012%20(v1.4.0)-EC4899?style=for-the-badge" alt="Estilos Disponibles 5 de 12" />
+  <img src="https://img.shields.io/badge/Estilos%20Disponibles-6%20%2F%2012%20(v1.5.0)-EC4899?style=for-the-badge" alt="Estilos Disponibles 6 de 12" />
 </p>
 
 ---
@@ -103,6 +103,24 @@ Demo deportiva de alta energía con marca y telemetría 100% sintéticas (**STRI
   <a href="demos/05-kinetic-sport/index.html"><strong>Código fuente de la demo viva</strong></a> &nbsp;&middot;&nbsp;
   <a href="assets/media/05-kinetic-sport/preview-desktop.png"><strong>Captura 1440px</strong></a> &nbsp;&middot;&nbsp;
   <a href="assets/media/05-kinetic-sport/preview-mobile.png"><strong>Captura 393px</strong></a>
+</p>
+
+---
+
+## Estilo #6 en Acción — Playful Animated Studio
+
+Demo creativa 100% sintética (**pulso.lab**) que cierra los 6 estilos de Webs & Landings: **Modo Rayos-X Blueprint activable con la tecla `X`**, **Gooey Blob líquido SVG**, **Cursor Swarm colaborativo**, **Ink Fill al scroll**, **Monitor Creativo por Canales (`CH 01–04`)** y **Mazo de Cartas Arrastrables con física elástica**:
+
+<p align="center">
+  <img src="assets/media/06-playful-animated-studio/demo-preview.gif" alt="Demo interactiva de OpenDev UI Studio — Estilo #6 Playful Animated Studio" width="100%" />
+</p>
+
+<p align="center">
+  <a href="assets/media/06-playful-animated-studio/demo.mp4"><strong>Ver video HD (MP4)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="assets/media/06-playful-animated-studio/demo.webm"><strong>Video ligero (WebM)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="demos/06-playful-animated-studio/index.html"><strong>Código fuente de la demo viva</strong></a> &nbsp;&middot;&nbsp;
+  <a href="assets/media/06-playful-animated-studio/preview-desktop.png"><strong>Captura 1440px</strong></a> &nbsp;&middot;&nbsp;
+  <a href="assets/media/06-playful-animated-studio/preview-mobile.png"><strong>Captura 393px</strong></a>
 </p>
 
 ---
@@ -198,7 +216,7 @@ Definido de forma estructurada en [`catalog.json`](catalog.json) y [`PLAN_MAESTR
 | **03** | **Luxury Editorial** | Web & Landing | **Disponible (v1.2.0 + Demo Viva + Video)** |
 | **04** | **Thematic Realism (2027)** | Web & Landing | **Disponible (v1.3.0 + Demo Viva + Video)** |
 | **05** | **Kinetic Sport** | Web & Landing | **Disponible (v1.4.0 + Demo Viva + Video)** |
-| **06** | **Playful Animated Studio** | Web & Landing | Fase 2 — Próximamente (X-Ray, Gooey Blob, Draggable Cards) |
+| **06** | **Playful Animated Studio** | Web & Landing | **Disponible (v1.5.0 + Demo Viva + Video)** |
 | **07** | **Fintech & Cash Flow** | Dashboard | Fase 3 — Próximamente (Odometer, Freeze Card 3D) |
 | **08** | **Sales CRM Solar** | Dashboard | Fase 3 — Próximamente |
 | **09** | **AI & DevOps Command** | Dashboard | Fase 3 — Próximamente |
@@ -248,6 +266,10 @@ npm run record:04
 # Estilo #5: Kinetic Sport
 npm run verify:05
 npm run record:05
+
+# Estilo #6: Playful Animated Studio
+npm run verify:06
+npm run record:06
 ```
 
 ---

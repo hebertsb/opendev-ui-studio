@@ -419,12 +419,78 @@ async function choreographKineticSport(page) {
   await page.waitForTimeout(420);
 }
 
+async function choreographPlayfulStudio(page) {
+  // Acto 1: Jugar con el Gooey Blob líquido en el Hero
+  const hero = await centerOf(page, "#heroPlayground");
+  await page.mouse.move(hero.x - 160, hero.y - 40, { steps: 10 });
+  await page.mouse.move(hero.x + 180, hero.y + 30, { steps: 12 });
+
+  // Acto 2: Pulsar tecla X (Modo Rayos-X Blueprint) + probar paleta Cobalto
+  const xrayBtn = await centerOf(page, "#xrayToggleBtn");
+  await page.mouse.move(xrayBtn.x, xrayBtn.y, { steps: 8 });
+  await page.mouse.click(xrayBtn.x, xrayBtn.y);
+  await page.waitForTimeout(850);
+
+  const cobBtn = await centerOf(page, `.ink-btn[data-tinta-id="cobalto"]`);
+  await page.mouse.move(cobBtn.x, cobBtn.y, { steps: 7 });
+  await page.mouse.click(cobBtn.x, cobBtn.y);
+  await page.waitForTimeout(480);
+
+  // Salir de Rayos-X para ver los colores vivos en las siguientes secciones
+  await page.mouse.move(xrayBtn.x, xrayBtn.y, { steps: 7 });
+  await page.mouse.click(xrayBtn.x, xrayBtn.y);
+  await page.waitForTimeout(350);
+
+  // Acto 3: Ink Fill al scroll
+  await smoothScrollTo(page, await sectionScrollY(page, "ink-section", 76), 540);
+  await page.waitForTimeout(420);
+
+  // Acto 4: Monitor Creativo por Canales (CH 02 -> CH 03 -> Perilla CH 04)
+  await smoothScrollTo(page, await sectionScrollY(page, "monitor-section", 70), 580);
+  await page.waitForTimeout(220);
+
+  for (const ch of [1, 2]) {
+    const btn = await centerOf(page, `.ch-btn[data-ch="${ch}"]`);
+    await page.mouse.move(btn.x, btn.y, { steps: 7 });
+    await page.mouse.click(btn.x, btn.y);
+    await page.waitForTimeout(540);
+  }
+  const dial = await centerOf(page, "#tvDialBtn");
+  await page.mouse.move(dial.x, dial.y, { steps: 7 });
+  await page.mouse.click(dial.x, dial.y);
+  await page.waitForTimeout(540);
+
+  // Acto 5: Mazo de Cartas Arrastrables (arrastrar y lanzar carta física + botón)
+  await smoothScrollTo(page, await sectionScrollY(page, "cards-section", 76), 600);
+  await page.waitForTimeout(240);
+
+  const stack = await centerOf(page, "#cardStack");
+  await page.mouse.move(stack.x, stack.y, { steps: 7 });
+  await page.mouse.down();
+  await page.mouse.move(stack.x + 170, stack.y - 26, { steps: 10 });
+  await page.mouse.up();
+  await page.waitForTimeout(600);
+
+  const toss = await centerOf(page, "#tossCardBtn");
+  await page.mouse.move(toss.x, toss.y, { steps: 7 });
+  await page.mouse.click(toss.x, toss.y);
+  await page.waitForTimeout(580);
+
+  // Acto 6: Volver arriba y restaurar Bermellón para loop limpio
+  await smoothScrollTo(page, 0, 620);
+  const berm = await centerOf(page, `.ink-btn[data-tinta-id="bermellon"]`);
+  await page.mouse.move(berm.x, berm.y, { steps: 7 });
+  await page.mouse.click(berm.x, berm.y);
+  await page.waitForTimeout(420);
+}
+
 const CHOREOGRAPHIES = {
   "01-chromatic-motion": choreographChromaticMotion,
   "02-corporate-precision": choreographCorporatePrecision,
   "03-luxury-editorial": choreographLuxuryEditorial,
   "04-thematic-realism": choreographThematicRealism,
   "05-kinetic-sport": choreographKineticSport,
+  "06-playful-animated-studio": choreographPlayfulStudio,
 };
 
 const runChoreography = CHOREOGRAPHIES[styleId];

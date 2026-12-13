@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "suite": "OpenDev UI Studio",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "repository": "https://github.com/hebertsb/opendev-ui-studio",
   "agents": [
     { "id": "antigravity", "name": "Antigravity", "target": "~/.gemini/config/plugins/opendev-ui-studio" },
@@ -149,10 +149,24 @@
       "number": 6,
       "name": "Playful Animated Studio",
       "category": "web-landing",
-      "status": "planned",
+      "status": "available",
       "phase": 2,
+      "skill": "skills/playful-animated-studio",
+      "demoPath": "demos/06-playful-animated-studio/index.html",
+      "media": {
+        "mp4": "assets/media/06-playful-animated-studio/demo.mp4",
+        "webm": "assets/media/06-playful-animated-studio/demo.webm",
+        "gif": "assets/media/06-playful-animated-studio/demo-preview.gif",
+        "desktop": "assets/media/06-playful-animated-studio/preview-desktop.png",
+        "mobile": "assets/media/06-playful-animated-studio/preview-mobile.png",
+        "cover": "assets/media/06-playful-animated-studio/cover-blade.png"
+      },
       "highlights": [
-        "Modo Rayos-X (tecla X), Gooey Blob líquido, Cursor Swarm, Pinned Scroll y Cartas Arrastrables"
+        "Modo Rayos-X Blueprint interactivo activable con la tecla X",
+        "Gooey Blob líquido SVG que se fusiona con el cursor + Cursor Swarm colaborativo",
+        "Ink Fill reactivo al scroll + 4 paletas lúdicas de estudio",
+        "Monitor creativo por canales (CH 01–04) con estática y casos sintéticos",
+        "Mazo de cartas arrastrables con física elástica spring"
       ]
     },
     {

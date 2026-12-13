@@ -14,7 +14,9 @@
     "verify:04": "node verify-visual.mjs 04-thematic-realism",
     "record:04": "node record-demo.mjs 04-thematic-realism",
     "verify:05": "node verify-visual.mjs 05-kinetic-sport",
-    "record:05": "node record-demo.mjs 05-kinetic-sport"
+    "record:05": "node record-demo.mjs 05-kinetic-sport",
+    "verify:06": "node verify-visual.mjs 06-playful-animated-studio",
+    "record:06": "node record-demo.mjs 06-playful-animated-studio"
   },
   "dependencies": {
     "ffmpeg-static": "^5.2.0",
