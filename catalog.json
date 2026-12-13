@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "suite": "OpenDev UI Studio",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "repository": "https://github.com/hebertsb/opendev-ui-studio",
   "agents": [
     { "id": "antigravity", "name": "Antigravity", "target": "~/.gemini/config/plugins/opendev-ui-studio" },
@@ -198,10 +198,23 @@
       "number": 8,
       "name": "Sales CRM Solar",
       "category": "dashboard",
-      "status": "planned",
+      "status": "available",
       "phase": 3,
+      "skill": "skills/sales-crm-solar",
+      "demoPath": "demos/08-sales-crm-solar/index.html",
+      "media": {
+        "mp4": "assets/media/08-sales-crm-solar/demo.mp4",
+        "webm": "assets/media/08-sales-crm-solar/demo.webm",
+        "gif": "assets/media/08-sales-crm-solar/demo-preview.gif",
+        "desktop": "assets/media/08-sales-crm-solar/preview-desktop.png",
+        "mobile": "assets/media/08-sales-crm-solar/preview-mobile.png",
+        "cover": "assets/media/08-sales-crm-solar/cover-blade.png"
+      },
       "highlights": [
-        "Panel comercial luminoso, embudo de ventas y KPIs interactivos"
+        "Lienzo solar cálido luminoso + 3 paletas (Mandarina, Ámbar, Coral) + Modo Noche cálido",
+        "Anillo SVG animado de cumplimiento de meta + KPIs comerciales sincronizados en vivo",
+        "Pipeline Kanban de 4 etapas con drag & drop, avance en 1 clic y celebración de partículas al cerrar tratos",
+        "Embudo de conversión calculado desde el pipeline real + alta de nuevos tratos en vivo"
       ]
     },
     {

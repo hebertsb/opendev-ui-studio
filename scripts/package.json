@@ -18,7 +18,9 @@
     "verify:06": "node verify-visual.mjs 06-playful-animated-studio",
     "record:06": "node record-demo.mjs 06-playful-animated-studio",
     "verify:07": "node verify-visual.mjs 07-fintech-cash-flow",
-    "record:07": "node record-demo.mjs 07-fintech-cash-flow"
+    "record:07": "node record-demo.mjs 07-fintech-cash-flow",
+    "verify:08": "node verify-visual.mjs 08-sales-crm-solar",
+    "record:08": "node record-demo.mjs 08-sales-crm-solar"
   },
   "dependencies": {
     "ffmpeg-static": "^5.2.0",

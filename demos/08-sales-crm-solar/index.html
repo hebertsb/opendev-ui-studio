@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro" data-solar="mandarina">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenDev UI Studio — 08 · Sales CRM Solar (SOLARIS)</title>
+  <meta name="description" content="Demo interactiva viva del Estilo #8 Sales CRM Solar de OpenDev UI Studio: panel comercial luminoso cálido, anillo animado de meta, pipeline Kanban con drag & drop y celebración al cerrar tratos, embudo de conversión y 3 paletas solares." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="solar-backdrop" aria-hidden="true"></div>
+  <canvas id="burstCanvas" class="burst-canvas" aria-hidden="true"></canvas>
+
+  <div class="crm-shell">
+    <!-- BARRA SUPERIOR COMERCIAL -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="34" height="34" fill="none">
+            <rect width="36" height="36" rx="11" fill="url(#solarBrandGrad)" />
+            <circle cx="18" cy="18" r="6.5" fill="#FFFFFF" />
+            <path d="M18 6.5v3.2M18 26.3v3.2M6.5 18h3.2M26.3 18h3.2M9.9 9.9l2.2 2.2M23.9 23.9l2.2 2.2M26.1 9.9l-2.2 2.2M12.1 23.9l-2.2 2.2" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="solarBrandGrad" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#EA580C" />
+                <stop offset="100%" stop-color="#F59E0B" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <div>
+          <strong class="brand__name">Solaris CRM</strong>
+          <span class="brand__sub">08 · SALES CRM SOLAR</span>
+        </div>
+      </div>
+
+      <div class="period-tabs" role="tablist" aria-label="Período comercial">
+        <button type="button" class="period-btn" role="tab" aria-selected="false" data-period="mes">Este mes</button>
+        <button type="button" class="period-btn is-active" role="tab" aria-selected="true" data-period="q4">Q4 2026</button>
+        <button type="button" class="period-btn" role="tab" aria-selected="false" data-period="anual">Anual</button>
+      </div>
+
+      <div class="topbar__right">
+        <div class="solar-picker" role="group" aria-label="Paletas solares">
+          <button type="button" class="solar-dot is-active" data-solar-id="mandarina" style="background:linear-gradient(135deg,#EA580C,#F59E0B)" aria-label="Mandarina"></button>
+          <button type="button" class="solar-dot" data-solar-id="ambar" style="background:linear-gradient(135deg,#D97706,#EAB308)" aria-label="Ámbar"></button>
+          <button type="button" class="solar-dot" data-solar-id="coral" style="background:linear-gradient(135deg,#E11D48,#FB923C)" aria-label="Coral"></button>
+        </div>
+
+        <button type="button" class="btn btn--primary" id="newDealBtn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Nuevo trato</span>
+        </button>
+
+        <button type="button" class="theme-btn" id="themeToggleBtn" aria-label="Alternar modo día y noche">
+          <span id="themeIcon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </span>
+          <span id="themeLabel">Noche</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- CINTA SUPERIOR: 4 KPIS COMERCIALES + ANILLO DE META TRIMESTRAL -->
+    <section class="hero-metrics-grid">
+      <div class="kpi-quad">
+        <article class="kpi-tile">
+          <div class="kpi-tile__top">
+            <span class="eyebrow">CERRADO GANADO</span>
+            <span class="pill-up" id="wonDelta">+18.2%</span>
+          </div>
+          <strong class="kpi-tile__val is-solar" id="kpiWon">$89,500</strong>
+          <span class="kpi-tile__sub" id="kpiWonSub">3 tratos cerrados en el período</span>
+        </article>
+
+        <article class="kpi-tile">
+          <div class="kpi-tile__top">
+            <span class="eyebrow">PIPELINE ACTIVO</span>
+            <span class="pill-soft" id="activeCountPill">6 abiertos</span>
+          </div>
+          <strong class="kpi-tile__val" id="kpiPipeline">$124,000</strong>
+          <span class="kpi-tile__sub">Ponderado por probabilidad de etapa</span>
+        </article>
+
+        <article class="kpi-tile">
+          <div class="kpi-tile__top">
+            <span class="eyebrow">TASA DE CIERRE</span>
+            <span class="pill-up">+4.1 pts</span>
+          </div>
+          <strong class="kpi-tile__val" id="kpiWinRate">33.3%</strong>
+          <span class="kpi-tile__sub">Promedio ciclo comercial: 14 días</span>
+        </article>
+
+        <article class="kpi-tile">
+          <div class="kpi-tile__top">
+            <span class="eyebrow">TICKET PROMEDIO</span>
+            <span class="pill-soft">B2B SaaS</span>
+          </div>
+          <strong class="kpi-tile__val" id="kpiAvgTicket">$29,833</strong>
+          <span class="kpi-tile__sub">Contratos anuales recurrentes</span>
+        </article>
+      </div>
+
+      <!-- Tarjeta Anillo de Meta -->
+      <article class="quota-card" id="quotaCard">
+        <div class="quota-ring-wrap">
+          <svg class="quota-svg" viewBox="0 0 120 120" width="116" height="116" aria-hidden="true">
+            <defs>
+              <linearGradient id="quotaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--solar)" />
+                <stop offset="100%" stop-color="var(--solar-2)" />
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="var(--line)" stroke-width="11" />
+            <circle id="quotaProgressCircle" cx="60" cy="60" r="46" fill="none" stroke="url(#quotaGrad)" stroke-width="11" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="116" transform="rotate(-90 60 60)" />
+          </svg>
+          <div class="quota-center">
+            <strong id="quotaPctText">60%</strong>
+            <span>META</span>
+          </div>
+        </div>
+
+        <div class="quota-copy">
+          <span class="eyebrow" id="quotaPeriodLabel">OBJETIVO Q4 2026</span>
+          <h1 class="quota-title" id="quotaTargetTitle">$150,000 USD</h1>
+          <p class="quota-note" id="quotaRemainingText">Faltan $60,500 para alcanzar el 100% del objetivo.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- PIPELINE KANBAN INTERACTIVO (4 ETAPAS + DRAG & DROP + AVANCE EN 1 CLIC) -->
+    <section class="panel kanban-panel" id="kanbanSection">
+      <div class="panel__head">
+        <div>
+          <span class="eyebrow">PIPELINE INTERACTIVO · ARRASTRA O AVANZA EN 1 CLIC</span>
+          <h2>Tablero de Oportunidades</h2>
+        </div>
+        <span class="hint-chip">Cierra un trato en «Negociación» para ver la meta y el embudo en vivo</span>
+      </div>
+
+      <div class="kanban-board" id="kanbanBoard">
+        <!-- 4 columnas inyectadas por app.js -->
+      </div>
+    </section>
+
+    <!-- FILA ANALÍTICA INFERIOR: EMBUDO DE CONVERSIÓN + RANKING COMERCIAL -->
+    <section class="analytics-grid">
+      <article class="panel funnel-panel" id="funnelSection">
+        <div class="panel__head panel__head--tight">
+          <div>
+            <span class="eyebrow">CONVERSIÓN POR ETAPA</span>
+            <h2>Embudo de Ventas en Vivo</h2>
+          </div>
+          <span class="pill-soft" id="funnelTotalLabel">$213,500 totales</span>
+        </div>
+        <div class="funnel-bars" id="funnelBars"></div>
+      </article>
+
+      <article class="panel reps-panel">
+        <div class="panel__head panel__head--tight">
+          <div>
+            <span class="eyebrow">EQUIPO COMERCIAL · DATOS SINTÉTICOS</span>
+            <h2>Líderes de Cierre</h2>
+          </div>
+          <span class="pill-up">En vivo</span>
+        </div>
+        <div class="reps-list" id="repsList"></div>
+      </article>
+    </section>
+
+    <footer class="crm-footer">
+      <span><strong>OpenDev UI Studio</strong> · Estilo #8: Sales CRM Solar (Solaris CRM · Datos Sintéticos)</span>
+      <div class="footer-cmd">
+        <code id="installCmd">irm https://raw.githubusercontent.com/hebertsb/opendev-ui-studio/main/install.ps1 | iex</code>
+        <button type="button" class="btn btn--mini" id="copyBtn">Copiar</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL: NUEVO TRATO -->
+  <div class="modal-backdrop" id="dealModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="dealModalTitle">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">NUEVA OPORTUNIDAD</span>
+          <h3 id="dealModalTitle">Agregar trato al pipeline</h3>
+        </div>
+        <button type="button" class="close-btn" id="closeDealModal" aria-label="Cerrar">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="dealForm" class="deal-form">
+        <label class="form-field">
+          <span>Empresa (sintética)</span>
+          <input type="text" id="dealCompany" value="Nexo Solar Labs" required />
+        </label>
+
+        <div class="form-row-2">
+          <label class="form-field">
+            <span>Valor (USD)</span>
+            <input type="number" id="dealValue" min="1000" max="150000" step="500" value="22500" required />
+          </label>
+          <label class="form-field">
+            <span>Etapa inicial</span>
+            <select id="dealStage">
+              <option value="qualified">Calificados</option>
+              <option value="proposal" selected>Propuesta</option>
+              <option value="negotiation">Negociación</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="form-field">
+          <span>Ejecutivo asignado</span>
+          <select id="dealOwner">
+            <option value="Elena Ríos">Elena Ríos</option>
+            <option value="Martín Soto">Martín Soto</option>
+            <option value="Paula Vega">Paula Vega</option>
+          </select>
+        </label>
+
+        <button type="submit" class="btn btn--primary btn--block" id="createDealSubmit">
+          Crear oportunidad en vivo
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

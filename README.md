@@ -12,7 +12,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/Licencia-MIT-2563EB?style=for-the-badge" alt="Licencia MIT" /></a>
   <img src="https://img.shields.io/badge/Agentes-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20Windsurf-059669?style=for-the-badge" alt="Multi-Agente" />
   <img src="https://img.shields.io/badge/Frameworks-React%20%7C%20Next%20%7C%20Vue%20%7C%20Angular%20%7C%20Astro%20%7C%20HTML-7C3AED?style=for-the-badge" alt="Multi-Framework" />
-  <img src="https://img.shields.io/badge/Estilos%20Disponibles-7%20%2F%2012%20(v1.6.0)-EC4899?style=for-the-badge" alt="Estilos Disponibles 7 de 12" />
+  <img src="https://img.shields.io/badge/Estilos%20Disponibles-8%20%2F%2012%20(v1.7.0)-EA580C?style=for-the-badge" alt="Estilos Disponibles 8 de 12" />
 </p>
 
 ---
@@ -143,6 +143,24 @@ Dashboard financiero 100% sintético (**Clarva Pay**): **contador mecánico roda
 
 ---
 
+## Estilo #8 en Acción — Sales CRM Solar (Fase 3)
+
+Dashboard comercial luminoso cálido 100% sintético (**Solaris CRM**): **Anillo de Meta SVG animado**, **Pipeline Kanban de 4 etapas con Drag & Drop y cierre en 1 clic con explosión de partículas Canvas**, **modal `+ Nuevo trato`**, **embudo de conversión y ranking comercial en vivo**, **3 paletas solares (`Mandarina`, `Ámbar`, `Coral`)** y **Modo Día/Noche**:
+
+<p align="center">
+  <img src="assets/media/08-sales-crm-solar/demo-preview.gif" alt="Demo interactiva de OpenDev UI Studio — Estilo #8 Sales CRM Solar" width="100%" />
+</p>
+
+<p align="center">
+  <a href="assets/media/08-sales-crm-solar/demo.mp4"><strong>Ver video HD (MP4)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="assets/media/08-sales-crm-solar/demo.webm"><strong>Video ligero (WebM)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="demos/08-sales-crm-solar/index.html"><strong>Código fuente de la demo viva</strong></a> &nbsp;&middot;&nbsp;
+  <a href="assets/media/08-sales-crm-solar/preview-desktop.png"><strong>Captura 1440px</strong></a> &nbsp;&middot;&nbsp;
+  <a href="assets/media/08-sales-crm-solar/preview-mobile.png"><strong>Captura 393px</strong></a>
+</p>
+
+---
+
 ## Instalación en 1 Comando
 
 Los instaladores detectan automáticamente los agentes instalados en tu equipo (o te permiten elegir exactamente cuáles configurar) sin sobrescribir tus reglas previas gracias a bloques gestionados (`OPENDEV-UI-STUDIO:START/END`).
@@ -236,7 +254,7 @@ Definido de forma estructurada en [`catalog.json`](catalog.json) y [`PLAN_MAESTR
 | **05** | **Kinetic Sport** | Web & Landing | **Disponible (v1.4.0 + Demo Viva + Video)** |
 | **06** | **Playful Animated Studio** | Web & Landing | **Disponible (v1.5.0 + Demo Viva + Video)** |
 | **07** | **Fintech & Cash Flow** | Dashboard | **Disponible (v1.6.0 + Demo Viva + Video)** |
-| **08** | **Sales CRM Solar** | Dashboard | Fase 3 — Próximamente |
+| **08** | **Sales CRM Solar** | Dashboard | **Disponible (v1.7.0 + Demo Viva + Video)** |
 | **09** | **AI & DevOps Command** | Dashboard | Fase 3 — Próximamente |
 | **10** | **Retail / Bakery / POS** | Dashboard | Fase 3 — Próximamente |
 | **11** | **Logistics & Order Tracking** | Dashboard | Fase 3 — Próximamente |
@@ -292,6 +310,10 @@ npm run record:06
 # Estilo #7: Fintech & Cash Flow Dashboard
 npm run verify:07
 npm run record:07
+
+# Estilo #8: Sales CRM Solar
+npm run verify:08
+npm run record:08
 ```
 
 ---

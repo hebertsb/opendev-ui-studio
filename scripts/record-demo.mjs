@@ -550,6 +550,58 @@ async function choreographFintechCashFlow(page) {
   await page.waitForTimeout(420);
 }
 
+async function choreographSalesCrmSolar(page) {
+  // Acto 1: Cerrar trato en Negociación ("Velo Energy" $28,000) -> partículas Canvas + Anillo de Meta sube a 78%
+  await page.waitForTimeout(300);
+  const winDeal = await centerOf(page, `.advance-btn[data-adv-id="d5"]`);
+  await page.mouse.move(winDeal.x, winDeal.y, { steps: 9 });
+  await page.mouse.click(winDeal.x, winDeal.y);
+  await page.waitForTimeout(950);
+
+  // Acto 2: Avanzar trato en Propuesta ("NubeLogix") a Negociación en 1 clic
+  const advDeal = await centerOf(page, `.advance-btn[data-adv-id="d3"]`);
+  await page.mouse.move(advDeal.x, advDeal.y, { steps: 8 });
+  await page.mouse.click(advDeal.x, advDeal.y);
+  await page.waitForTimeout(520);
+
+  // Acto 3: Abrir Modal "+ Nuevo trato" y crear "Nexo Solar Labs" ($22,500)
+  const newBtn = await centerOf(page, "#newDealBtn");
+  await page.mouse.move(newBtn.x, newBtn.y, { steps: 8 });
+  await page.mouse.click(newBtn.x, newBtn.y);
+  await page.waitForTimeout(420);
+
+  const submitBtn = await centerOf(page, "#createDealSubmit");
+  await page.mouse.move(submitBtn.x, submitBtn.y, { steps: 7 });
+  await page.mouse.click(submitBtn.x, submitBtn.y);
+  await page.waitForTimeout(680);
+
+  // Acto 4: Probar paleta solar Coral + bajar para ver Embudo de Ventas y Líderes actualizados
+  const coralDot = await centerOf(page, `.solar-dot[data-solar-id="coral"]`);
+  await page.mouse.move(coralDot.x, coralDot.y, { steps: 7 });
+  await page.mouse.click(coralDot.x, coralDot.y);
+  await page.waitForTimeout(420);
+
+  await smoothScrollTo(page, await sectionScrollY(page, "funnelSection", 110), 560);
+  await page.waitForTimeout(780);
+
+  // Acto 5: Subir al Hero, alternar a Modo Noche Solar y volver a Mandarina + Día para loop limpio
+  await smoothScrollTo(page, 0, 560);
+  const themeBtn = await centerOf(page, "#themeToggleBtn");
+  await page.mouse.move(themeBtn.x, themeBtn.y, { steps: 8 });
+  await page.mouse.click(themeBtn.x, themeBtn.y);
+  await page.waitForTimeout(880);
+
+  const mandDot = await centerOf(page, `.solar-dot[data-solar-id="mandarina"]`);
+  await page.mouse.move(mandDot.x, mandDot.y, { steps: 6 });
+  await page.mouse.click(mandDot.x, mandDot.y);
+  await page.waitForTimeout(180);
+  const themeBtnBack = await centerOf(page, "#themeToggleBtn");
+  await page.mouse.move(themeBtnBack.x, themeBtnBack.y, { steps: 6 });
+  await page.mouse.click(themeBtnBack.x, themeBtnBack.y);
+  await page.mouse.move(640, 320, { steps: 10 });
+  await page.waitForTimeout(600);
+}
+
 const CHOREOGRAPHIES = {
   "01-chromatic-motion": choreographChromaticMotion,
   "02-corporate-precision": choreographCorporatePrecision,
@@ -558,6 +610,7 @@ const CHOREOGRAPHIES = {
   "05-kinetic-sport": choreographKineticSport,
   "06-playful-animated-studio": choreographPlayfulStudio,
   "07-fintech-cash-flow": choreographFintechCashFlow,
+  "08-sales-crm-solar": choreographSalesCrmSolar,
 };
 
 const runChoreography = CHOREOGRAPHIES[styleId];
