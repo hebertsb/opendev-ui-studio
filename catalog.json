@@ -1,0 +1,154 @@
+{
+  "schemaVersion": "1.0.0",
+  "suite": "OpenDev UI Studio",
+  "version": "1.0.0",
+  "repository": "https://github.com/hebertsb/opendev-ui-studio",
+  "agents": [
+    { "id": "antigravity", "name": "Antigravity", "target": "~/.gemini/config/plugins/opendev-ui-studio" },
+    { "id": "claude-code", "name": "Claude Code", "target": "~/.claude/skills/ + CLAUDE.md" },
+    { "id": "codex", "name": "OpenAI Codex CLI", "target": "~/.codex/skills/ + AGENTS.md" },
+    { "id": "cursor", "name": "Cursor", "target": ".cursor/rules/opendev-ui-studio.mdc" },
+    { "id": "windsurf", "name": "Windsurf", "target": ".windsurfrules" }
+  ],
+  "frameworks": [
+    "React / Next.js / Vite",
+    "Vue / Nuxt",
+    "Angular",
+    "Astro",
+    "Svelte / SvelteKit",
+    "Tailwind CSS",
+    "HTML / CSS / JS Vanilla"
+  ],
+  "styles": [
+    {
+      "id": "01-chromatic-motion",
+      "number": 1,
+      "name": "Chromatic Motion",
+      "category": "web-landing",
+      "status": "available",
+      "skill": "skills/chromatic-motion-frontend",
+      "demoPath": "demos/01-chromatic-motion/index.html",
+      "media": {
+        "mp4": "assets/media/01-chromatic-motion/demo.mp4",
+        "webm": "assets/media/01-chromatic-motion/demo.webm",
+        "gif": "assets/media/01-chromatic-motion/demo-preview.gif",
+        "desktop": "assets/media/01-chromatic-motion/preview-desktop.png",
+        "mobile": "assets/media/01-chromatic-motion/preview-mobile.png"
+      },
+      "highlights": [
+        "6 ambientes globales (Aurora Pearl a Obsidian Neon)",
+        "12 paletas cromáticas vivas sincronizadas en vivo",
+        "Carrusel Esférico 3D arrastrable con inercia",
+        "Dock de filtros con cápsula elástica y cuerda SVG",
+        "Láminas horizontales expansibles (acordeón en móvil)",
+        "Campo magnético de flechas, constelación de nodos e isotipo 3D"
+      ]
+    },
+    {
+      "id": "02-corporate-precision",
+      "number": 2,
+      "name": "Corporate Precision",
+      "category": "web-landing",
+      "status": "planned",
+      "phase": 2,
+      "highlights": [
+        "Sistema Día/Noche corporativo con color-mix()",
+        "Constelación de nodos con repulsión y marquee pausable"
+      ]
+    },
+    {
+      "id": "03-luxury-editorial",
+      "number": 3,
+      "name": "Luxury Editorial",
+      "category": "web-landing",
+      "status": "planned",
+      "phase": 2,
+      "highlights": [
+        "Minimalismo de alto contraste y spotlight cinematográfico"
+      ]
+    },
+    {
+      "id": "04-kinetic-sport",
+      "number": 4,
+      "name": "Kinetic Sport",
+      "category": "web-landing",
+      "status": "planned",
+      "phase": 2,
+      "highlights": [
+        "Diagonales dinámicas, tipografía condensada y micro-interacciones rápidas"
+      ]
+    },
+    {
+      "id": "05-playful-animated-studio",
+      "number": 5,
+      "name": "Playful Animated Studio",
+      "category": "web-landing",
+      "status": "planned",
+      "phase": 2,
+      "highlights": [
+        "Bloques de color vivos y física elástica spring"
+      ]
+    },
+    {
+      "id": "06-fintech-cash-flow",
+      "number": 6,
+      "name": "Fintech & Cash Flow",
+      "category": "dashboard",
+      "status": "planned",
+      "phase": 3,
+      "highlights": [
+        "Flujo de caja, gráficos Sankey/donas, sparklines y tablas limpias"
+      ]
+    },
+    {
+      "id": "07-sales-crm-solar",
+      "number": 7,
+      "name": "Sales CRM Solar",
+      "category": "dashboard",
+      "status": "planned",
+      "phase": 3,
+      "highlights": [
+        "Panel comercial luminoso, embudo de ventas y KPIs interactivos"
+      ]
+    },
+    {
+      "id": "08-ai-devops-command",
+      "number": 8,
+      "name": "AI & DevOps Command",
+      "category": "dashboard",
+      "status": "planned",
+      "phase": 3,
+      "highlights": [
+        "Monitoreo de agentes, pipelines, radar en vivo y telemetría"
+      ]
+    },
+    {
+      "id": "09-retail-pos-warm",
+      "number": 9,
+      "name": "Retail / Bakery / POS",
+      "category": "dashboard",
+      "status": "planned",
+      "phase": 3,
+      "highlights": [
+        "Ventas diarias, inventario, tickets y superficie táctil cálida"
+      ]
+    },
+    {
+      "id": "10-logistics-order-tracking",
+      "number": 10,
+      "name": "Logistics & Order Tracking",
+      "category": "dashboard",
+      "status": "planned",
+      "phase": 3,
+      "highlights": [
+        "Seguimiento en vivo, estados paso a paso y diseño móvil/tablet"
+      ]
+    }
+  ],
+  "brandAdapter": {
+    "id": "client-brand-adapter",
+    "status": "planned",
+    "phase": 4,
+    "description": "Adapta cualquiera de los 10 estilos al rubro, logo y paleta de un cliente real."
+  }
+}

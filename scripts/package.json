@@ -1,0 +1,15 @@
+{
+  "name": "opendev-ui-studio-scripts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Herramientas de verificación visual PC/Móvil y grabación de video demos para OpenDev UI Studio.",
+  "scripts": {
+    "verify": "node verify-visual.mjs 01-chromatic-motion",
+    "record": "node record-demo.mjs 01-chromatic-motion"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "playwright-core": "^1.52.0"
+  }
+}

@@ -1,0 +1,15 @@
+# Archivos locales privados / notas de trabajo
+PROMPT_NUEVO_CHAT.md
+
+# Dependencias de tooling de grabación y verificación
+scripts/node_modules/
+scripts/.tmp-recordings/
+node_modules/
+
+# Temporales de OS y editores
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+.vscode/
+.idea/

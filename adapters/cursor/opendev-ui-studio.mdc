@@ -1,0 +1,42 @@
+---
+description: OpenDev UI Studio — Sistema de diseño frontend Chromatic Motion sin clichés de IA, interactividad 3D/Canvas real y verificación PC + Móvil.
+globs:
+  - "**/*.html"
+  - "**/*.css"
+  - "**/*.scss"
+  - "**/*.tsx"
+  - "**/*.jsx"
+  - "**/*.vue"
+  - "**/*.astro"
+  - "**/*.svelte"
+  - "**/*.component.html"
+alwaysApply: true
+---
+
+# OpenDev UI Studio — Reglas de Diseño Frontend (Estilo #1: Chromatic Motion)
+
+Aplica estas directrices siempre que diseñes o rediseñes una interfaz web, landing page, portafolio o dashboard (salvo que el usuario pida un estilo minimalista monocromático cerrado):
+
+## 1. Cero Clichés de IA
+- Nunca uses por defecto un fondo negro/azul marino vacío con una columna angosta centrada (`max-width: 780px`).
+- Nunca uses emojis como íconos de UI; usa SVG vectoriales geométricos con `stroke-width: 2.2` y `stroke-linecap: round`.
+- Evita botones con texto partido en 2 líneas (`white-space: nowrap`) y etiquetas ALL-CAPS repetitivas.
+
+## 2. Espacios Vivos y Paletas Combinadas
+- Layout full-width adaptativo (`max-width: 1380px–1460px` en escritorio, fluido a `393px` en móvil).
+- Lienzos luminosos con auroras suaves (`aurora-pearl`, `solar-citrus`, `ocean-prism`, `mint-studio`, `berry-pop`) + selector rápido para `obsidian-neon` armonizado con `color-mix()`.
+- Sincroniza `--active-accent`, `--active-gradient` y `--active-soft` en `:root` según el elemento activo.
+- Tipografía con carácter: `Bricolage Grotesque` (display), `Plus Jakarta Sans` (cuerpo) y `JetBrains Mono` (datos/badges).
+
+## 3. Interactividad Real (Agnóstica al Framework)
+Incluye al menos 1–2 piezas memorables adaptadas al framework activo (React/Next.js `'use client'`, Vue/Nuxt, Angular `runOutsideAngular`, Astro, Svelte o HTML Vanilla):
+- Carrusel Esférico 3D arrastrable con inercia y `mask-image` suave en bordes.
+- Dock de filtros con cápsula elástica (`cubic-bezier(0.22, 1.25, 0.36, 1)`) y cuerda SVG vibrante.
+- Láminas horizontales expansibles en escritorio que pasan a acordeón vertical en móvil (`<= 820px`).
+- Canvas interactivos a 60fps (`devicePixelRatio <= 2`): Campo Magnético de Flechas, Constelación de Nodos con repulsión o Isotipo 3D arrastrable.
+- Botones magnéticos con barrido `.btn-sheen` y tarjetas con micro-tilt 3D.
+- Respeta siempre `@media (prefers-reduced-motion: reduce)` y limpia `requestAnimationFrame` al desmontar.
+
+## 4. Verificación Visual Antes de Entregar
+- Agrega fallback de 500ms a cualquier animación de reveal para que nada quede en `opacity: 0`.
+- Verifica Escritorio (`1440×900`) y Móvil (`393×852`) asegurando cero `pageerror`, cero desborde horizontal y textos íntegros.

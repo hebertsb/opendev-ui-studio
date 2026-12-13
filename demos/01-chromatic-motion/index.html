@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenDev UI Studio — 01 · Chromatic Motion</title>
+  <meta name="description" content="Demo interactiva viva del Estilo #1 Chromatic Motion de OpenDev UI Studio: Esfera 3D arrastrable, Dock elástico con cuerda SVG, Láminas expansibles, Campo magnético de flechas y 6 ambientes globales." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-theme="aurora-pearl">
+  <!-- Auroras cromáticas vivas en capa base -->
+  <div class="aurora-backdrop" aria-hidden="true">
+    <div class="aurora-orb aurora-orb--1"></div>
+    <div class="aurora-orb aurora-orb--2"></div>
+    <div class="aurora-orb aurora-orb--3"></div>
+    <div class="aurora-grid"></div>
+  </div>
+
+  <!-- Navegación superior + Selector de 6 ambientes globales -->
+  <header class="topbar">
+    <div class="shell topbar__inner">
+      <a class="brand" href="#hero" aria-label="OpenDev UI Studio Inicio">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 128 128" width="36" height="36" fill="none">
+            <defs>
+              <linearGradient id="brandBg" x1="14" y1="14" x2="114" y2="114" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#2563EB" />
+                <stop offset="50%" stop-color="#EC4899" />
+                <stop offset="100%" stop-color="#10B981" />
+              </linearGradient>
+            </defs>
+            <rect x="8" y="8" width="112" height="112" rx="30" fill="url(#brandBg)" />
+            <ellipse cx="64" cy="64" rx="40" ry="20" transform="rotate(-24 64 64)" stroke="#FFFFFF" stroke-width="5" stroke-opacity="0.95" />
+            <ellipse cx="64" cy="64" rx="40" ry="20" transform="rotate(28 64 64)" stroke="#E0F2FE" stroke-width="5" stroke-opacity="0.72" />
+            <circle cx="64" cy="64" r="14" fill="#FFFFFF" />
+            <circle cx="96" cy="48" r="6" fill="#FDE047" />
+          </svg>
+        </span>
+        <span class="brand__copy">
+          <span class="brand__name">OpenDev UI Studio</span>
+          <span class="brand__tag">01 · Chromatic Motion</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Secciones de la demo">
+        <a href="#hero">Esfera 3D</a>
+        <a href="#dock-section">Dock Elástico</a>
+        <a href="#blades-section">Láminas</a>
+        <a href="#canvas-section">Campo Magnético</a>
+      </nav>
+
+      <div class="theme-switcher" role="group" aria-label="Selector de 6 ambientes globales">
+        <button type="button" class="theme-chip is-active" data-theme-id="aurora-pearl" title="Aurora Pearl">
+          <span class="theme-chip__dot" style="--c1:#38BDF8;--c2:#FB7185"></span>
+          <span class="theme-chip__label">Aurora</span>
+        </button>
+        <button type="button" class="theme-chip" data-theme-id="solar-citrus" title="Solar Citrus">
+          <span class="theme-chip__dot" style="--c1:#FB923C;--c2:#FACC15"></span>
+          <span class="theme-chip__label">Solar</span>
+        </button>
+        <button type="button" class="theme-chip" data-theme-id="ocean-prism" title="Ocean Prism">
+          <span class="theme-chip__dot" style="--c1:#2563EB;--c2:#06B6D4"></span>
+          <span class="theme-chip__label">Ocean</span>
+        </button>
+        <button type="button" class="theme-chip" data-theme-id="mint-studio" title="Mint Studio">
+          <span class="theme-chip__dot" style="--c1:#10B981;--c2:#84CC16"></span>
+          <span class="theme-chip__label">Mint</span>
+        </button>
+        <button type="button" class="theme-chip" data-theme-id="berry-pop" title="Berry Pop">
+          <span class="theme-chip__dot" style="--c1:#D946EF;--c2:#F43F5E"></span>
+          <span class="theme-chip__label">Berry</span>
+        </button>
+        <button type="button" class="theme-chip" data-theme-id="obsidian-neon" title="Obsidian Neon">
+          <span class="theme-chip__dot" style="--c1:#06B6D4;--c2:#EC4899"></span>
+          <span class="theme-chip__label">Obsidian</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO 12 COLUMNAS + ESFERA 3D ARRASTRABLE -->
+    <section id="hero" class="hero shell reveal is-visible">
+      <div class="hero__copy">
+        <div class="hero__meta">
+          <span class="mono-pill">
+            <span class="live-dot" aria-hidden="true"></span>
+            Estilo #1 · Multi-Agente
+          </span>
+          <span class="mono-pill mono-pill--subtle" id="activeThemeBadge">Ambiente: Aurora Pearl</span>
+        </div>
+
+        <h1 class="hero__title">
+          Interfaces con <span class="gradient-text">física viva</span>, cero plantillas genéricas.
+        </h1>
+
+        <p class="hero__lead">
+          Arrastra la esfera 3D, cambia de ambiente en vivo y explora componentes reactivos construidos sin librerías pesadas. Cada selección sincroniza la firma cromática de toda la interfaz.
+        </p>
+
+        <div class="hero__actions">
+          <a href="#dock-section" class="btn btn--primary btn-sheen magnetic-btn">
+            <span>Explorar patrones</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" /><path d="m13 6 6 6-6 6" />
+            </svg>
+          </a>
+          <button type="button" id="cycleThemeBtn" class="btn btn--ghost magnetic-btn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <span>Rotar ambiente</span>
+          </button>
+        </div>
+
+        <!-- Tarjeta Spotlight sincronizada con la tarjeta frontal de la Esfera 3D -->
+        <article class="spotlight-card" id="spotlightCard" aria-live="polite">
+          <div class="spotlight-card__bar" aria-hidden="true"></div>
+          <div class="spotlight-card__top">
+            <span class="spotlight-card__index" id="spotIndex">01 / 06</span>
+            <span class="spotlight-card__palette" id="spotPalette">Cobalto &amp; Cian</span>
+          </div>
+          <h2 class="spotlight-card__title" id="spotTitle">Órbita Cromática 3D</h2>
+          <p class="spotlight-card__desc" id="spotDesc">
+            Proyección trigonométrica con profundidad z, desenfoque trasero progresivo y snap angular por el camino más corto.
+          </p>
+          <div class="spotlight-card__stats">
+            <div class="stat-chip">
+              <span class="stat-chip__label">Motor</span>
+              <span class="stat-chip__val" id="spotEngine">60 FPS Nativo</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-chip__label">Acento</span>
+              <span class="stat-chip__val" id="spotHex">#2563EB</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Escena de Esfera 3D -->
+      <div class="hero__stage">
+        <div class="sphere-shell">
+          <div class="sphere-shell__header">
+            <span class="sphere-hint">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8L22 12L18 16" /><path d="M6 8L2 12L6 16" /><path d="M2 12H22" />
+              </svg>
+              Arrastra o haz clic en una tarjeta
+            </span>
+            <div class="sphere-controls">
+              <button type="button" class="icon-btn" id="spherePrev" aria-label="Tarjeta anterior">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg>
+              </button>
+              <button type="button" class="icon-btn" id="sphereNext" aria-label="Siguiente tarjeta">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="sphere-scene" id="sphereViewport" role="region" aria-label="Carrusel esférico 3D interactivo">
+            <!-- Tarjetas generadas por JS con pósteres geométricos vectoriales -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: DOCK DE FILTROS CON CÁPSULA ELÁSTICA + CUERDA SVG + MICRO-TILT 3D -->
+    <section id="dock-section" class="section shell reveal">
+      <div class="section-head">
+        <div>
+          <h2 class="section-head__title">Dock Elástico con Cuerda SVG &amp; Micro-Tilt 3D</h2>
+          <p class="section-head__sub">
+            Al cambiar de categoría, la cápsula desliza con física de overshoot mientras la cuerda inferior vibra en la coordenada exacta del botón. Pasa el cursor sobre las tarjetas para sentir la inclinación 3D.
+          </p>
+        </div>
+
+        <div class="elastic-dock" id="elasticDock" role="tablist" aria-label="Filtrar patrones interactivos">
+          <div class="dock-pill" id="dockPill" aria-hidden="true"></div>
+          <button type="button" class="dock-tab is-active" role="tab" aria-selected="true" data-filter="all">Todos</button>
+          <button type="button" class="dock-tab" role="tab" aria-selected="false" data-filter="motion">3D &amp; Física</button>
+          <button type="button" class="dock-tab" role="tab" aria-selected="false" data-filter="canvas">Canvas 60fps</button>
+          <button type="button" class="dock-tab" role="tab" aria-selected="false" data-filter="color">Color Vivo</button>
+          <svg class="dock-cord-svg" viewBox="0 0 420 18" preserveAspectRatio="none" aria-hidden="true">
+            <path id="dockCord" d="M 10 9 Q 210 9 410 9" fill="none" stroke="url(#cordGrad)" stroke-width="2.6" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="cordGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#38BDF8" />
+                <stop offset="50%" stop-color="#EC4899" />
+                <stop offset="100%" stop-color="#10B981" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+
+      <div class="catalog-grid" id="catalogGrid">
+        <!-- Tarjetas con micro-tilt 3D inyectadas por JS -->
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: LÁMINAS HORIZONTALES EXPANSIBLES -->
+    <section id="blades-section" class="section shell reveal">
+      <div class="section-head section-head--compact">
+        <div>
+          <h2 class="section-head__title">Láminas Horizontales Expansibles</h2>
+          <p class="section-head__sub">
+            Cinco firmas cromáticas de alto impacto que se expanden en escritorio y se transforman automáticamente en un acordeón táctil en móvil.
+          </p>
+        </div>
+        <span class="mono-pill mono-pill--subtle">Desktop Flex → Móvil Acordeón</span>
+      </div>
+
+      <div class="expanding-blades" id="expandingBlades" role="list">
+        <!-- 5 láminas expansibles generadas por JS -->
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: LABORATORIO CANVAS INTERACTIVO (FLECHAS MAGNÉTICAS + CONSTELACIÓN + ISOTIPO 3D) -->
+    <section id="canvas-section" class="section shell reveal">
+      <div class="canvas-lab">
+        <div class="canvas-lab__sidebar">
+          <span class="mono-pill">Canvas 2D / 3D · 0 Dependencias</span>
+          <h2 class="canvas-lab__title">Laboratorio de Física en Tiempo Real</h2>
+          <p class="canvas-lab__desc" id="canvasModeDesc">
+            Grilla de vectores que responden magnéticamente al cursor (y trazan una órbita Lissajous automática en reposo), variando longitud, grosor y luminancia.
+          </p>
+
+          <div class="canvas-modes" role="group" aria-label="Modo de visualización Canvas">
+            <button type="button" class="mode-btn is-active" data-canvas-mode="arrows">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7" /><path d="M7 7h10v10" />
+              </svg>
+              <span>Campo Magnético</span>
+            </button>
+            <button type="button" class="mode-btn" data-canvas-mode="constellation">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="6" cy="6" r="2.5" /><circle cx="18" cy="8" r="2.5" /><circle cx="10" cy="18" r="2.5" /><path d="m8 7 8 1" /><path d="m7 8.5 2.5 7.5" /><path d="m16.5 10-5 6.5" />
+              </svg>
+              <span>Constelación Orbital</span>
+            </button>
+            <button type="button" class="mode-btn" data-canvas-mode="logo3d">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z" /><path d="M12 12 20 7.5" /><path d="M12 12v9" /><path d="M12 12 4 7.5" />
+              </svg>
+              <span>Isotipo 3D</span>
+            </button>
+          </div>
+
+          <div class="telemetry-row">
+            <div class="telemetry-box">
+              <span class="telemetry-box__label">Puntero</span>
+              <span class="telemetry-box__val" id="canvasPointerReadout">Auto · Lissajous</span>
+            </div>
+            <div class="telemetry-box">
+              <span class="telemetry-box__label">DPR Cap</span>
+              <span class="telemetry-box__val">≤ 2.0x · 60fps</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="canvas-lab__stage" id="canvasStage">
+          <canvas id="interactiveCanvas" aria-label="Lienzo interactivo de física en tiempo real"></canvas>
+          <div class="canvas-stage-badge" id="canvasStageHint">Mueve el cursor sobre el campo magnético</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer shell">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <strong>OpenDev UI Studio</strong>
+        <span>Suite Open Source Multi-Agente · Estilo #1 Chromatic Motion</span>
+      </div>
+      <div class="footer__install">
+        <code id="installCmd">irm https://raw.githubusercontent.com/hebertsb/opendev-ui-studio/main/install.ps1 | iex</code>
+        <button type="button" class="btn btn--mini magnetic-btn" id="copyInstallBtn">Copiar</button>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

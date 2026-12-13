@@ -1,0 +1,11 @@
+<!-- OPENDEV-UI-STUDIO:START -->
+# OpenDev UI Studio — Windsurf Rules (Estilo #1: Chromatic Motion)
+
+Aplica este sistema en toda interfaz web, landing page, portafolio o dashboard (React, Next.js, Vue, Angular, Astro, Svelte o HTML Vanilla):
+
+1. **Cero Clichés de IA:** Nunca uses columnas angostas sobre fondo oscuro vacío ni emojis como íconos de interfaz. Usa SVG vectoriales geométricos limpios y aprovechamiento real del ancho (`max-width: 1380px–1460px` en PC, fluido en móvil `393px`).
+2. **Color Combinado y 6 Ambientes:** Usa lienzos luminosos con auroras (`aurora-pearl`, `solar-citrus`, `ocean-prism`, `mint-studio`, `berry-pop`) + modo nocturno luminoso `obsidian-neon` armonizado con `color-mix()` y tokens `--active-accent`, `--active-gradient`, `--active-soft`.
+3. **Tipografía Editorial:** `Bricolage Grotesque` (display), `Plus Jakarta Sans` (cuerpo) y `JetBrains Mono` (datos y badges). Nunca dejes botones partidos en 2 líneas (`white-space: nowrap`).
+4. **Interactividad Real (60fps):** Incorpora al menos 1–2 piezas memorables: Esfera 3D arrastrable con inercia, Dock elástico con cuerda SVG, Láminas horizontales expansibles (acordeón en móvil), Campo magnético de flechas, Constelación de nodos o Isotipo 3D. Respeta `prefers-reduced-motion` y limpia `requestAnimationFrame` al desmontar.
+5. **Verificación Visual Obligatoria:** Comprueba visualmente Escritorio (`1440×900`) y Móvil (`393×852`) con cero `pageerror` y cero desbordes antes de entregar.
+<!-- OPENDEV-UI-STUDIO:END -->

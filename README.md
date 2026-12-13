@@ -1,0 +1,188 @@
+<p align="center">
+  <img src="assets/logo.svg" alt="OpenDev UI Studio" width="88" height="88" />
+</p>
+
+<h1 align="center">OpenDev UI Studio</h1>
+
+<p align="center">
+  <strong>Suite Open Source multi-agente y multi-estilo para diseñar interfaces web, landing pages y dashboards con física viva, color combinado y cero clichés de IA.</strong>
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Licencia-MIT-2563EB?style=for-the-badge" alt="Licencia MIT" /></a>
+  <img src="https://img.shields.io/badge/Agentes-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20Windsurf-059669?style=for-the-badge" alt="Multi-Agente" />
+  <img src="https://img.shields.io/badge/Frameworks-React%20%7C%20Next%20%7C%20Vue%20%7C%20Angular%20%7C%20Astro%20%7C%20HTML-7C3AED?style=for-the-badge" alt="Multi-Framework" />
+  <img src="https://img.shields.io/badge/Estilo%20%231-Chromatic%20Motion-EC4899?style=for-the-badge" alt="Estilo 1 Chromatic Motion" />
+</p>
+
+---
+
+## Estilo #1 en Acción — Chromatic Motion
+
+Demo real grabada con Playwright + cursor interactivo probando la **Esfera 3D arrastrable**, el **Selector de 6 ambientes globales**, el **Dock elástico con cuerda SVG**, el **Micro-Tilt 3D**, las **Láminas horizontales expansibles** y el **Campo magnético de flechas** en tiempo real:
+
+<p align="center">
+  <img src="assets/media/01-chromatic-motion/demo-preview.gif" alt="Demo interactiva de OpenDev UI Studio — Estilo #1 Chromatic Motion" width="100%" />
+</p>
+
+<p align="center">
+  <a href="assets/media/01-chromatic-motion/demo.mp4"><strong>Ver video HD (MP4)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="assets/media/01-chromatic-motion/demo.webm"><strong>Video ligero (WebM)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="demos/01-chromatic-motion/index.html"><strong>Código fuente de la demo viva</strong></a> &nbsp;&middot;&nbsp;
+  <a href="assets/media/01-chromatic-motion/preview-desktop.png"><strong>Captura 1440px</strong></a> &nbsp;&middot;&nbsp;
+  <a href="assets/media/01-chromatic-motion/preview-mobile.png"><strong>Captura 393px</strong></a>
+</p>
+
+---
+
+## Instalación en 1 Comando
+
+Los instaladores detectan automáticamente los agentes instalados en tu equipo (o te permiten elegir exactamente cuáles configurar) sin sobrescribir tus reglas previas gracias a bloques gestionados (`OPENDEV-UI-STUDIO:START/END`).
+
+### Windows (PowerShell 5.1+)
+
+```powershell
+irm https://raw.githubusercontent.com/hebertsb/opendev-ui-studio/main/install.ps1 | iex
+```
+
+Opciones avanzadas desde el repositorio clonado:
+
+```powershell
+# Instalar en todos los agentes soportados apuntando a un proyecto específico
+.\install.ps1 -Agents all -ProjectDir "C:\ruta\a\tu-proyecto"
+
+# Previsualizar cambios sin escribir archivos
+.\install.ps1 -Agents all -DryRun
+
+# Desinstalar limpiamente conservando tus reglas previas
+.\install.ps1 -Agents all -Uninstall
+```
+
+### macOS / Linux (Bash / Zsh)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/hebertsb/opendev-ui-studio/main/install.sh | bash
+```
+
+Opciones avanzadas:
+
+```bash
+# Seleccionar agentes específicos y carpeta de proyecto
+./install.sh --agents antigravity,claude-code,cursor --project-dir /ruta/a/tu-proyecto
+
+# Previsualizar o desinstalar
+./install.sh --agents all --dry-run
+./install.sh --agents all --uninstall
+```
+
+---
+
+## Compatibilidad Multi-Agente y Multi-Framework
+
+### Agentes de IA soportados
+
+| Agente | Artefactos instalados | Alcance |
+| :--- | :--- | :--- |
+| **Antigravity** | `~/.gemini/config/plugins/opendev-ui-studio/` (`plugin.json`, `rules/`, `skills/`, `catalog.json`) | Global |
+| **Claude Code** | `~/.claude/skills/chromatic-motion-frontend/`, `~/.claude/plugins/opendev-ui-studio/` y bloque en `CLAUDE.md` | Global + Proyecto |
+| **OpenAI Codex CLI** | `~/.codex/skills/chromatic-motion-frontend/` y bloque en `AGENTS.md` | Global + Proyecto |
+| **Cursor** | `.cursor/rules/opendev-ui-studio.mdc` (regla con `alwaysApply` y globs frontend) | Proyecto |
+| **Windsurf** | Bloque gestionado en `.windsurfrules` | Proyecto |
+
+### Frameworks soportados
+
+Todos los patrones operan con **CSS Custom Properties**, trigonometría nativa y `<canvas>`/`<svg>` sin dependencias pesadas. Consulta [`skills/chromatic-motion-frontend/references/adaptacion-frameworks.md`](skills/chromatic-motion-frontend/references/adaptacion-frameworks.md) para patrones de ciclo de vida y limpieza de `requestAnimationFrame` en:
+
+- **React / Next.js (App Router `'use client'`) / Vite**
+- **Vue 3 / Nuxt 3**
+- **Angular (Standalone + `NgZone.runOutsideAngular`)**
+- **Astro (cero JS por defecto + islas interactivas)**
+- **Svelte / SvelteKit**
+- **Tailwind CSS**
+- **HTML / CSS / JS Vanilla**
+
+---
+
+## Qué incluye el Estilo #1: `Chromatic Motion`
+
+1. **Cero clichés de IA:** abandona la columna angosta sobre fondo negro plano y prohíbe emojis como íconos de interfaz (reemplazados por SVGs geométricos limpios y capturas reales).
+2. **6 ambientes globales + 12 paletas cromáticas vivas:** `Aurora Pearl`, `Solar Citrus`, `Ocean Prism`, `Mint Studio`, `Berry Pop` y `Obsidian Neon` armonizados con `color-mix(in srgb, ...)` y sincronización dinámica (`--active-accent`, `--active-gradient`, `--active-soft`).
+3. **Carrusel Esférico 3D arrastrable:** proyección `sin/cos` con inercia, desenfoque de profundidad, `mask-image` suave en bordes y snap por el camino angular más corto.
+4. **Dock Elástico con cuerda SVG + Micro-Tilt 3D:** cápsula con overshoot (`cubic-bezier(0.22, 1.25, 0.36, 1)`), cuerda `<path>` vibrante y tarjetas con inclinación 3D al puntero.
+5. **Láminas Horizontales Expansibles:** 5 pilares a todo color en escritorio que colapsan automáticamente en acordeón táctil en móvil (`393px`).
+6. **Laboratorio Canvas 60fps (`DPR ≤ 2`):** Campo Magnético de Flechas (con órbita Lissajous en reposo), Constelación Orbital con repulsión al cursor e Isotipo 3D arrastrable.
+7. **Verificación visual automática:** captura obligatoria en **Escritorio (`1440×900`)** y **Móvil (`393×852`)** comprobando `pageerror = []` y `overflowX = 0px`.
+
+---
+
+## Catálogo de Estilos y Hoja de Ruta
+
+Definido de forma estructurada en [`catalog.json`](catalog.json) y [`PLAN_MAESTRO.md`](PLAN_MAESTRO.md):
+
+| # | Estilo | Categoría | Estado |
+| :-: | :--- | :--- | :--- |
+| **01** | **Chromatic Motion** | Web & Landing | **Disponible (v1.0.0 + Demo Viva + Video)** |
+| **02** | **Corporate Precision** | Web & Landing | Fase 2 — Próximamente |
+| **03** | **Luxury Editorial** | Web & Landing | Fase 2 — Próximamente |
+| **04** | **Kinetic Sport** | Web & Landing | Fase 2 — Próximamente |
+| **05** | **Playful Animated Studio** | Web & Landing | Fase 2 — Próximamente |
+| **06** | **Fintech & Cash Flow** | Dashboard | Fase 3 — Próximamente |
+| **07** | **Sales CRM Solar** | Dashboard | Fase 3 — Próximamente |
+| **08** | **AI & DevOps Command** | Dashboard | Fase 3 — Próximamente |
+| **09** | **Retail / Bakery / POS** | Dashboard | Fase 3 — Próximamente |
+| **10** | **Logistics & Order Tracking** | Dashboard | Fase 3 — Próximamente |
+| **+** | **`client-brand-adapter`** | Adaptador de Marca | Fase 4 — Próximamente |
+
+---
+
+## Prompts Recomendados
+
+Una vez instalado en tu agente de IA favorito, prueba prompts como:
+
+> *"Diseña una landing page en Next.js con estilo Chromatic Motion, carrusel esférico 3D arrastrable y selector de 6 ambientes globales. Verifícala en escritorio (1440px) y móvil (393px) antes de entregarla."*
+
+> *"Rediseña este portafolio en Astro eliminando el fondo oscuro genérico, añadiendo láminas horizontales expansibles, dock elástico con cuerda SVG y sincronización cromática en vivo."*
+
+---
+
+## Verificación Visual y Grabación de Video Demos
+
+El repositorio incluye un pipeline reproducible en [`scripts/`](scripts/) que usa `playwright-core` (sobre tu Google Chrome local, sin descargas pesadas) y `ffmpeg-static`:
+
+```powershell
+cd scripts
+npm install
+
+# Verificar render real en Escritorio (1440x900) y Móvil (393x852)
+npm run verify
+
+# Grabar video demo coreografiado con cursor real -> MP4 + WebM + GIF
+npm run record
+```
+
+---
+
+## Estructura del Repositorio
+
+```text
+opendev-ui-studio/
+├── plugin.json                  # Manifiesto oficial Antigravity
+├── catalog.json                 # Registro estructurado de los 10 estilos
+├── install.ps1 / install.sh     # Instaladores universales multi-agente
+├── rules/AGENTS.md              # Reglas permanentes de diseño frontend
+├── skills/
+│   └── chromatic-motion-frontend/
+│       ├── SKILL.md
+│       └── references/          # Paletas, 3D/Dock/Láminas, Canvas y Multi-Framework
+├── adapters/                    # Plantillas para Claude Code, Codex, Cursor y Windsurf
+├── demos/01-chromatic-motion/   # Demo interactiva viva autocontenida
+├── assets/media/                # Videos MP4/WebM, GIF y capturas verificadas
+└── scripts/                     # Verificación visual + grabador Playwright/FFmpeg
+```
+
+---
+
+## Licencia y Comunidad
+
+Publicado bajo licencia [MIT](LICENSE) por **Hebert SB** para el ecosistema **[OpenDev.lab](https://github.com/hebertsb)**.
+Las contribuciones, nuevos estilos y adaptadores de frameworks son bienvenidos mediante Pull Requests.
