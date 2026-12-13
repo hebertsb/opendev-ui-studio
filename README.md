@@ -199,7 +199,7 @@ Punto de venta táctil artesanal 100% sintético (**Masa Brava**): **6 ilustraci
 
 ## Estilo #11 en Acción — Logistics & Order Tracking (Fase 3)
 
-Panel de seguimiento logístico en tiempo real 100% sintético (**Ruta Viva**): **mapa cartográfico Canvas animado** con curvas Bézier y vehículo EV desplazándose al avanzar de tramo, **stepper vivo de 5 etapas**, **comprobante digital con firma SVG animada**, **fotografía fotorrealista de unidad EV de estudio**, **conmutador `Vista Despacho` / `Vista Cliente`**, **3 paletas logísticas** y **Modo Día Cartográfico / Noche Radar**:
+Panel de seguimiento logístico en tiempo real 100% sintético (**Ruta Viva**): **mapa GPS urbano real en Canvas** calle por calle (avenidas, parques, rotonda y tráfico ámbar en vivo), **recálculo interactivo a Ruta Rápida (`-7 min`)**, **flecha direccional GPS con indicaciones giro a giro**, **stepper vivo de 5 etapas**, **comprobante digital con firma SVG**, **fotografía fotorrealista de unidad EV**, **Vista Despacho / Vista Cliente** y **Modo Día Cartográfico / Noche Radar**:
 
 <p align="center">
   <img src="assets/media/11-logistics-order-tracking/demo-preview.gif" alt="Demo interactiva de OpenDev UI Studio — Estilo #11 Logistics & Order Tracking" width="100%" />

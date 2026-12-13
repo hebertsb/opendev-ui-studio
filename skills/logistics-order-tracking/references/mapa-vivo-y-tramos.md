@@ -1,32 +1,42 @@
-# Referencia Técnica — Mapa Cartográfico Canvas e Interpolación Bézier (`Logistics & Order Tracking`)
+# Referencia Técnica — Mapa GPS Urbano Calle por Calle y Ruta Más Rápida (`Logistics & Order Tracking`)
 
-## 1. Curva Bézier Cuadrática para Ruta y Posición del Vehículo
+## 1. Red Vial Compartida + Polilínea GPS (Nunca Arcos Aéreos)
 
-Para que un vehículo avance suavemente por la ruta al pulsar **`Avanzar tramo`**, interpola `currentT` hacia `targetT` (0.0 -> 0.25 -> 0.52 -> 0.78 -> 1.0) usando una curva Bézier cuadrática `(P0, P1, P2)`:
+Para que la interfaz luzca como un **GPS urbano real** (estilo Google Maps / Uber Fleet) y nunca como una curva flotando sobre bloques:
+
+1. Define una red vial compartida (`ROAD_X`, `ROAD_Y` + `ROUNDABOUT`) con avenidas principales (doble trazo: borde exterior + asfalto interior), calles secundarias, parques urbanos y etiquetas de avenidas.
+2. Construye cada ruta como una **polilínea ortogonal de vértices exactamente sobre las intersecciones de la red vial** (`path` estándar + `fastPath` más rápida evitando congestión).
+3. Dibuja:
+   - Ruta alterna más rápida en trazo punteado verde con globo flotante (`-7 min · Rápida`).
+   - Ruta activa con casing exterior, tramo pendiente, segmento ámbar si hay tráfico y tramo recorrido sólido.
+   - **Flecha direccional GPS orientada al rumbo de la calle** (`Math.atan2(b.y - a.y, b.x - a.x)`) con cono radial por delante.
+
+## 2. Muestreo de Polilínea por Distancia Real (`samplePolyline`)
 
 ```js
-function quadPoint(p0, p1, p2, t) {
-  const mt = 1 - t;
-  return {
-    x: mt * mt * p0.x + 2 * mt * t * p1.x + t * t * p2.x,
-    y: mt * mt * p0.y + 2 * mt * t * p1.y + t * t * p2.y,
-  };
-}
-
-function quadAngle(p0, p1, p2, t) {
-  const dx = 2 * (1 - t) * (p1.x - p0.x) + 2 * t * (p2.x - p1.x);
-  const dy = 2 * (1 - t) * (p1.y - p0.y) + 2 * t * (p2.y - p1.y);
-  return Math.atan2(dy, dx);
+function samplePolyline(pts, t) {
+  const segLens = [];
+  let total = 0;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const l = Math.hypot(pts[i + 1].x - pts[i].x, pts[i + 1].y - pts[i].y);
+    segLens.push(l);
+    total += l;
+  }
+  const target = Math.max(0, Math.min(1, t)) * total;
+  let acc = 0;
+  for (let i = 0; i < segLens.length; i++) {
+    const l = segLens[i];
+    if (acc + l >= target || i === segLens.length - 1) {
+      const localT = l > 0 ? Math.max(0, Math.min(1, (target - acc) / l)) : 0;
+      const a = pts[i], b = pts[i + 1];
+      return {
+        x: a.x + (b.x - a.x) * localT,
+        y: a.y + (b.y - a.y) * localT,
+        angle: Math.atan2(b.y - a.y, b.x - a.x),
+        segIdx: i,
+      };
+    }
+    acc += l;
+  }
 }
 ```
-
-## 2. Regla de Rendimiento y Primer Fotograma en Móvil
-
-- Usa `ResizeObserver` sobre el contenedor del canvas y `IntersectionObserver` para pausar `requestAnimationFrame` fuera de pantalla.
-- Mantén `drawnOnce = false` en cada `resize()` y al cambiar de tema (`Día Cartográfico` / `Noche Radar`) o de envío seleccionado, asegurando que el mapa repinte instantáneamente sin esperar scroll.
-
-## 3. Semántica Dual Día / Noche en Canvas
-
-Lee el tema activo (`state.tema === "oscuro"`) directamente al pintar:
-- **Día Cartográfico:** fondo `#EDF2F7`, bloques urbanos `#E2E8F0`, vías `#FFFFFF`, ruta proyectada `rgba(15,23,42,0.22)` y tramo completado con `--route`.
-- **Noche Radar:** fondo `#0E1729`, bloques urbanos `#16223A`, vías `rgba(148,163,184,0.12)`, ruta proyectada `rgba(148,163,184,0.28)` y tramo completado con brillo neón `--route-2`.

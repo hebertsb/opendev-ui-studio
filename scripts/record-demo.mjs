@@ -729,44 +729,45 @@ async function choreographRetailPosWarm(page) {
 }
 
 async function choreographLogisticsTracking(page) {
-  // Acto 1: Avanzar tramo (#RV-4091 -> Última Milla 82% -> Confirmar Entrega 100%)
-  await page.waitForTimeout(280);
+  // Acto 1: Activar "Ruta rápida (-7m)" para ver el GPS recalcular por Blvd. Norte evitando tráfico ámbar
+  await page.waitForTimeout(450);
+  const optBtn = await centerOf(page, "#optimizeRouteBtn");
+  await page.mouse.move(optBtn.x, optBtn.y, { steps: 8 });
+  await page.mouse.click(optBtn.x, optBtn.y);
+  await page.waitForTimeout(820);
+
+  // Acto 2: Avanzar tramo (#RV-4091 -> Última Milla 80% -> Confirmar Entrega 100%) girando por calles reales
   const adv1 = await centerOf(page, "#advanceStepBtn");
-  await page.mouse.move(adv1.x, adv1.y, { steps: 8 });
+  await page.mouse.move(adv1.x, adv1.y, { steps: 7 });
   await page.mouse.click(adv1.x, adv1.y);
-  await page.waitForTimeout(900);
+  await page.waitForTimeout(860);
 
   const adv2 = await centerOf(page, "#advanceStepBtn");
   await page.mouse.move(adv2.x, adv2.y, { steps: 6 });
   await page.mouse.click(adv2.x, adv2.y);
-  await page.waitForTimeout(950);
+  await page.waitForTimeout(920);
 
-  // Acto 2: Bajar brevemente para mostrar la ficha EV + firma digital de entrega verificada
-  await smoothScrollTo(page, 280, 460);
-  await page.waitForTimeout(780);
-
-  // Acto 3: Volver arriba, enfocar otro envío (#RV-4093 Café Sierra) y abrir Vista Cliente
-  await smoothScrollTo(page, 0, 440);
+  // Acto 3: Enfocar envío #RV-4093 (Café Sierra) con tráfico + abrir Vista Cliente
   const ship3 = await centerOf(page, `[data-ship-id="rv-4093"]`);
   await page.mouse.move(ship3.x, ship3.y, { steps: 7 });
   await page.mouse.click(ship3.x, ship3.y);
-  await page.waitForTimeout(480);
+  await page.waitForTimeout(540);
 
   const clientBtn = await centerOf(page, `.view-btn[data-view="client"]`);
   await page.mouse.move(clientBtn.x, clientBtn.y, { steps: 7 });
   await page.mouse.click(clientBtn.x, clientBtn.y);
-  await page.waitForTimeout(680);
+  await page.waitForTimeout(660);
 
-  // Acto 4: Probar paleta Esmeralda Express + Modo Noche Radar (el mapa Canvas cambia a radar nocturno)
+  // Acto 4: Paleta Esmeralda Express + Modo Noche Radar (mapa GPS nocturno completo)
   const esmDot = await centerOf(page, `.route-dot[data-ruta-id="esmeralda"]`);
-  await page.mouse.move(esmDot.x, esmDot.y, { steps: 7 });
+  await page.mouse.move(esmDot.x, esmDot.y, { steps: 6 });
   await page.mouse.click(esmDot.x, esmDot.y);
-  await page.waitForTimeout(260);
+  await page.waitForTimeout(240);
 
   const themeBtn = await centerOf(page, "#themeToggleBtn");
   await page.mouse.move(themeBtn.x, themeBtn.y, { steps: 7 });
   await page.mouse.click(themeBtn.x, themeBtn.y);
-  await page.waitForTimeout(980);
+  await page.waitForTimeout(960);
 
   // Acto 5: Restaurar Vista Despacho + Cobalto + Día Cartográfico para loop limpio
   const dispBtn = await centerOf(page, `.view-btn[data-view="dispatch"]`);

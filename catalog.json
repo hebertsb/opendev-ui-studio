@@ -283,9 +283,9 @@
         "cover": "assets/media/11-logistics-order-tracking/cover-blade.png"
       },
       "highlights": [
-        "Mapa cartográfico Canvas animado con rutas Bézier, hubs y vehículo desplazándose en tiempo real",
-        "Stepper interactivo de 5 etapas con botón Avanzar tramo, actualización de ETA y comprobante digital de entrega",
-        "Conmutador Vista Despacho / Vista Cliente, selector de 4 envíos activos y telemetría de cadena de frío",
+        "Mapa GPS urbano real en Canvas calle por calle (avenidas, parques, rotonda, tráfico ámbar y flecha orientada)",
+        "Recálculo en vivo a Ruta más rápida (-7 min) + indicaciones giro a giro y stepper interactivo de 5 etapas",
+        "Conmutador Vista Despacho / Vista Cliente, selector de 4 envíos activos y comprobante digital con firma SVG",
         "3 paletas logísticas (Cobalto, Esmeralda, Ámbar) + Modo Día Cartográfico / Noche Radar sincronizado en Canvas"
       ]
     },
