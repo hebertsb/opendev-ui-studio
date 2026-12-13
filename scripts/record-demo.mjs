@@ -42,7 +42,7 @@ async function injectDemoCursor(page) {
         margin-left: -17px;
         margin-top: -17px;
         border-radius: 50%;
-        border: 2.5px solid #2563EB;
+        border: 2.5px solid #10B981;
         background: rgba(56, 189, 248, 0.22);
         pointer-events: none;
         z-index: 999998;
@@ -77,13 +77,8 @@ async function injectDemoCursor(page) {
       }
     });
 
-    window.addEventListener("mousedown", () => {
-      halo.classList.add("is-clicking");
-    });
-
-    window.addEventListener("mouseup", () => {
-      setTimeout(() => halo.classList.remove("is-clicking"), 180);
-    });
+    window.addEventListener("mousedown", () => halo.classList.add("is-clicking"));
+    window.addEventListener("mouseup", () => setTimeout(() => halo.classList.remove("is-clicking"), 180));
   });
 }
 
@@ -113,6 +108,162 @@ async function centerOf(page, selector) {
   return { x: box.x + box.width / 2, y: box.y + box.height / 2, box };
 }
 
+async function sectionScrollY(page, id, offset = 82) {
+  return page.evaluate(
+    ({ targetId, off }) => {
+      const el = document.getElementById(targetId);
+      return el ? Math.max(0, el.getBoundingClientRect().top + window.scrollY - off) : 0;
+    },
+    { targetId: id, off: offset }
+  );
+}
+
+async function choreographChromaticMotion(page) {
+  const sphere = await centerOf(page, "#sphereViewport");
+  await page.mouse.move(sphere.x + 110, sphere.y, { steps: 18 });
+  await page.waitForTimeout(160);
+  await page.mouse.down();
+  await page.mouse.move(sphere.x - 150, sphere.y + 12, { steps: 28 });
+  await page.mouse.up();
+  await page.waitForTimeout(550);
+
+  const nextBtn = await centerOf(page, "#sphereNext");
+  await page.mouse.move(nextBtn.x, nextBtn.y, { steps: 16 });
+  await page.mouse.click(nextBtn.x, nextBtn.y);
+  await page.waitForTimeout(520);
+
+  for (const [themeId, pauseMs] of [["solar-citrus", 620], ["obsidian-neon", 950], ["ocean-prism", 620]]) {
+    const chip = await centerOf(page, `.theme-chip[data-theme-id="${themeId}"]`);
+    await page.mouse.move(chip.x, chip.y, { steps: 14 });
+    await page.mouse.click(chip.x, chip.y);
+    await page.waitForTimeout(pauseMs);
+  }
+
+  await smoothScrollTo(page, await sectionScrollY(page, "dock-section", 82), 640);
+  await page.waitForTimeout(220);
+
+  for (const filter of ["motion", "canvas", "all"]) {
+    const tab = await centerOf(page, `.dock-tab[data-filter="${filter}"]`);
+    await page.mouse.move(tab.x, tab.y, { steps: 14 });
+    await page.mouse.click(tab.x, tab.y);
+    await page.waitForTimeout(680);
+  }
+
+  const firstCard = await centerOf(page, ".tilt-card");
+  await page.mouse.move(firstCard.x - 60, firstCard.y - 24, { steps: 14 });
+  await page.mouse.move(firstCard.x + 68, firstCard.y + 20, { steps: 18 });
+  await page.waitForTimeout(260);
+
+  await smoothScrollTo(page, await sectionScrollY(page, "blades-section", 88), 680);
+  await page.waitForTimeout(260);
+
+  for (const nth of [3, 2]) {
+    const blade = await centerOf(page, `.blade:nth-child(${nth})`);
+    await page.mouse.move(blade.x, blade.y, { steps: 16 });
+    await page.mouse.click(blade.x, blade.y);
+    await page.waitForTimeout(640);
+  }
+
+  await smoothScrollTo(page, await sectionScrollY(page, "canvas-section", 94), 680);
+  await page.waitForTimeout(220);
+
+  const stage = await centerOf(page, "#canvasStage");
+  for (let i = 0; i <= 36; i++) {
+    const angle = (i / 36) * Math.PI * 2;
+    const px = stage.x + Math.cos(angle) * (stage.box.width * 0.28);
+    const py = stage.y + Math.sin(angle * 2) * (stage.box.height * 0.24);
+    await page.mouse.move(px, py, { steps: 2 });
+    await page.waitForTimeout(38);
+  }
+
+  const constBtn = await centerOf(page, `.mode-btn[data-canvas-mode="constellation"]`);
+  await page.mouse.move(constBtn.x, constBtn.y, { steps: 14 });
+  await page.mouse.click(constBtn.x, constBtn.y);
+  await page.mouse.move(stage.x + 20, stage.y, { steps: 18 });
+  await page.waitForTimeout(650);
+
+  await smoothScrollTo(page, 0, 720);
+  const auroraChip = await centerOf(page, `.theme-chip[data-theme-id="aurora-pearl"]`);
+  await page.mouse.move(auroraChip.x, auroraChip.y, { steps: 12 });
+  await page.mouse.click(auroraChip.x, auroraChip.y);
+  await page.waitForTimeout(450);
+}
+
+async function choreographCorporatePrecision(page) {
+  // Acto 1: Barrer Constelación del Hero + Arrastrar Isotipo 3D
+  const hero = await centerOf(page, "#heroStage");
+  await page.mouse.move(hero.x - 200, hero.y - 40, { steps: 8 });
+  await page.mouse.move(hero.x - 30, hero.y + 30, { steps: 8 });
+
+  const iso = await centerOf(page, "#logo3dStage");
+  await page.mouse.move(iso.x - 40, iso.y, { steps: 8 });
+  await page.mouse.down();
+  await page.mouse.move(iso.x + 110, iso.y - 44, { steps: 12 });
+  await page.mouse.up();
+  await page.waitForTimeout(450);
+
+  // Acto 2: Modo Noche + Acentos Ejecutivos (Índigo -> Coral)
+  const modeBtn = await centerOf(page, "#themeModeBtn");
+  await page.mouse.move(modeBtn.x, modeBtn.y, { steps: 8 });
+  await page.mouse.click(modeBtn.x, modeBtn.y);
+  await page.waitForTimeout(750);
+
+  for (const [acento, pauseMs] of [["indigo", 550], ["coral", 550]]) {
+    const btn = await centerOf(page, `.accent-btn[data-acento-id="${acento}"]`);
+    await page.mouse.move(btn.x, btn.y, { steps: 7 });
+    await page.mouse.click(btn.x, btn.y);
+    await page.waitForTimeout(pauseMs);
+  }
+
+  // Acto 3: Marquee Pausable + 4 Micro-Canvases de Servicios
+  await smoothScrollTo(page, await sectionScrollY(page, "services-section", 140), 480);
+  const marquee = await centerOf(page, ".marquee-viewport");
+  await page.mouse.move(marquee.x, marquee.y, { steps: 8 });
+  await page.waitForTimeout(550);
+
+  await smoothScrollTo(page, await sectionScrollY(page, "services-section", 64), 380);
+  await page.mouse.move(640, 380, { steps: 8 });
+  await page.waitForTimeout(800);
+
+  // Acto 4: Campo Magnético de Flechas + Cambio de acento en vivo
+  await smoothScrollTo(page, await sectionScrollY(page, "magnetic-section", 96), 480);
+  await page.waitForTimeout(180);
+
+  const cianBtn = await centerOf(page, `.mini-pill-btn[data-quick-acento="cian"]`);
+  await page.mouse.move(cianBtn.x, cianBtn.y, { steps: 8 });
+  await page.mouse.click(cianBtn.x, cianBtn.y);
+  await page.waitForTimeout(220);
+
+  const field = await centerOf(page, "#fieldStage");
+  for (let i = 0; i <= 20; i++) {
+    const angle = (i / 20) * Math.PI * 2;
+    const px = field.x + Math.cos(angle) * (field.box.width * 0.28);
+    const py = field.y + Math.sin(angle * 2) * (field.box.height * 0.24);
+    await page.mouse.move(px, py, { steps: 2 });
+    await page.waitForTimeout(30);
+  }
+
+  // Acto 5: Volver arriba y restaurar Modo Día + Esmeralda para loop limpio
+  await smoothScrollTo(page, 0, 500);
+  const esmBtn = await centerOf(page, `.accent-btn[data-acento-id="esmeralda"]`);
+  await page.mouse.move(esmBtn.x, esmBtn.y, { steps: 7 });
+  await page.mouse.click(esmBtn.x, esmBtn.y);
+  const backDay = await centerOf(page, "#themeModeBtn");
+  await page.mouse.move(backDay.x, backDay.y, { steps: 7 });
+  await page.mouse.click(backDay.x, backDay.y);
+  await page.waitForTimeout(450);
+}
+
+const CHOREOGRAPHIES = {
+  "01-chromatic-motion": choreographChromaticMotion,
+  "02-corporate-precision": choreographCorporatePrecision,
+};
+
+const runChoreography = CHOREOGRAPHIES[styleId];
+if (!runChoreography) {
+  throw new Error(`No hay coreografía definida para '${styleId}'. Disponibles: ${Object.keys(CHOREOGRAPHIES).join(", ")}`);
+}
+
 const { url, close } = await startStaticServer(demoDir);
 let browser;
 let rawVideoPath = "";
@@ -136,101 +287,7 @@ try {
   await page.waitForTimeout(550);
   await injectDemoCursor(page);
 
-  // --- Acto 1: Arrastrar la Esfera 3D y cambiar tarjeta frontal ---
-  const sphere = await centerOf(page, "#sphereViewport");
-  await page.mouse.move(sphere.x + 110, sphere.y, { steps: 18 });
-  await page.waitForTimeout(160);
-  await page.mouse.down();
-  await page.mouse.move(sphere.x - 150, sphere.y + 12, { steps: 28 });
-  await page.mouse.up();
-  await page.waitForTimeout(550);
-
-  // Clic en flecha siguiente de la esfera para mostrar snap y sincronización cromática
-  const nextBtn = await centerOf(page, "#sphereNext");
-  await page.mouse.move(nextBtn.x, nextBtn.y, { steps: 16 });
-  await page.mouse.click(nextBtn.x, nextBtn.y);
-  await page.waitForTimeout(520);
-
-  // --- Acto 2: Selector de los 6 Ambientes Globales ---
-  for (const [themeId, pauseMs] of [["solar-citrus", 620], ["obsidian-neon", 950], ["ocean-prism", 620]]) {
-    const chip = await centerOf(page, `.theme-chip[data-theme-id="${themeId}"]`);
-    await page.mouse.move(chip.x, chip.y, { steps: 14 });
-    await page.mouse.click(chip.x, chip.y);
-    await page.waitForTimeout(pauseMs);
-  }
-
-  // --- Acto 3: Dock Elástico con Cuerda SVG + Micro-Tilt 3D ---
-  const dockY = await page.evaluate(() => {
-    const el = document.getElementById("dock-section");
-    return el ? Math.max(0, el.getBoundingClientRect().top + window.scrollY - 82) : 640;
-  });
-  await smoothScrollTo(page, dockY, 640);
-  await page.waitForTimeout(220);
-
-  for (const filter of ["motion", "canvas", "all"]) {
-    const tab = await centerOf(page, `.dock-tab[data-filter="${filter}"]`);
-    await page.mouse.move(tab.x, tab.y, { steps: 14 });
-    await page.mouse.click(tab.x, tab.y);
-    await page.waitForTimeout(680);
-  }
-
-  // Pase suave sobre la primera tarjeta para lucir Micro-Tilt 3D
-  const firstCard = await centerOf(page, ".tilt-card");
-  await page.mouse.move(firstCard.x - 60, firstCard.y - 24, { steps: 14 });
-  await page.mouse.move(firstCard.x + 68, firstCard.y + 20, { steps: 18 });
-  await page.waitForTimeout(260);
-
-  // --- Acto 4: Láminas Horizontales Expansibles ---
-  const bladesY = await page.evaluate(() => {
-    const el = document.getElementById("blades-section");
-    return el ? Math.max(0, el.getBoundingClientRect().top + window.scrollY - 88) : 1380;
-  });
-  await smoothScrollTo(page, bladesY, 680);
-  await page.waitForTimeout(260);
-
-  const blade3 = await centerOf(page, ".blade:nth-child(3)");
-  await page.mouse.move(blade3.x, blade3.y, { steps: 16 });
-  await page.mouse.click(blade3.x, blade3.y);
-  await page.waitForTimeout(680);
-
-  const blade2 = await centerOf(page, ".blade:nth-child(2)");
-  await page.mouse.move(blade2.x, blade2.y, { steps: 16 });
-  await page.mouse.click(blade2.x, blade2.y);
-  await page.waitForTimeout(620);
-
-  // --- Acto 5: Campo Magnético de Flechas + Constelación ---
-  const canvasY = await page.evaluate(() => {
-    const el = document.getElementById("canvas-section");
-    return el ? Math.max(0, el.getBoundingClientRect().top + window.scrollY - 94) : 1960;
-  });
-  await smoothScrollTo(page, canvasY, 680);
-  await page.waitForTimeout(220);
-
-  const stage = await centerOf(page, "#canvasStage");
-  const w = stage.box.width;
-  const h = stage.box.height;
-  // Curva fluida sobre el campo magnético de flechas
-  for (let i = 0; i <= 36; i++) {
-    const angle = (i / 36) * Math.PI * 2;
-    const px = stage.x + Math.cos(angle) * (w * 0.28);
-    const py = stage.y + Math.sin(angle * 2) * (h * 0.24);
-    await page.mouse.move(px, py, { steps: 2 });
-    await page.waitForTimeout(38);
-  }
-
-  // Alternar brevemente a Constelación Orbital
-  const constBtn = await centerOf(page, `.mode-btn[data-canvas-mode="constellation"]`);
-  await page.mouse.move(constBtn.x, constBtn.y, { steps: 14 });
-  await page.mouse.click(constBtn.x, constBtn.y);
-  await page.mouse.move(stage.x + 20, stage.y, { steps: 18 });
-  await page.waitForTimeout(650);
-
-  // Volver suavemente arriba y restaurar Aurora Pearl para loop limpio
-  await smoothScrollTo(page, 0, 720);
-  const auroraChip = await centerOf(page, `.theme-chip[data-theme-id="aurora-pearl"]`);
-  await page.mouse.move(auroraChip.x, auroraChip.y, { steps: 12 });
-  await page.mouse.click(auroraChip.x, auroraChip.y);
-  await page.waitForTimeout(450);
+  await runChoreography(page);
 
   rawVideoPath = await page.video().path();
   await ctx.close();
@@ -244,57 +301,40 @@ try {
   await close();
 }
 
-// --- Transcodificación con ffmpeg-static -> MP4 + WebM + GIF optimizado ---
 const outMp4 = path.join(mediaDir, "demo.mp4");
 const outWebm = path.join(mediaDir, "demo.webm");
 const outGif = path.join(mediaDir, "demo-preview.gif");
 const palettePng = path.join(tmpDir, "palette.png");
 
-console.log("[record] Transcodificando MP4 (H.264)...");
+console.log(`[record] Transcodificando MP4 (${styleId})...`);
 execFileSync(
   ffmpegPath,
   [
-    "-y",
-    "-ss", "0.55",
-    "-i", rawVideoPath,
-    "-c:v", "libx264",
-    "-preset", "medium",
-    "-crf", "21",
-    "-pix_fmt", "yuv420p",
-    "-r", "30",
-    "-movflags", "+faststart",
-    "-an",
+    "-y", "-ss", "0.55", "-i", rawVideoPath,
+    "-c:v", "libx264", "-preset", "medium", "-crf", "21",
+    "-pix_fmt", "yuv420p", "-r", "30", "-movflags", "+faststart", "-an",
     outMp4,
   ],
   { stdio: "inherit" }
 );
 
-console.log("[record] Transcodificando WebM (VP9)...");
+console.log(`[record] Transcodificando WebM (${styleId})...`);
 execFileSync(
   ffmpegPath,
   [
-    "-y",
-    "-ss", "0.55",
-    "-i", rawVideoPath,
-    "-c:v", "libvpx-vp9",
-    "-crf", "32",
-    "-b:v", "0",
-    "-deadline", "good",
-    "-cpu-used", "4",
-    "-r", "30",
-    "-an",
+    "-y", "-ss", "0.55", "-i", rawVideoPath,
+    "-c:v", "libvpx-vp9", "-crf", "32", "-b:v", "0",
+    "-deadline", "good", "-cpu-used", "4", "-r", "30", "-an",
     outWebm,
   ],
   { stdio: "inherit" }
 );
 
-console.log("[record] Generando GIF optimizado para GitHub README...");
+console.log(`[record] Generando GIF optimizado (${styleId})...`);
 execFileSync(
   ffmpegPath,
   [
-    "-y",
-    "-ss", "0.55",
-    "-i", rawVideoPath,
+    "-y", "-ss", "0.55", "-i", rawVideoPath,
     "-vf", "fps=12,scale=780:-1:flags=lanczos,palettegen=max_colors=112:stats_mode=diff",
     palettePng,
   ],
@@ -304,10 +344,7 @@ execFileSync(
 execFileSync(
   ffmpegPath,
   [
-    "-y",
-    "-ss", "0.55",
-    "-i", rawVideoPath,
-    "-i", palettePng,
+    "-y", "-ss", "0.55", "-i", rawVideoPath, "-i", palettePng,
     "-lavfi", "fps=12,scale=780:-1:flags=lanczos[x];[x][1:v]paletteuse=dither=bayer:bayer_scale=3",
     outGif,
   ],

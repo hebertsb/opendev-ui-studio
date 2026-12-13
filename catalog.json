@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "suite": "OpenDev UI Studio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "repository": "https://github.com/hebertsb/opendev-ui-studio",
   "agents": [
     { "id": "antigravity", "name": "Antigravity", "target": "~/.gemini/config/plugins/opendev-ui-studio" },
@@ -49,11 +49,25 @@
       "number": 2,
       "name": "Corporate Precision",
       "category": "web-landing",
-      "status": "planned",
+      "status": "available",
       "phase": 2,
+      "skill": "skills/corporate-precision-frontend",
+      "demoPath": "demos/02-corporate-precision/index.html",
+      "media": {
+        "mp4": "assets/media/02-corporate-precision/demo.mp4",
+        "webm": "assets/media/02-corporate-precision/demo.webm",
+        "gif": "assets/media/02-corporate-precision/demo-preview.gif",
+        "desktop": "assets/media/02-corporate-precision/preview-desktop.png",
+        "mobile": "assets/media/02-corporate-precision/preview-mobile.png",
+        "cover": "assets/media/02-corporate-precision/cover-blade.png"
+      },
       "highlights": [
-        "Sistema Día/Noche corporativo con color-mix()",
-        "Constelación de nodos con repulsión y marquee pausable"
+        "Sistema dual Día/Noche armonizado con color-mix() y 5 acentos ejecutivos",
+        "Constelación de nodos con repulsión al cursor y 3 elipses orbitales",
+        "Isotipo 3D arrastrable con proyección perspectiva e inercia",
+        "Cinta Marquee infinita pausable al pasar el cursor",
+        "4 Micro-Canvases de servicios en vivo (Pipeline, Núcleo Orbital, Ondas Isométricas y Radar)",
+        "Campo magnético de flechas sincronizado con el acento corporativo"
       ]
     },
     {

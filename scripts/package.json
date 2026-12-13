@@ -6,7 +6,9 @@
   "description": "Herramientas de verificación visual PC/Móvil y grabación de video demos para OpenDev UI Studio.",
   "scripts": {
     "verify": "node verify-visual.mjs 01-chromatic-motion",
-    "record": "node record-demo.mjs 01-chromatic-motion"
+    "record": "node record-demo.mjs 01-chromatic-motion",
+    "verify:02": "node verify-visual.mjs 02-corporate-precision",
+    "record:02": "node record-demo.mjs 02-corporate-precision"
   },
   "dependencies": {
     "ffmpeg-static": "^5.2.0",

@@ -12,7 +12,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/Licencia-MIT-2563EB?style=for-the-badge" alt="Licencia MIT" /></a>
   <img src="https://img.shields.io/badge/Agentes-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20Windsurf-059669?style=for-the-badge" alt="Multi-Agente" />
   <img src="https://img.shields.io/badge/Frameworks-React%20%7C%20Next%20%7C%20Vue%20%7C%20Angular%20%7C%20Astro%20%7C%20HTML-7C3AED?style=for-the-badge" alt="Multi-Framework" />
-  <img src="https://img.shields.io/badge/Estilo%20%231-Chromatic%20Motion-EC4899?style=for-the-badge" alt="Estilo 1 Chromatic Motion" />
+  <img src="https://img.shields.io/badge/Estilos%20Disponibles-2%20%2F%2010%20(v1.1.0)-EC4899?style=for-the-badge" alt="Estilos Disponibles 2 de 10" />
 </p>
 
 ---
@@ -31,6 +31,24 @@ Demo real grabada con Playwright + cursor interactivo probando la **Esfera 3D ar
   <a href="demos/01-chromatic-motion/index.html"><strong>Código fuente de la demo viva</strong></a> &nbsp;&middot;&nbsp;
   <a href="assets/media/01-chromatic-motion/preview-desktop.png"><strong>Captura 1440px</strong></a> &nbsp;&middot;&nbsp;
   <a href="assets/media/01-chromatic-motion/preview-mobile.png"><strong>Captura 393px</strong></a>
+</p>
+
+---
+
+## Estilo #2 en Acción — Corporate Precision
+
+Demo real grabada con Playwright + cursor interactivo probando el **Sistema Dual Día/Noche armonizado con `color-mix()`**, **5 acentos ejecutivos**, **Constelación de nodos con repulsión**, **Isotipo 3D arrastrable**, **Marquee infinito pausable**, **4 Micro-Canvases de servicios (Pipeline, Núcleo Orbital, Ondas Isométricas y Radar)** y **Campo Magnético de Flechas**:
+
+<p align="center">
+  <img src="assets/media/02-corporate-precision/demo-preview.gif" alt="Demo interactiva de OpenDev UI Studio — Estilo #2 Corporate Precision" width="100%" />
+</p>
+
+<p align="center">
+  <a href="assets/media/02-corporate-precision/demo.mp4"><strong>Ver video HD (MP4)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="assets/media/02-corporate-precision/demo.webm"><strong>Video ligero (WebM)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="demos/02-corporate-precision/index.html"><strong>Código fuente de la demo viva</strong></a> &nbsp;&middot;&nbsp;
+  <a href="assets/media/02-corporate-precision/preview-desktop.png"><strong>Captura 1440px</strong></a> &nbsp;&middot;&nbsp;
+  <a href="assets/media/02-corporate-precision/preview-mobile.png"><strong>Captura 393px</strong></a>
 </p>
 
 ---
@@ -122,7 +140,7 @@ Definido de forma estructurada en [`catalog.json`](catalog.json) y [`PLAN_MAESTR
 | # | Estilo | Categoría | Estado |
 | :-: | :--- | :--- | :--- |
 | **01** | **Chromatic Motion** | Web & Landing | **Disponible (v1.0.0 + Demo Viva + Video)** |
-| **02** | **Corporate Precision** | Web & Landing | Fase 2 — Próximamente |
+| **02** | **Corporate Precision** | Web & Landing | **Disponible (v1.1.0 + Demo Viva + Video)** |
 | **03** | **Luxury Editorial** | Web & Landing | Fase 2 — Próximamente |
 | **04** | **Kinetic Sport** | Web & Landing | Fase 2 — Próximamente |
 | **05** | **Playful Animated Studio** | Web & Landing | Fase 2 — Próximamente |
@@ -143,6 +161,8 @@ Una vez instalado en tu agente de IA favorito, prueba prompts como:
 
 > *"Rediseña este portafolio en Astro eliminando el fondo oscuro genérico, añadiendo láminas horizontales expansibles, dock elástico con cuerda SVG y sincronización cromática en vivo."*
 
+> *"Construye la web corporativa de nuestra consultora tech con estilo Corporate Precision: Modo Día/Noche armonizado con color-mix(), Constelación de nodos en el Hero, 4 micro-canvases de servicios y verificación visual en 1440px y 393px."*
+
 ---
 
 ## Verificación Visual y Grabación de Video Demos
@@ -153,11 +173,13 @@ El repositorio incluye un pipeline reproducible en [`scripts/`](scripts/) que us
 cd scripts
 npm install
 
-# Verificar render real en Escritorio (1440x900) y Móvil (393x852)
+# Estilo #1: Chromatic Motion
 npm run verify
-
-# Grabar video demo coreografiado con cursor real -> MP4 + WebM + GIF
 npm run record
+
+# Estilo #2: Corporate Precision
+npm run verify:02
+npm run record:02
 ```
 
 ---

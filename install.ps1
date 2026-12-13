@@ -149,7 +149,7 @@ if ($NormalizedAgents -contains "all") {
 
 try {
   Write-Host ""
-  Write-Info "OpenDev UI Studio v1.0.0 — Estilo #1: Chromatic Motion"
+  Write-Info "OpenDev UI Studio v1.1.0 — Estilos #1 Chromatic Motion y #2 Corporate Precision"
   Write-Info ("Agentes seleccionados: " + ($Selected -join ", "))
   Write-Info ("Directorio de proyecto: " + $ProjectDir)
   if ($DryRun) { Write-Warn "Modo DryRun activo (no se modificarán archivos)." }
@@ -181,19 +181,29 @@ try {
       }
 
       "claude-code" {
-        $skillDest = Join-Path $HomeDir ".claude\skills\chromatic-motion-frontend"
+        $skillsBase = Join-Path $HomeDir ".claude\skills"
         $pluginDest = Join-Path $HomeDir ".claude\plugins\opendev-ui-studio"
         $claudeMd = Join-Path $ProjectDir "CLAUDE.md"
+        $skillDirs = if ($SourceRoot -and (Test-Path (Join-Path $SourceRoot "skills"))) {
+          Get-ChildItem -Path (Join-Path $SourceRoot "skills") -Directory
+        } else { @() }
         if ($Uninstall) {
-          foreach ($p in @($skillDest, $pluginDest)) {
+          foreach ($name in @("chromatic-motion-frontend", "corporate-precision-frontend")) {
+            $p = Join-Path $skillsBase $name
             if (Test-Path $p) {
               if ($DryRun) { Write-Ok "(DryRun) Eliminar $p" }
               else { Remove-Item -Path $p -Recurse -Force; Write-Ok "Eliminado $p" }
             }
           }
+          if (Test-Path $pluginDest) {
+            if ($DryRun) { Write-Ok "(DryRun) Eliminar $pluginDest" }
+            else { Remove-Item -Path $pluginDest -Recurse -Force; Write-Ok "Eliminado $pluginDest" }
+          }
           Remove-ManagedBlock $claudeMd
         } else {
-          Copy-DirClean (Join-Path $SourceRoot "skills\chromatic-motion-frontend") $skillDest
+          foreach ($dir in $skillDirs) {
+            Copy-DirClean $dir.FullName (Join-Path $skillsBase $dir.Name)
+          }
           Copy-DirClean (Join-Path $SourceRoot "adapters\claude-code\.claude-plugin") (Join-Path $pluginDest ".claude-plugin")
           Copy-DirClean (Join-Path $SourceRoot "skills") (Join-Path $pluginDest "skills")
           Upsert-ManagedBlock $claudeMd (Join-Path $SourceRoot "adapters\claude-code\CLAUDE.snippet.md")
@@ -201,16 +211,24 @@ try {
       }
 
       "codex" {
-        $skillDest = Join-Path $HomeDir ".codex\skills\chromatic-motion-frontend"
+        $skillsBase = Join-Path $HomeDir ".codex\skills"
         $agentsMd = Join-Path $ProjectDir "AGENTS.md"
+        $skillDirs = if ($SourceRoot -and (Test-Path (Join-Path $SourceRoot "skills"))) {
+          Get-ChildItem -Path (Join-Path $SourceRoot "skills") -Directory
+        } else { @() }
         if ($Uninstall) {
-          if (Test-Path $skillDest) {
-            if ($DryRun) { Write-Ok "(DryRun) Eliminar $skillDest" }
-            else { Remove-Item -Path $skillDest -Recurse -Force; Write-Ok "Eliminado $skillDest" }
+          foreach ($name in @("chromatic-motion-frontend", "corporate-precision-frontend")) {
+            $p = Join-Path $skillsBase $name
+            if (Test-Path $p) {
+              if ($DryRun) { Write-Ok "(DryRun) Eliminar $p" }
+              else { Remove-Item -Path $p -Recurse -Force; Write-Ok "Eliminado $p" }
+            }
           }
           Remove-ManagedBlock $agentsMd
         } else {
-          Copy-DirClean (Join-Path $SourceRoot "skills\chromatic-motion-frontend") $skillDest
+          foreach ($dir in $skillDirs) {
+            Copy-DirClean $dir.FullName (Join-Path $skillsBase $dir.Name)
+          }
           Upsert-ManagedBlock $agentsMd (Join-Path $SourceRoot "adapters\codex\AGENTS.snippet.md")
         }
       }

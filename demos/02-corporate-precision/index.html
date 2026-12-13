@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro" data-acento="esmeralda">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenDev UI Studio — 02 · Corporate Precision</title>
+  <meta name="description" content="Demo interactiva viva del Estilo #2 Corporate Precision de OpenDev UI Studio: sistema Día/Noche con color-mix(), 5 acentos ejecutivos, Constelación de nodos, Isotipo 3D arrastrable, Marquee pausable, 4 Micro-Canvases y Campo magnético de flechas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Capa base armonizada con color-mix() -->
+  <div class="bg-canvas-base" aria-hidden="true">
+    <div class="bg-grid-architectural"></div>
+  </div>
+
+  <!-- Barra de navegación ejecutiva + Día/Noche + 5 Acentos -->
+  <header class="topbar">
+    <div class="shell topbar__inner">
+      <a class="brand" href="#hero" aria-label="OpenDev UI Studio Corporate Precision">
+        <span class="brand__emblem" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36" fill="none">
+            <rect x="2" y="2" width="36" height="36" rx="10" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-width="1.6" />
+            <polygon points="20,8 30,14 30,26 20,32 10,26 10,14" stroke="var(--accent)" stroke-width="2.1" fill="none" />
+            <circle cx="20" cy="20" r="3.5" fill="var(--accent)" />
+          </svg>
+        </span>
+        <span class="brand__copy">
+          <span class="brand__name">OpenDev UI Studio</span>
+          <span class="brand__sub">02 · Corporate Precision</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Secciones corporativas">
+        <a href="#hero">Arquitectura</a>
+        <a href="#services-section">Micro-Canvases</a>
+        <a href="#magnetic-section">Campo Vectorial</a>
+      </nav>
+
+      <div class="controls-bar">
+        <div class="accent-picker" role="group" aria-label="Selector de 5 acentos corporativos">
+          <button type="button" class="accent-btn is-active" data-acento-id="esmeralda" title="Acento Esmeralda" aria-label="Acento Esmeralda">
+            <span class="accent-btn__swatch" style="background:#059669"></span>
+            <span class="accent-btn__label">Esmeralda</span>
+          </button>
+          <button type="button" class="accent-btn" data-acento-id="indigo" title="Acento Índigo" aria-label="Acento Índigo">
+            <span class="accent-btn__swatch" style="background:#4F46E5"></span>
+            <span class="accent-btn__label">Índigo</span>
+          </button>
+          <button type="button" class="accent-btn" data-acento-id="cian" title="Acento Cian" aria-label="Acento Cian">
+            <span class="accent-btn__swatch" style="background:#0284C7"></span>
+            <span class="accent-btn__label">Cian</span>
+          </button>
+          <button type="button" class="accent-btn" data-acento-id="coral" title="Acento Coral" aria-label="Acento Coral">
+            <span class="accent-btn__swatch" style="background:#E11D48"></span>
+            <span class="accent-btn__label">Coral</span>
+          </button>
+          <button type="button" class="accent-btn" data-acento-id="lima" title="Acento Lima" aria-label="Acento Lima">
+            <span class="accent-btn__swatch" style="background:#65A30D"></span>
+            <span class="accent-btn__label">Lima</span>
+          </button>
+        </div>
+
+        <button type="button" id="themeModeBtn" class="mode-toggle" aria-label="Alternar modo día y noche">
+          <span class="mode-toggle__icon" id="themeModeIcon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </span>
+          <span id="themeModeText">Noche</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO CORPORATIVO CON CONSTELACIÓN DE NODOS + ISOTIPO 3D ARRASTRABLE -->
+    <section id="hero" class="hero-wrap shell reveal is-visible">
+      <div class="hero-frame" id="heroStage">
+        <canvas id="constellationCanvas" class="hero-constellation" aria-hidden="true"></canvas>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-badges">
+              <span class="mono-badge">
+                <span class="status-dot" aria-hidden="true"></span>
+                Estilo #2 · Enterprise Ready
+              </span>
+              <span class="mono-badge mono-badge--muted" id="activeConfigReadout">Día · Esmeralda</span>
+            </div>
+
+            <h1 class="hero-title">
+              Precisión ejecutiva con <span class="accent-text">arquitectura viva</span>.
+            </h1>
+
+            <p class="hero-lead">
+              Diseñado para plataformas B2B, consultoras tecnológicas y sistemas críticos que exigen autoridad visual, lectura impecable en Día/Noche armonizado con <code>color-mix()</code> e interactividad sobria a 60fps.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#services-section" class="btn btn--primary btn-sheen magnetic-btn">
+                <span>Ver visualizadores</span>
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" /><path d="m13 6 6 6-6 6" />
+                </svg>
+              </a>
+              <button type="button" id="heroToggleTheme" class="btn btn--outline magnetic-btn">
+                <span>Probar Modo Noche</span>
+              </button>
+            </div>
+
+            <div class="kpi-strip" role="list" aria-label="Métricas de rendimiento y confianza">
+              <div class="kpi-item" role="listitem">
+                <span class="kpi-item__val">99.98%</span>
+                <span class="kpi-item__label">SLA Operativo</span>
+              </div>
+              <div class="kpi-item" role="listitem">
+                <span class="kpi-item__val">&lt; 14ms</span>
+                <span class="kpi-item__label">Latencia UI</span>
+              </div>
+              <div class="kpi-item" role="listitem">
+                <span class="kpi-item__val">60 FPS</span>
+                <span class="kpi-item__label">Canvas DPR ≤ 2</span>
+              </div>
+              <div class="kpi-item" role="listitem">
+                <span class="kpi-item__val">0 Deps</span>
+                <span class="kpi-item__label">Motor Nativo</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tarjeta de Isotipo 3D Arrastrable -->
+          <div class="hero-visual">
+            <div class="isotype-card" id="logo3dStage">
+              <div class="isotype-card__head">
+                <span class="mono-label">ISOTIPO 3D · PROYECCIÓN PERSPECTIVA</span>
+                <span class="mono-pill-mini" id="rotReadout">X:-16° · Y:23°</span>
+              </div>
+              <canvas id="logo3dCanvas" aria-label="Isotipo geométrico 3D arrastrable con inercia"></canvas>
+              <div class="isotype-card__foot">
+                <span class="drag-hint">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 8L22 12L18 16" /><path d="M6 8L2 12L6 16" /><path d="M2 12H22" />
+                  </svg>
+                  Arrastra el isotipo para rotarlo con inercia
+                </span>
+                <span class="mono-mini">FOV 290</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CINTA MARQUEE INFINITA PAUSABLE AL HOVER -->
+    <section class="marquee-section shell reveal" aria-label="Estándares y arquitectura empresarial">
+      <div class="marquee-box">
+        <div class="marquee-box__label">
+          <span>Arquitectura verificada</span>
+          <span class="mono-mini">Pausa al pasar el cursor</span>
+        </div>
+        <div class="marquee-viewport">
+          <div class="marquee-track" id="marqueeTrack">
+            <!-- Pista 1 -->
+            <div class="marquee-item">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Seguridad Zero-Trust</span>
+            </div>
+            <div class="marquee-item">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              <span>Telemetría en Tiempo Real</span>
+            </div>
+            <div class="marquee-item">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M9 21V9"/></svg>
+              <span>Diseño Multi-Framework</span>
+            </div>
+            <div class="marquee-item">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 17l6-6 4 4 6-8"/></svg>
+              <span>Contraste WCAG AA+</span>
+            </div>
+            <div class="marquee-item">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/></svg>
+              <span>Tokens color-mix() Nativos</span>
+            </div>
+            <div class="marquee-item">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="10" cy="18" r="2.5"/><path d="m8 7 8 1M7 8.5 9.5 16M16.5 10 11.5 16.5"/></svg>
+              <span>Constelación Interactiva</span>
+            </div>
+            <!-- Pista 2 duplicada para bucle continuo sin saltos -->
+            <div class="marquee-item" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Seguridad Zero-Trust</span>
+            </div>
+            <div class="marquee-item" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              <span>Telemetría en Tiempo Real</span>
+            </div>
+            <div class="marquee-item" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M9 21V9"/></svg>
+              <span>Diseño Multi-Framework</span>
+            </div>
+            <div class="marquee-item" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l6-6 4 4 6-8"/></svg>
+              <span>Contraste WCAG AA+</span>
+            </div>
+            <div class="marquee-item" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/></svg>
+              <span>Tokens color-mix() Nativos</span>
+            </div>
+            <div class="marquee-item" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="10" cy="18" r="2.5"/><path d="m8 7 8 1M7 8.5 9.5 16M16.5 10 11.5 16.5"/></svg>
+              <span>Constelación Interactiva</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 MICRO-CANVASES ANIMADOS DE SERVICIOS (REJILLA SIMÉTRICA 2x2) -->
+    <section id="services-section" class="section shell reveal">
+      <div class="section-head">
+        <div>
+          <h2 class="section-head__title">Visualizadores de Servicios en Vivo</h2>
+          <p class="section-head__sub">
+            Reemplaza ilustraciones genéricas de stock con 4 micro-canvases geométricos sincronizados con el acento corporativo y el modo Día/Noche activo.
+          </p>
+        </div>
+        <span class="mono-badge mono-badge--muted">4 Micro-Canvases · 60fps</span>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card">
+          <div class="service-card__viz">
+            <canvas id="vizPipeline" aria-label="Visualizador Pipeline de Flujo"></canvas>
+            <span class="viz-tag">01 · PIPELINE</span>
+          </div>
+          <div class="service-card__body">
+            <h3>Pipeline de Flujo Continuo</h3>
+            <p>Orquestación de datos en tres etapas conectadas con paquetes luminosos en trayectoria senoidal y trazabilidad en vivo.</p>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-card__viz">
+            <canvas id="vizOrbital" aria-label="Visualizador Núcleo Orbital"></canvas>
+            <span class="viz-tag">02 · ORBITAL CORE</span>
+          </div>
+          <div class="service-card__body">
+            <h3>Núcleo Orbital Multi-Satélite</h3>
+            <p>Arquitectura distribuida alrededor de un núcleo con pulso radial y cuatro nodos satélites sincronizados sobre anillo punteado.</p>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-card__viz">
+            <canvas id="vizWaves" aria-label="Visualizador Ondas Isométricas"></canvas>
+            <span class="viz-tag">03 · ISOMETRIC WAVES</span>
+          </div>
+          <div class="service-card__body">
+            <h3>Ondas Isométricas de Escalado</h3>
+            <p>Propagación elíptica concéntrica desde la pila central para representar resiliencia, red global y cobertura multi-región.</p>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-card__viz">
+            <canvas id="vizRadar" aria-label="Visualizador Radar Activo"></canvas>
+            <span class="viz-tag">04 · ACTIVE RADAR</span>
+          </div>
+          <div class="service-card__body">
+            <h3>Radar de Monitoreo y Seguridad</h3>
+            <p>Haz giratorio continuo con detección de blips y decaimiento progresivo para tableros SOC, observabilidad y alertas críticas.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CAMPO MAGNÉTICO DE FLECHAS CORPORATIVO -->
+    <section id="magnetic-section" class="section shell reveal">
+      <div class="magnetic-panel">
+        <div class="magnetic-panel__info">
+          <span class="mono-badge">Vector Field · color-mix() Sync</span>
+          <h2 class="magnetic-panel__title">Campo Magnético de Precisión</h2>
+          <p class="magnetic-panel__desc">
+            Cada vector orienta su ángulo, longitud e intensidad hacia el puntero (o sigue una órbita Lissajous suave en reposo), heredando automáticamente el acento corporativo elegido arriba.
+          </p>
+
+          <div class="magnetic-metrics">
+            <div class="metric-tile">
+              <span class="metric-tile__label">Coordenadas</span>
+              <span class="metric-tile__val" id="fieldCoords">Auto · Lissajous</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-tile__label">Acento Activo</span>
+              <span class="metric-tile__val" id="fieldAccentName">Esmeralda</span>
+            </div>
+          </div>
+
+          <div class="quick-accents">
+            <button type="button" class="mini-pill-btn" data-quick-acento="esmeralda">Esmeralda</button>
+            <button type="button" class="mini-pill-btn" data-quick-acento="indigo">Índigo</button>
+            <button type="button" class="mini-pill-btn" data-quick-acento="cian">Cian</button>
+            <button type="button" class="mini-pill-btn" data-quick-acento="coral">Coral</button>
+            <button type="button" class="mini-pill-btn" data-quick-acento="lima">Lima</button>
+          </div>
+        </div>
+
+        <div class="magnetic-panel__stage" id="fieldStage">
+          <canvas id="fieldCanvas" aria-label="Campo magnético de flechas interactivo"></canvas>
+          <span class="stage-caption">Desliza el cursor sobre la matriz vectorial</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer shell">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <strong>OpenDev UI Studio</strong>
+        <span>Estilo #2: Corporate Precision · Licencia MIT</span>
+      </div>
+      <div class="footer__cmd">
+        <code id="installCmd">irm https://raw.githubusercontent.com/hebertsb/opendev-ui-studio/main/install.ps1 | iex</code>
+        <button type="button" class="btn btn--mini magnetic-btn" id="copyBtn">Copiar</button>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

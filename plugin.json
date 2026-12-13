@@ -1,8 +1,8 @@
 {
   "name": "opendev-ui-studio",
   "displayName": "OpenDev UI Studio",
-  "version": "1.0.0",
-  "description": "Suite Open Source multi-agente y multi-estilo de diseño frontend con movimiento real, cero clichés de IA y demos verificadas en PC y móvil. Incluye el Estilo #1: Chromatic Motion (6 ambientes globales, 12 paletas vivas, Esfera 3D arrastrable, Dock elástico con cuerda SVG, Láminas expansibles y efectos Canvas interactivos).",
+  "version": "1.1.0",
+  "description": "Suite Open Source multi-agente y multi-estilo de diseño frontend con movimiento real, cero clichés de IA y demos verificadas en PC y móvil. Incluye Estilo #1 Chromatic Motion y Estilo #2 Corporate Precision (Día/Noche con color-mix, Constelación de nodos, Isotipo 3D, Marquee pausable, 4 Micro-Canvases de servicios y Campo magnético de flechas).",
   "logo": "assets/logo.svg",
   "author": "OpenDev.lab (@hebertsb)",
   "license": "MIT",

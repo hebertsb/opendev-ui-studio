@@ -174,7 +174,7 @@ else
 fi
 
 echo ""
-info "OpenDev UI Studio v1.0.0 — Estilo #1: Chromatic Motion"
+info "OpenDev UI Studio v1.1.0 — Estilos #1 Chromatic Motion y #2 Corporate Precision"
 info "Agentes seleccionados: ${SELECTED[*]}"
 info "Directorio de proyecto: $PROJECT_DIR"
 [[ "$DRY_RUN" -eq 1 ]] && warn "Modo DryRun activo (no se modificarán archivos)."
@@ -203,35 +203,51 @@ for raw_agent in "${SELECTED[@]}"; do
       fi
       ;;
     claude-code)
-      skill_dest="$HOME/.claude/skills/chromatic-motion-frontend"
+      skills_base="$HOME/.claude/skills"
       plugin_dest="$HOME/.claude/plugins/opendev-ui-studio"
       claude_md="$PROJECT_DIR/CLAUDE.md"
       if [[ "$UNINSTALL" -eq 1 ]]; then
-        for p in "$skill_dest" "$plugin_dest"; do
+        for s in chromatic-motion-frontend corporate-precision-frontend; do
+          p="$skills_base/$s"
           if [[ -d "$p" ]]; then
             if [[ "$DRY_RUN" -eq 1 ]]; then ok "(DryRun) Eliminar $p"
             else rm -rf "$p"; ok "Eliminado $p"; fi
           fi
         done
+        if [[ -d "$plugin_dest" ]]; then
+          if [[ "$DRY_RUN" -eq 1 ]]; then ok "(DryRun) Eliminar $plugin_dest"
+          else rm -rf "$plugin_dest"; ok "Eliminado $plugin_dest"; fi
+        fi
         remove_managed_block "$claude_md"
       else
-        copy_dir_clean "$SOURCE_ROOT/skills/chromatic-motion-frontend" "$skill_dest"
+        for sdir in "$SOURCE_ROOT/skills"/*/; do
+          [[ -d "$sdir" ]] || continue
+          sname="$(basename "$sdir")"
+          copy_dir_clean "$sdir" "$skills_base/$sname"
+        done
         copy_dir_clean "$SOURCE_ROOT/adapters/claude-code/.claude-plugin" "$plugin_dest/.claude-plugin"
         copy_dir_clean "$SOURCE_ROOT/skills" "$plugin_dest/skills"
         upsert_managed_block "$claude_md" "$SOURCE_ROOT/adapters/claude-code/CLAUDE.snippet.md"
       fi
       ;;
     codex)
-      skill_dest="$HOME/.codex/skills/chromatic-motion-frontend"
+      skills_base="$HOME/.codex/skills"
       agents_md="$PROJECT_DIR/AGENTS.md"
       if [[ "$UNINSTALL" -eq 1 ]]; then
-        if [[ -d "$skill_dest" ]]; then
-          if [[ "$DRY_RUN" -eq 1 ]]; then ok "(DryRun) Eliminar $skill_dest"
-          else rm -rf "$skill_dest"; ok "Eliminado $skill_dest"; fi
-        fi
+        for s in chromatic-motion-frontend corporate-precision-frontend; do
+          p="$skills_base/$s"
+          if [[ -d "$p" ]]; then
+            if [[ "$DRY_RUN" -eq 1 ]]; then ok "(DryRun) Eliminar $p"
+            else rm -rf "$p"; ok "Eliminado $p"; fi
+          fi
+        done
         remove_managed_block "$agents_md"
       else
-        copy_dir_clean "$SOURCE_ROOT/skills/chromatic-motion-frontend" "$skill_dest"
+        for sdir in "$SOURCE_ROOT/skills"/*/; do
+          [[ -d "$sdir" ]] || continue
+          sname="$(basename "$sdir")"
+          copy_dir_clean "$sdir" "$skills_base/$sname"
+        done
         upsert_managed_block "$agents_md" "$SOURCE_ROOT/adapters/codex/AGENTS.snippet.md"
       fi
       ;;
