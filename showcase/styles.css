@@ -992,6 +992,8 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 720px) {
   .shell { width: calc(100% - 20px); padding: 12px 0 28px; gap: 20px; }
   .topbar { padding: 11px 12px; position: static; }
+  .topbar__actions { width: 100%; justify-content: space-between; gap: 6px; }
+  .topbar__actions .btn, .topbar__actions .theme-btn { padding: 7px 10px; font-size: 0.74rem; }
   .nav-links { display: none; }
   .hero__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery-controls { width: 100%; }
