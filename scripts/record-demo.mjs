@@ -484,6 +484,72 @@ async function choreographPlayfulStudio(page) {
   await page.waitForTimeout(420);
 }
 
+async function choreographFintechCashFlow(page) {
+  // Acto 1: Simular ingreso +$1,850 para hacer rodar el Odometer hacia arriba
+  const dep = await centerOf(page, "#depositDemoBtn");
+  await page.mouse.move(dep.x, dep.y, { steps: 8 });
+  await page.mouse.click(dep.x, dep.y);
+  await page.waitForTimeout(750);
+
+  // Acto 2: Abrir Modal Enviar Dinero -> elegir $1,400 -> enviar (Odometer rueda hacia abajo + fila viva)
+  const sendBtn = await centerOf(page, "#openTransferBtn");
+  await page.mouse.move(sendBtn.x, sendBtn.y, { steps: 7 });
+  await page.mouse.click(sendBtn.x, sendBtn.y);
+  await page.waitForTimeout(420);
+
+  const amt1400 = await centerOf(page, `.amt-btn[data-amt="1400"]`);
+  await page.mouse.move(amt1400.x, amt1400.y, { steps: 7 });
+  await page.mouse.click(amt1400.x, amt1400.y);
+  await page.waitForTimeout(300);
+
+  const confirmBtn = await centerOf(page, "#confirmTransferBtn");
+  await page.mouse.move(confirmBtn.x, confirmBtn.y, { steps: 7 });
+  await page.mouse.click(confirmBtn.x, confirmBtn.y);
+  await page.waitForTimeout(800);
+
+  // Acto 3: Tarjeta 3D Micro-Tilt + Cambio de acabado Ámbar + Congelar Tarjeta
+  const card = await centerOf(page, "#virtualCard");
+  await page.mouse.move(card.x - 95, card.y - 35, { steps: 8 });
+  await page.mouse.move(card.x + 95, card.y + 30, { steps: 10 });
+
+  const ambar = await centerOf(page, `.skin-dot[data-skin="ambar"]`);
+  await page.mouse.move(ambar.x, ambar.y, { steps: 7 });
+  await page.mouse.click(ambar.x, ambar.y);
+  await page.waitForTimeout(420);
+
+  const freeze = await centerOf(page, "#freezeToggle");
+  await page.mouse.move(freeze.x, freeze.y, { steps: 7 });
+  await page.mouse.click(freeze.x, freeze.y);
+  await page.waitForTimeout(780);
+
+  // Acto 4: Bajar a Aprobaciones + Transacciones en vivo -> Aprobar solicitud en 1 clic
+  await smoothScrollTo(page, await sectionScrollY(page, "approvalsSection", 88), 540);
+  await page.waitForTimeout(240);
+
+  const apBtn = await centerOf(page, `.approve-btn[data-approve-id="ap-1"]`);
+  await page.mouse.move(apBtn.x, apBtn.y, { steps: 7 });
+  await page.mouse.click(apBtn.x, apBtn.y);
+  await page.waitForTimeout(680);
+
+  // Acto 5: Cambiar a Modo Noche Fintech + volver arriba para ver el Odometer y Tarjeta 3D en Dark Mode
+  await smoothScrollTo(page, 0, 560);
+  const themeBtn = await centerOf(page, "#themeToggleBtn");
+  await page.mouse.move(themeBtn.x, themeBtn.y, { steps: 8 });
+  await page.mouse.click(themeBtn.x, themeBtn.y);
+  await page.waitForTimeout(900);
+
+  // Descongelar y volver a Cobalto + Día para cierre limpio
+  const freezeBack = await centerOf(page, "#freezeToggle");
+  await page.mouse.move(freezeBack.x, freezeBack.y, { steps: 6 });
+  await page.mouse.click(freezeBack.x, freezeBack.y);
+  const cob = await centerOf(page, `.skin-dot[data-skin="cobalto"]`);
+  await page.mouse.move(cob.x, cob.y, { steps: 6 });
+  await page.mouse.click(cob.x, cob.y);
+  await page.mouse.move(themeBtn.x, themeBtn.y, { steps: 6 });
+  await page.mouse.click(themeBtn.x, themeBtn.y);
+  await page.waitForTimeout(420);
+}
+
 const CHOREOGRAPHIES = {
   "01-chromatic-motion": choreographChromaticMotion,
   "02-corporate-precision": choreographCorporatePrecision,
@@ -491,6 +557,7 @@ const CHOREOGRAPHIES = {
   "04-thematic-realism": choreographThematicRealism,
   "05-kinetic-sport": choreographKineticSport,
   "06-playful-animated-studio": choreographPlayfulStudio,
+  "07-fintech-cash-flow": choreographFintechCashFlow,
 };
 
 const runChoreography = CHOREOGRAPHIES[styleId];

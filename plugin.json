@@ -1,8 +1,8 @@
 {
   "name": "opendev-ui-studio",
   "displayName": "OpenDev UI Studio",
-  "version": "1.5.0",
-  "description": "Suite Open Source multi-agente y multi-estilo (12 estilos) de diseño frontend con movimiento real, cero clichés de IA y demos verificadas en PC y móvil. Incluye los 6 estilos completos de Webs & Landings (Chromatic Motion, Corporate Precision, Luxury Editorial, Thematic Realism 2027, Kinetic Sport y Playful Animated Studio).",
+  "version": "1.6.0",
+  "description": "Suite Open Source multi-agente y multi-estilo (12 estilos) de diseño frontend con movimiento real, cero clichés de IA y demos verificadas en PC y móvil. Incluye 6 Webs & Landings + Estilo #7 Fintech & Cash Flow Dashboard (Odometer rodante, Freeze Card 3D, transferencias en vivo y aprobaciones).",
   "logo": "assets/logo.svg",
   "author": "OpenDev.lab (@hebertsb)",
   "license": "MIT",

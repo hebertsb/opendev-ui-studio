@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "suite": "OpenDev UI Studio",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "repository": "https://github.com/hebertsb/opendev-ui-studio",
   "agents": [
     { "id": "antigravity", "name": "Antigravity", "target": "~/.gemini/config/plugins/opendev-ui-studio" },
@@ -174,10 +174,23 @@
       "number": 7,
       "name": "Fintech & Cash Flow",
       "category": "dashboard",
-      "status": "planned",
+      "status": "available",
       "phase": 3,
+      "skill": "skills/fintech-cashflow-dashboard",
+      "demoPath": "demos/07-fintech-cash-flow/index.html",
+      "media": {
+        "mp4": "assets/media/07-fintech-cash-flow/demo.mp4",
+        "webm": "assets/media/07-fintech-cash-flow/demo.webm",
+        "gif": "assets/media/07-fintech-cash-flow/demo-preview.gif",
+        "desktop": "assets/media/07-fintech-cash-flow/preview-desktop.png",
+        "mobile": "assets/media/07-fintech-cash-flow/preview-mobile.png",
+        "cover": "assets/media/07-fintech-cash-flow/cover-blade.png"
+      },
       "highlights": [
-        "Contador mecánico Odometer/Split-Flap, tarjeta virtual 3D con Freeze en vivo, aprobaciones y flujo de caja"
+        "Contador mecánico rodante (Odometer) dígito a dígito al transferir o aprobar gastos",
+        "Tarjeta virtual corporativa 3D con micro-tilt, límite editable y efecto real Congelar Tarjeta",
+        "Envío rápido de dinero con actualización animada de saldo, flujo de caja e historial",
+        "Cola de aprobaciones en 1 clic, desglose por categorías y modo dual Día/Noche instantáneo"
       ]
     },
     {

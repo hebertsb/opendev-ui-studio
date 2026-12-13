@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro" data-card-skin="cobalto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenDev UI Studio — 07 · Fintech &amp; Cash Flow (CLARVA PAY)</title>
+  <meta name="description" content="Demo interactiva viva del Estilo #7 Fintech & Cash Flow de OpenDev UI Studio: contador mecánico rodante (Odometer), tarjeta corporativa 3D con Congelar Tarjeta, transferencias en vivo, aprobaciones en 1 clic, flujo de caja y modo Día/Noche." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- SIDEBAR CORPORATIVO -->
+    <aside class="sidebar" aria-label="Navegación principal">
+      <div class="sidebar__brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="32" height="32" fill="none">
+            <rect width="32" height="32" rx="9" fill="url(#clarvaGrad)" />
+            <path d="M10 17.5a6.5 6.5 0 1 1 11.4 4.2" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" />
+            <circle cx="16.5" cy="16" r="3" fill="#FFFFFF" />
+            <defs>
+              <linearGradient id="clarvaGrad" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#2563EB" />
+                <stop offset="100%" stop-color="#06B6D4" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <div>
+          <strong class="brand-name">Clarva Pay</strong>
+          <span class="brand-sub">07 · FINTECH STUDIO</span>
+        </div>
+      </div>
+
+      <nav class="side-nav" role="tablist" aria-label="Vistas del dashboard">
+        <button type="button" class="side-link is-active" role="tab" aria-selected="true" data-view="overview">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+          <span>Resumen</span>
+        </button>
+        <button type="button" class="side-link" role="tab" aria-selected="false" data-view="cards">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>
+          <span>Tarjetas</span>
+        </button>
+        <button type="button" class="side-link" role="tab" aria-selected="false" data-view="approvals">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Aprobaciones</span>
+          <span class="badge-count" id="pendingBadge">3</span>
+        </button>
+        <button type="button" class="side-link" role="tab" aria-selected="false" data-view="transactions">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16V4m0 0L3 8m4-4 4 4"/><path d="M17 8v12m0 0 4-4m-4 4-4-4"/></svg>
+          <span>Transacciones</span>
+        </button>
+      </nav>
+
+      <div class="sidebar__budget">
+        <div class="sidebar__budget-top">
+          <span>Presupuesto Mensual</span>
+          <strong id="sidebarBudgetPct">64%</strong>
+        </div>
+        <div class="mini-progress"><span id="sidebarBudgetBar" style="width:64%"></span></div>
+        <small id="sidebarBudgetText">$16,040 de $25,000 USD</small>
+      </div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL DEL DASHBOARD -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar__left">
+          <h1 class="topbar__title" id="viewHeading">Resumen de Tesorería</h1>
+          <span class="live-chip">
+            <span class="live-dot" aria-hidden="true"></span>
+            Sincronizado · Datos sintéticos
+          </span>
+        </div>
+
+        <div class="topbar__actions">
+          <button type="button" class="btn btn--ghost" id="depositDemoBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            <span>Ingreso +$1,850</span>
+          </button>
+          <button type="button" class="btn btn--primary" id="openTransferBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            <span>Enviar dinero</span>
+          </button>
+          <button type="button" class="theme-btn" id="themeToggleBtn" aria-label="Alternar modo día y noche">
+            <span id="themeIcon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </span>
+            <span id="themeLabel">Noche</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- BLOQUE PRINCIPAL SUPERIOR: ODOMETER BALANCE + TARJETA 3D CON FREEZE -->
+      <section class="dash-grid-top" id="panelTop">
+        <!-- Saldo Rodante Odometer + KPIs -->
+        <article class="panel balance-panel">
+          <div class="panel__head">
+            <div>
+              <span class="eyebrow">CUENTA OPERATIVA PRINCIPAL · USD</span>
+              <div class="odometer-wrap" aria-live="polite" aria-label="Saldo disponible">
+                <span class="odometer-currency">$</span>
+                <div class="odometer" id="balanceOdometer"></div>
+              </div>
+            </div>
+            <span class="delta-pill" id="balanceDelta">+12.4% este mes</span>
+          </div>
+
+          <div class="kpi-row">
+            <div class="kpi-card">
+              <span class="kpi-card__label">Ingresos (30d)</span>
+              <strong class="kpi-card__val is-positive" id="inflowVal">$28,450.00</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-card__label">Egresos (30d)</span>
+              <strong class="kpi-card__val" id="outflowVal">$16,040.00</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-card__label">Flujo Neto</span>
+              <strong class="kpi-card__val is-accent" id="netflowVal">+$12,410.00</strong>
+            </div>
+          </div>
+
+          <!-- Gráfico Interactivo de Flujo de Caja (6 Meses) -->
+          <div class="chart-section">
+            <div class="chart-head">
+              <div>
+                <h2>Flujo de Caja Semestral</h2>
+                <span class="muted-note" id="chartTooltip">Junio: Ingresos $28,450 · Gastos $16,040</span>
+              </div>
+              <div class="chart-legend">
+                <span><i class="leg-dot leg-dot--in"></i>Ingresos</span>
+                <span><i class="leg-dot leg-dot--out"></i>Gastos</span>
+              </div>
+            </div>
+            <div class="bar-chart" id="cashflowChart" role="img" aria-label="Gráfico de barras de flujo de caja"></div>
+          </div>
+        </article>
+
+        <!-- Tarjeta Virtual Corporativa 3D + Controles Freeze & Límite -->
+        <article class="panel card-studio-panel" id="cardStudioSection">
+          <div class="panel__head panel__head--tight">
+            <div>
+              <span class="eyebrow">TARJETA CORPORATIVA VIRTUAL</span>
+              <h2>Control Instantáneo</h2>
+            </div>
+            <span class="card-status-pill" id="cardStatusPill">ACTIVA</span>
+          </div>
+
+          <!-- Tarjeta 3D con Micro-Tilt y Velo Congelado -->
+          <div class="virtual-card-stage" id="cardStage">
+            <div class="virtual-card" id="virtualCard">
+              <div class="virtual-card__sheen" aria-hidden="true"></div>
+              <div class="virtual-card__frost" aria-hidden="true">
+                <div class="frost-badge">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <span>TARJETA CONGELADA</span>
+                </div>
+              </div>
+
+              <div class="vc-top">
+                <span class="vc-brand">CLARVA <em>BLACK</em></span>
+                <span class="vc-chip" aria-hidden="true"></span>
+              </div>
+
+              <div class="vc-number" id="vcNumber">4829&nbsp;&nbsp;9104&nbsp;&nbsp;3372&nbsp;&nbsp;8841</div>
+
+              <div class="vc-bottom">
+                <div>
+                  <span class="vc-meta-lbl">TITULAR</span>
+                  <strong class="vc-meta-val">SOFÍA MÉNDEZ</strong>
+                </div>
+                <div>
+                  <span class="vc-meta-lbl">VENCE</span>
+                  <strong class="vc-meta-val">09/29</strong>
+                </div>
+                <div>
+                  <span class="vc-meta-lbl">LÍMITE</span>
+                  <strong class="vc-meta-val" id="vcLimitBadge">$10,000</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Selector de Acabado + Botón Congelar + Slider de Límite -->
+          <div class="card-controls">
+            <div class="skin-row">
+              <span class="control-lbl">Acabado</span>
+              <div class="skin-dots" role="group" aria-label="Acabado de tarjeta virtual">
+                <button type="button" class="skin-dot is-active" data-skin="cobalto" style="background:linear-gradient(135deg,#2563EB,#06B6D4)" aria-label="Cobalto"></button>
+                <button type="button" class="skin-dot" data-skin="ambar" style="background:linear-gradient(135deg,#EA580C,#F59E0B)" aria-label="Ámbar"></button>
+                <button type="button" class="skin-dot" data-skin="esmeralda" style="background:linear-gradient(135deg,#059669,#10B981)" aria-label="Esmeralda"></button>
+                <button type="button" class="skin-dot" data-skin="obsidiana" style="background:linear-gradient(135deg,#1E293B,#020617)" aria-label="Obsidiana"></button>
+              </div>
+            </div>
+
+            <div class="freeze-row">
+              <div>
+                <strong>Congelar tarjeta</strong>
+                <span>Bloquea cargos en línea al instante</span>
+              </div>
+              <button type="button" class="toggle-switch" id="freezeToggle" role="switch" aria-checked="false" aria-label="Congelar tarjeta corporativa">
+                <span class="toggle-thumb"></span>
+              </button>
+            </div>
+
+            <label class="limit-control">
+              <span class="limit-control__top">
+                <span>Límite mensual asignado</span>
+                <strong id="limitDisplay">$10,000</strong>
+              </span>
+              <input type="range" id="limitSlider" min="2000" max="25000" step="500" value="10000" />
+            </label>
+          </div>
+        </article>
+      </section>
+
+      <!-- BLOQUE INFERIOR: APROBACIONES + DESGLOSE CATEGORÍAS + HISTORIAL VIVO -->
+      <section class="dash-grid-bottom">
+        <!-- Cola de Aprobaciones + Desglose por Categorías -->
+        <div class="bottom-left-col">
+          <article class="panel approvals-panel" id="approvalsSection">
+            <div class="panel__head panel__head--tight">
+              <div>
+                <span class="eyebrow">SOLICITUDES DEL EQUIPO</span>
+                <h2>Aprobaciones Pendientes</h2>
+              </div>
+              <span class="mono-pill" id="approvalsCounter">3 en espera</span>
+            </div>
+            <div class="approvals-list" id="approvalsList"></div>
+          </article>
+
+          <article class="panel breakdown-panel">
+            <div class="panel__head panel__head--tight">
+              <div>
+                <span class="eyebrow">DISTRIBUCIÓN DE GASTOS</span>
+                <h2>Desglose por Categoría</h2>
+              </div>
+              <strong class="mono-total" id="breakdownTotal">$16,040</strong>
+            </div>
+
+            <div class="donut-layout">
+              <svg class="donut-svg" viewBox="0 0 120 120" width="124" height="124" aria-hidden="true">
+                <circle cx="60" cy="60" r="44" fill="none" stroke="var(--line)" stroke-width="14" />
+                <circle id="ringCloud" cx="60" cy="60" r="44" fill="none" stroke="#2563EB" stroke-width="14" stroke-dasharray="102 277" stroke-dashoffset="0" transform="rotate(-90 60 60)" />
+                <circle id="ringOps" cx="60" cy="60" r="44" fill="none" stroke="#10B981" stroke-width="14" stroke-dasharray="78 277" stroke-dashoffset="-102" transform="rotate(-90 60 60)" />
+                <circle id="ringTravel" cx="60" cy="60" r="44" fill="none" stroke="#F59E0B" stroke-width="14" stroke-dasharray="56 277" stroke-dashoffset="-180" transform="rotate(-90 60 60)" />
+                <circle id="ringSoft" cx="60" cy="60" r="44" fill="none" stroke="#EC4899" stroke-width="14" stroke-dasharray="41 277" stroke-dashoffset="-236" transform="rotate(-90 60 60)" />
+              </svg>
+
+              <ul class="cat-list">
+                <li><i style="background:#2563EB"></i><span>Infraestructura Cloud</span><strong>37%</strong></li>
+                <li><i style="background:#10B981"></i><span>Operaciones &amp; Equipo</span><strong>28%</strong></li>
+                <li><i style="background:#F59E0B"></i><span>Viajes Corporativos</span><strong>20%</strong></li>
+                <li><i style="background:#EC4899"></i><span>Licencias &amp; SaaS</span><strong>15%</strong></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <!-- Historial Vivo de Transacciones con Filtros y Animación de Entrada -->
+        <article class="panel tx-panel" id="transactionsSection">
+          <div class="panel__head">
+            <div>
+              <span class="eyebrow">LIBRO MAYOR EN TIEMPO REAL</span>
+              <h2>Transacciones Recientes</h2>
+            </div>
+
+            <div class="tx-filters" role="group" aria-label="Filtrar transacciones">
+              <button type="button" class="filter-chip is-active" data-tx-filter="all">Todas</button>
+              <button type="button" class="filter-chip" data-tx-filter="in">Ingresos</button>
+              <button type="button" class="filter-chip" data-tx-filter="out">Gastos</button>
+              <button type="button" class="filter-chip" data-tx-filter="card">Tarjetas</button>
+            </div>
+          </div>
+
+          <div class="tx-list" id="txList" aria-live="polite"></div>
+        </article>
+      </section>
+
+      <footer class="dash-footer">
+        <span><strong>OpenDev UI Studio</strong> · Estilo #7: Fintech &amp; Cash Flow (Clarva Pay · Datos Sintéticos)</span>
+        <div class="footer-cmd">
+          <code id="installCmd">irm https://raw.githubusercontent.com/hebertsb/opendev-ui-studio/main/install.ps1 | iex</code>
+          <button type="button" class="btn btn--mini" id="copyBtn">Copiar</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- MODAL INTERACTIVO: ENVIAR DINERO -->
+  <div class="modal-backdrop" id="transferModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">TRANSFERENCIA INSTANTÁNEA</span>
+          <h3 id="modalTitle">Enviar dinero</h3>
+        </div>
+        <button type="button" class="close-btn" id="closeTransferBtn" aria-label="Cerrar ventana">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="transferForm" class="transfer-form">
+        <div class="quick-amounts" role="group" aria-label="Montos rápidos">
+          <button type="button" class="amt-btn" data-amt="250">$250</button>
+          <button type="button" class="amt-btn is-active" data-amt="650">$650</button>
+          <button type="button" class="amt-btn" data-amt="1400">$1,400</button>
+          <button type="button" class="amt-btn" data-amt="2500">$2,500</button>
+        </div>
+
+        <label class="form-field">
+          <span>Monto (USD)</span>
+          <input type="number" id="transferAmount" min="10" max="20000" step="10" value="650" required />
+        </label>
+
+        <label class="form-field">
+          <span>Destinatario</span>
+          <select id="transferRecipient">
+            <option value="NubeCloud Infraestructura|card">NubeCloud Infraestructura · Proveedor</option>
+            <option value="Studio Kora Diseño|out">Studio Kora Diseño · Agencia</option>
+            <option value="Diego Morales|out">Diego Morales · Ingeniería</option>
+            <option value="AeroLink Viajes|card">AeroLink Viajes · Corporativo</option>
+          </select>
+        </label>
+
+        <button type="submit" class="btn btn--primary btn--block" id="confirmTransferBtn">
+          Confirmar envío inmediato
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast de confirmación -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
