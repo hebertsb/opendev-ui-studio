@@ -12,7 +12,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/Licencia-MIT-2563EB?style=for-the-badge" alt="Licencia MIT" /></a>
   <img src="https://img.shields.io/badge/Agentes-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20Windsurf-059669?style=for-the-badge" alt="Multi-Agente" />
   <img src="https://img.shields.io/badge/Frameworks-React%20%7C%20Next%20%7C%20Vue%20%7C%20Angular%20%7C%20Astro%20%7C%20HTML-7C3AED?style=for-the-badge" alt="Multi-Framework" />
-  <img src="https://img.shields.io/badge/Estilos%20Disponibles-9%20%2F%2012%20(v1.8.0)-0284C7?style=for-the-badge" alt="Estilos Disponibles 9 de 12" />
+  <img src="https://img.shields.io/badge/Estilos%20Disponibles-10%20%2F%2012%20(v1.9.0)-C85A32?style=for-the-badge" alt="Estilos Disponibles 10 de 12" />
 </p>
 
 ---
@@ -179,6 +179,24 @@ Centro de control técnico 100% sintético (**Kestrel Ops**): **Radar Canvas int
 
 ---
 
+## Estilo #10 en Acción — Retail / Bakery / POS (Fase 3)
+
+Punto de venta táctil artesanal 100% sintético (**Masa Brava**): **6 ilustraciones editoriales de obrador a medida**, **animación física de producto volando al pedido (`flyToCart`)**, **descuento de stock en tiempo real**, **cobro en 2 toques con ticket digital animado**, **botón `+ Hornear lote`**, **ventas por hora**, **3 paletas artesanales (`Terracota`, `Matcha`, `Espresso`)** y **Modo Café Noche**:
+
+<p align="center">
+  <img src="assets/media/10-retail-pos-warm/demo-preview.gif" alt="Demo interactiva de OpenDev UI Studio — Estilo #10 Retail / Bakery / POS" width="100%" />
+</p>
+
+<p align="center">
+  <a href="assets/media/10-retail-pos-warm/demo.mp4"><strong>Ver video HD (MP4)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="assets/media/10-retail-pos-warm/demo.webm"><strong>Video ligero (WebM)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="demos/10-retail-pos-warm/index.html"><strong>Código fuente de la demo viva</strong></a> &nbsp;&middot;&nbsp;
+  <a href="assets/media/10-retail-pos-warm/preview-desktop.png"><strong>Captura 1440px</strong></a> &nbsp;&middot;&nbsp;
+  <a href="assets/media/10-retail-pos-warm/preview-mobile.png"><strong>Captura 393px</strong></a>
+</p>
+
+---
+
 ## Instalación en 1 Comando
 
 Los instaladores detectan automáticamente los agentes instalados en tu equipo (o te permiten elegir exactamente cuáles configurar) sin sobrescribir tus reglas previas gracias a bloques gestionados (`OPENDEV-UI-STUDIO:START/END`).
@@ -274,7 +292,7 @@ Definido de forma estructurada en [`catalog.json`](catalog.json) y [`PLAN_MAESTR
 | **07** | **Fintech & Cash Flow** | Dashboard | **Disponible (v1.6.0 + Demo Viva + Video)** |
 | **08** | **Sales CRM Solar** | Dashboard | **Disponible (v1.7.0 + Demo Viva + Video)** |
 | **09** | **AI & DevOps Command** | Dashboard | **Disponible (v1.8.0 + Demo Viva + Video)** |
-| **10** | **Retail / Bakery / POS** | Dashboard | Fase 3 — Próximamente |
+| **10** | **Retail / Bakery / POS** | Dashboard | **Disponible (v1.9.0 + Demo Viva + Video)** |
 | **11** | **Logistics & Order Tracking** | Dashboard | Fase 3 — Próximamente |
 | **12** | **Interactive Software Sandbox** | Dashboard | Fase 3 — Próximamente |
 | **+** | **`client-brand-adapter`** | Adaptador de Marca | Fase 4 — Próximamente |
@@ -336,6 +354,10 @@ npm run record:08
 # Estilo #9: AI & DevOps Command
 npm run verify:09
 npm run record:09
+
+# Estilo #10: Retail / Bakery / POS
+npm run verify:10
+npm run record:10
 ```
 
 ---

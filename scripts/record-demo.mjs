@@ -664,6 +664,70 @@ async function choreographAiDevopsCommand(page) {
   await page.waitForTimeout(550);
 }
 
+async function choreographRetailPosWarm(page) {
+  // Acto 1: Tocar Tarta Pistacho y Hogaza Masa Madre -> animación física volando a la comanda
+  await page.waitForTimeout(260);
+  for (const pid of ["p-tart", "p-sourdough"]) {
+    const card = await centerOf(page, `[data-product-id="${pid}"]`);
+    await page.mouse.move(card.x, card.y, { steps: 8 });
+    await page.mouse.click(card.x, card.y);
+    await page.waitForTimeout(560);
+  }
+
+  // Acto 2: Encuadrar comanda completa, elegir pago QR y Cobrar -> Ticket Digital Animado #1048
+  await smoothScrollTo(page, 190, 340);
+  await page.waitForTimeout(160);
+  const qrBtn = await centerOf(page, `.pay-btn[data-pay="QR"]`);
+  await page.mouse.move(qrBtn.x, qrBtn.y, { steps: 7 });
+  await page.mouse.click(qrBtn.x, qrBtn.y);
+  await page.waitForTimeout(260);
+
+  const payNow = await centerOf(page, "#checkoutBtn");
+  await page.mouse.move(payNow.x, payNow.y, { steps: 7 });
+  await page.mouse.click(payNow.x, payNow.y);
+  await page.waitForTimeout(820);
+
+  const closeRec = await centerOf(page, "#closeReceiptBtn");
+  await page.mouse.move(closeRec.x, closeRec.y, { steps: 6 });
+  await page.mouse.click(closeRec.x, closeRec.y);
+  await page.waitForTimeout(300);
+
+  // Acto 3: Volver arriba, Hornear lote (+6 u. stock) + cambiar a paleta Matcha Botánico
+  await smoothScrollTo(page, 0, 320);
+  await page.waitForTimeout(160);
+  const bake = await centerOf(page, "#bakeBatchBtn");
+  await page.mouse.move(bake.x, bake.y, { steps: 7 });
+  await page.mouse.click(bake.x, bake.y);
+  await page.waitForTimeout(520);
+
+  const matcha = await centerOf(page, `.pal-dot[data-pal-id="matcha"]`);
+  await page.mouse.move(matcha.x, matcha.y, { steps: 7 });
+  await page.mouse.click(matcha.x, matcha.y);
+  await page.waitForTimeout(320);
+
+  // Acto 4: Bajar para ver Ventas por Hora + Ticket #1048 recién emitido
+  await smoothScrollTo(page, await sectionScrollY(page, "hourlySection", 110), 540);
+  await page.waitForTimeout(780);
+
+  // Acto 5: Subir al obrador, probar Modo Café Noche y volver a Terracota + Día
+  await smoothScrollTo(page, 0, 540);
+  const themeBtn = await centerOf(page, "#themeToggleBtn");
+  await page.mouse.move(themeBtn.x, themeBtn.y, { steps: 7 });
+  await page.mouse.click(themeBtn.x, themeBtn.y);
+  await page.waitForTimeout(880);
+
+  const terra = await centerOf(page, `.pal-dot[data-pal-id="terracota"]`);
+  await page.mouse.move(terra.x, terra.y, { steps: 6 });
+  await page.mouse.click(terra.x, terra.y);
+  await page.waitForTimeout(160);
+
+  const themeBack = await centerOf(page, "#themeToggleBtn");
+  await page.mouse.move(themeBack.x, themeBack.y, { steps: 6 });
+  await page.mouse.click(themeBack.x, themeBack.y);
+  await page.mouse.move(640, 320, { steps: 10 });
+  await page.waitForTimeout(540);
+}
+
 const CHOREOGRAPHIES = {
   "01-chromatic-motion": choreographChromaticMotion,
   "02-corporate-precision": choreographCorporatePrecision,
@@ -674,6 +738,7 @@ const CHOREOGRAPHIES = {
   "07-fintech-cash-flow": choreographFintechCashFlow,
   "08-sales-crm-solar": choreographSalesCrmSolar,
   "09-ai-devops-command": choreographAiDevopsCommand,
+  "10-retail-pos-warm": choreographRetailPosWarm,
 };
 
 const runChoreography = CHOREOGRAPHIES[styleId];

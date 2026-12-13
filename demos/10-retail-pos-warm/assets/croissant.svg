@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="bg" cx="35%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#FDF8F0"/>
+      <stop offset="60%" stop-color="#F5E9D9"/>
+      <stop offset="100%" stop-color="#EAD8C0"/>
+    </radialGradient>
+    <radialGradient id="plateGrad" cx="42%" cy="36%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="72%" stop-color="#F6F0E6"/>
+      <stop offset="100%" stop-color="#E3D5C3"/>
+    </radialGradient>
+    <linearGradient id="crustMain" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#F4B662"/>
+      <stop offset="38%" stop-color="#DC832E"/>
+      <stop offset="78%" stop-color="#B85A17"/>
+      <stop offset="100%" stop-color="#8C3E0D"/>
+    </linearGradient>
+    <linearGradient id="crustHi" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FDE1A8"/>
+      <stop offset="55%" stop-color="#E89A42"/>
+      <stop offset="100%" stop-color="#B95D1B"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="22" stdDeviation="18" flood-color="#5B3418" flood-opacity="0.22"/>
+    </filter>
+    <filter id="pastryShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="4" dy="16" stdDeviation="12" flood-color="#4A250C" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <!-- Rayo de sol diagonal matutino -->
+  <polygon points="0,0 440,0 240,600 0,600" fill="#FFFFFF" opacity="0.24"/>
+
+  <!-- Plato artesanal cerámico -->
+  <ellipse cx="400" cy="336" rx="268" ry="178" fill="url(#plateGrad)" filter="url(#softShadow)"/>
+  <ellipse cx="400" cy="330" rx="224" ry="144" fill="none" stroke="#E5D7C4" stroke-width="2.5"/>
+  <ellipse cx="400" cy="332" rx="194" ry="120" fill="#FAF4EA" opacity="0.72"/>
+
+  <!-- Croissant laminado con capas doradas -->
+  <g filter="url(#pastryShadow)" transform="translate(400 318) rotate(-7)">
+    <!-- Puntas exteriores -->
+    <path d="M-212 36 C-222 10,-195 -46,-132 -68 C-98 -32,-106 34,-154 58 C-188 64,-204 54,-212 36Z" fill="url(#crustMain)"/>
+    <path d="M214 26 C224 0,196 -52,134 -72 C100 -34,108 32,158 56 C192 60,206 48,214 26Z" fill="url(#crustMain)"/>
+    <!-- Segmentos medios -->
+    <path d="M-148 -72 C-112 -106,-54 -116,-24 -102 C-10 -34,-30 42,-88 76 C-146 72,-162 2,-148 -72Z" fill="url(#crustHi)"/>
+    <path d="M148 -76 C112 -108,54 -118,24 -102 C10 -34,30 42,88 76 C146 72,162 0,148 -76Z" fill="url(#crustHi)"/>
+    <!-- Lomo central abombado -->
+    <path d="M-76 -110 C-26 -136,28 -136,76 -110 C98 -36,82 54,0 84 C-82 54,-98 -36,-76 -110Z" fill="url(#crustHi)"/>
+    <!-- Pliegues de hojaldre y brillo mantequilla -->
+    <path d="M-64 -96 C-22 -114,22 -114,64 -96" fill="none" stroke="#FFF2CE" stroke-width="7" stroke-linecap="round" opacity="0.65"/>
+    <path d="M-74 -54 C-26 -72,26 -72,74 -54" fill="none" stroke="#8F3F0D" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+    <path d="M-66 -4 C-20 -20,20 -20,66 -4" fill="none" stroke="#FFF0C6" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+    <path d="M-126 -46 C-112 -12,-112 24,-128 52" fill="none" stroke="#7A320A" stroke-width="3.5" opacity="0.4"/>
+    <path d="M126 -46 C112 -12,112 24,128 52" fill="none" stroke="#7A320A" stroke-width="3.5" opacity="0.4"/>
+  </g>
+
+  <!-- Migas crujientes sutiles sobre el plato -->
+  <g fill="#C97024" opacity="0.72">
+    <circle cx="238" cy="408" r="3.5"/>
+    <circle cx="254" cy="420" r="2.4"/>
+    <circle cx="536" cy="412" r="3.2"/>
+    <circle cx="556" cy="396" r="2.1"/>
+    <circle cx="486" cy="434" r="2.8"/>
+  </g>
+</svg>

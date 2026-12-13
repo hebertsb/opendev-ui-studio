@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro" data-obrador="terracota">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenDev UI Studio — 10 · Retail / Bakery / POS (MASA BRAVA)</title>
+  <meta name="description" content="Demo interactiva viva del Estilo #10 Retail / Bakery / POS de OpenDev UI Studio: punto de venta táctil cálido artesanal con fotografía de estudio, vuelo al carrito, control de horneado/stock, emisión animada de ticket y ventas por hora." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bakery-backdrop" aria-hidden="true"></div>
+
+  <div class="pos-shell">
+    <!-- BARRA SUPERIOR DE CAJA & OBRADOR -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="34" height="34" fill="none">
+            <rect width="36" height="36" rx="11" fill="url(#masaGrad)" />
+            <path d="M10.5 22.5c0-5 3.4-9 7.5-9s7.5 4 7.5 9H10.5Z" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" />
+            <path d="M14.5 14.5c.6 1.8 1.8 3.2 3.5 3.6M19.5 14.2c-.2 1.6-.9 3-2.1 4M11 25.5h14" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="masaGrad" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#C85A32" />
+                <stop offset="100%" stop-color="#E68A4C" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <div>
+          <strong class="brand__name">Masa Brava</strong>
+          <span class="brand__sub">10 · RETAIL / BAKERY / POS</span>
+        </div>
+      </div>
+
+      <div class="register-tabs" role="tablist" aria-label="Punto de venta activo">
+        <button type="button" class="reg-btn is-active" role="tab" aria-selected="true" data-register="salon">Caja #01 · Salón</button>
+        <button type="button" class="reg-btn" role="tab" aria-selected="false" data-register="barra">Barra Express</button>
+      </div>
+
+      <div class="topbar__right">
+        <div class="palette-picker" role="group" aria-label="Paletas artesanales">
+          <button type="button" class="pal-dot is-active" data-pal-id="terracota" style="background:linear-gradient(135deg,#C85A32,#E68A4C)" aria-label="Terracota Horno"></button>
+          <button type="button" class="pal-dot" data-pal-id="matcha" style="background:linear-gradient(135deg,#3F7D58,#6BA37C)" aria-label="Matcha Botánico"></button>
+          <button type="button" class="pal-dot" data-pal-id="espresso" style="background:linear-gradient(135deg,#8B5A2B,#C78C4E)" aria-label="Espresso Dorado"></button>
+        </div>
+
+        <button type="button" class="btn btn--soft" id="bakeBatchBtn">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Hornear lote</span>
+        </button>
+
+        <button type="button" class="theme-btn" id="themeToggleBtn" aria-label="Alternar modo Día Obrador y Noche Café">
+          <span id="themeIcon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </span>
+          <span id="themeLabel">Noche</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- CINTA DE 4 KPIS DEL TURNO (MISMA LÍNEA BASE) -->
+    <section class="kpi-strip" aria-label="Resumen del turno">
+      <article class="kpi-tile">
+        <div class="kpi-tile__top">
+          <span class="eyebrow">VENTAS DEL TURNO</span>
+          <span class="pill-ok" id="salesDeltaPill">+16.4%</span>
+        </div>
+        <strong class="kpi-tile__val is-brand" id="kpiSales">$1,284.50</strong>
+        <span class="kpi-tile__sub">Turno mañana · 07:00 – 15:00</span>
+      </article>
+
+      <article class="kpi-tile">
+        <div class="kpi-tile__top">
+          <span class="eyebrow">TICKETS EMITIDOS</span>
+          <span class="pill-soft" id="lastTicketPill">#1047</span>
+        </div>
+        <strong class="kpi-tile__val" id="kpiTickets">74</strong>
+        <span class="kpi-tile__sub">Tiempo medio en caja: 28 s</span>
+      </article>
+
+      <article class="kpi-tile">
+        <div class="kpi-tile__top">
+          <span class="eyebrow">TICKET PROMEDIO</span>
+          <span class="pill-ok">+9.2%</span>
+        </div>
+        <strong class="kpi-tile__val" id="kpiAvg">$17.36</strong>
+        <span class="kpi-tile__sub">2.6 piezas por cliente</span>
+      </article>
+
+      <article class="kpi-tile">
+        <div class="kpi-tile__top">
+          <span class="eyebrow">ALERTAS DE HORNO</span>
+          <span class="pill-warn" id="stockAlertPill">2 bajos</span>
+        </div>
+        <strong class="kpi-tile__val" id="kpiStockTotal">45 u.</strong>
+        <span class="kpi-tile__sub" id="kpiStockSub">Reponer almendra y pistacho</span>
+      </article>
+    </section>
+
+    <!-- ZONA PRINCIPAL POS: CATÁLOGO TÁCTIL + COMANDA ACTIVA -->
+    <section class="pos-workspace">
+      <!-- CATÁLOGO VISUAL -->
+      <article class="panel catalog-panel" id="catalogSection">
+        <div class="panel__head panel__head--tight">
+          <div>
+            <span class="eyebrow">CATÁLOGO TÁCTIL · TOCA PARA SUMAR A LA COMANDA</span>
+            <h2>Vitrina del Obrador</h2>
+          </div>
+          <div class="cat-tabs" role="tablist" aria-label="Categorías de productos">
+            <button type="button" class="cat-btn is-active" data-cat="todos">Todos</button>
+            <button type="button" class="cat-btn" data-cat="bolleria">Bollería</button>
+            <button type="button" class="cat-btn" data-cat="masa-madre">Masa Madre</button>
+            <button type="button" class="cat-btn" data-cat="cafe">Café</button>
+            <button type="button" class="cat-btn" data-cat="pasteleria">Pastelería</button>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <!-- Tarjetas con fotografía fotorrealista generadas por app.js -->
+        </div>
+      </article>
+
+      <!-- COMANDA ACTIVA & COBRO EN 2 TOQUES -->
+      <aside class="panel order-panel" id="orderPanel">
+        <div class="order-head" id="cartTarget">
+          <div>
+            <span class="eyebrow">COMANDA EN CURSO</span>
+            <h2 id="orderNumberTitle">Pedido #1048</h2>
+          </div>
+          <span class="pill-soft" id="cartCountPill">2 ítems</span>
+        </div>
+
+        <div class="service-switch" role="group" aria-label="Tipo de servicio">
+          <button type="button" class="svc-btn is-active" data-service="Para llevar">Para llevar</button>
+          <button type="button" class="svc-btn" data-service="Mesa Salón">Mesa Salón</button>
+        </div>
+
+        <div class="order-items" id="orderItems">
+          <!-- Líneas de pedido inyectadas por app.js -->
+        </div>
+
+        <div class="payment-block">
+          <span class="eyebrow">MÉTODO DE COBRO</span>
+          <div class="pay-methods" role="group" aria-label="Método de pago">
+            <button type="button" class="pay-btn is-active" data-pay="Tarjeta">Tarjeta</button>
+            <button type="button" class="pay-btn" data-pay="QR">QR</button>
+            <button type="button" class="pay-btn" data-pay="Efectivo">Efectivo</button>
+          </div>
+        </div>
+
+        <div class="order-totals">
+          <div class="tot-row"><span>Subtotal</span><strong id="subTotalVal">$9.30</strong></div>
+          <div class="tot-row"><span>Impuesto (8%)</span><strong id="taxVal">$0.74</strong></div>
+          <div class="tot-row tot-row--grand"><span>Total a cobrar</span><strong id="grandTotalVal">$10.04</strong></div>
+        </div>
+
+        <div class="order-actions">
+          <button type="button" class="btn btn--ghost" id="clearCartBtn">Limpiar</button>
+          <button type="button" class="btn btn--primary btn--grow" id="checkoutBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span id="checkoutBtnLabel">Cobrar $10.04</span>
+          </button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- BANDA OPERATIVA INFERIOR: VENTAS POR HORA + ÚLTIMOS TICKETS -->
+    <section class="ops-grid">
+      <article class="panel chart-panel" id="hourlySection">
+        <div class="panel__head panel__head--tight">
+          <div>
+            <span class="eyebrow">RITMO DE CAJA · FRANJA ACTUAL EN VIVO</span>
+            <h2>Ventas por Hora</h2>
+          </div>
+          <span class="pill-soft" id="peakHourPill">Pico 10:00 · $268</span>
+        </div>
+
+        <div class="hourly-bars" id="hourlyBars">
+          <!-- Barras inyectadas por app.js -->
+        </div>
+      </article>
+
+      <article class="panel receipts-panel" id="receiptsSection">
+        <div class="panel__head panel__head--tight">
+          <div>
+            <span class="eyebrow">ACTIVIDAD RECIENTE · DATOS SINTÉTICOS</span>
+            <h2>Últimos Tickets Emitidos</h2>
+          </div>
+          <span class="pill-ok">Sincronizado</span>
+        </div>
+
+        <div class="recent-list" id="recentList">
+          <!-- Tickets recientes inyectados por app.js -->
+        </div>
+      </article>
+    </section>
+
+    <footer class="pos-footer">
+      <span><strong>OpenDev UI Studio</strong> · Estilo #10: Retail / Bakery / POS (Masa Brava · Datos Sintéticos)</span>
+      <div class="footer-cmd">
+        <code id="installCmd">irm https://raw.githubusercontent.com/hebertsb/opendev-ui-studio/main/install.ps1 | iex</code>
+        <button type="button" class="btn btn--mini" id="copyBtn">Copiar</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL TICKET DIGITAL ANIMADO -->
+  <div class="modal-backdrop" id="receiptModal" hidden>
+    <div class="receipt-paper" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+      <div class="receipt-top">
+        <span class="eyebrow">COMPROBANTE EMITIDO · MASA BRAVA</span>
+        <h3 id="receiptTitle">Ticket #1048</h3>
+        <span class="receipt-meta" id="receiptMeta">Para llevar · Pagado con Tarjeta</span>
+      </div>
+
+      <div class="receipt-lines" id="receiptLines"></div>
+
+      <div class="receipt-total-box">
+        <span>TOTAL COBRADO</span>
+        <strong id="receiptTotal">$10.04</strong>
+      </div>
+
+      <button type="button" class="btn btn--primary btn--block" id="closeReceiptBtn">Nuevo pedido</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

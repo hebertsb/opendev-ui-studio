@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "suite": "OpenDev UI Studio",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "repository": "https://github.com/hebertsb/opendev-ui-studio",
   "agents": [
     { "id": "antigravity", "name": "Antigravity", "target": "~/.gemini/config/plugins/opendev-ui-studio" },
@@ -246,10 +246,23 @@
       "number": 10,
       "name": "Retail / Bakery / POS",
       "category": "dashboard",
-      "status": "planned",
+      "status": "available",
       "phase": 3,
+      "skill": "skills/retail-pos-warm",
+      "demoPath": "demos/10-retail-pos-warm/index.html",
+      "media": {
+        "mp4": "assets/media/10-retail-pos-warm/demo.mp4",
+        "webm": "assets/media/10-retail-pos-warm/demo.webm",
+        "gif": "assets/media/10-retail-pos-warm/demo-preview.gif",
+        "desktop": "assets/media/10-retail-pos-warm/preview-desktop.png",
+        "mobile": "assets/media/10-retail-pos-warm/preview-mobile.png",
+        "cover": "assets/media/10-retail-pos-warm/cover-blade.png"
+      },
       "highlights": [
-        "Ventas diarias, inventario, tickets y superficie táctil cálida"
+        "Superficie táctil artesanal con fotografía fotorrealista de estudio + 3 paletas (Terracota, Matcha, Espresso) y Modo Café Noche",
+        "Catálogo filtrable con animación física de producto volando al pedido y descuento de stock en tiempo real",
+        "Comanda interactiva con servicio, 3 métodos de pago y emisión de ticket digital animado al cobrar",
+        "Gráfica de ventas por hora en vivo, últimos tickets y botón + Hornear lote para reponer inventario"
       ]
     },
     {

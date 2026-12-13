@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="bg" cx="38%" cy="30%" r="76%">
+      <stop offset="0%" stop-color="#FDF8F1"/>
+      <stop offset="60%" stop-color="#F3E7D7"/>
+      <stop offset="100%" stop-color="#E4D1B8"/>
+    </radialGradient>
+    <linearGradient id="tray" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4AE84"/>
+      <stop offset="100%" stop-color="#A6794E"/>
+    </linearGradient>
+    <radialGradient id="coffee" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#C98850"/>
+      <stop offset="100%" stop-color="#653516"/>
+    </radialGradient>
+    <linearGradient id="bun" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#F2B463"/>
+      <stop offset="55%" stop-color="#CE7224"/>
+      <stop offset="100%" stop-color="#8F4110"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#4A2912" flood-opacity="0.26"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg)"/>
+
+  <!-- Bandeja de madera desayuno obrador -->
+  <rect x="96" y="128" width="608" height="354" rx="44" fill="url(#tray)" filter="url(#sh)"/>
+  <rect x="116" y="148" width="568" height="314" rx="32" fill="#FBF5EC"/>
+
+  <!-- Izquierda: Taza de café especialidad -->
+  <g transform="translate(268 306)" filter="url(#sh)">
+    <circle cx="0" cy="0" r="104" fill="#FFFFFF"/>
+    <circle cx="0" cy="0" r="90" fill="url(#coffee)"/>
+    <path d="M0 -34 C-16 -48,-36 -32,-22 -12 C-12 2,0 14,0 14 C0 14,12 2,22 -12 C36 -32,16 -48,0 -34Z" fill="#FFFBF2"/>
+    <path d="M0 20 C-24 14,-34 32,-16 42 C-4 46,4 46,16 42 C34 32,24 14,0 20Z" fill="#FFFBF2"/>
+  </g>
+
+  <!-- Derecha: Pieza brioche / roll de canela glaseado -->
+  <g transform="translate(524 306)" filter="url(#sh)">
+    <circle cx="0" cy="0" r="110" fill="#F4EBE0"/>
+    <circle cx="0" cy="0" r="88" fill="url(#bun)"/>
+    <path d="M0 -62 C44 -62,64 -26,54 14 C44 52,-2 68,-38 50 C-68 34,-70 -16,-38 -42 C-12 -60,26 -46,32 -14 C36 10,14 28,-8 22 C-24 16,-26 -6,-8 -14" fill="none" stroke="#FFF6E5" stroke-width="11" stroke-linecap="round"/>
+  </g>
+</svg>
