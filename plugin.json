@@ -1,8 +1,8 @@
 {
   "name": "opendev-ui-studio",
   "displayName": "OpenDev UI Studio",
-  "version": "1.9.0",
-  "description": "Suite Open Source multi-agente y multi-estilo (12 estilos) de diseño frontend con movimiento real, cero clichés de IA y demos verificadas en PC y móvil. Incluye 6 Webs & Landings + 4 Dashboards (Fintech, Sales CRM Solar, AI & DevOps Command y Retail/Bakery POS).",
+  "version": "1.10.0",
+  "description": "Suite Open Source multi-agente y multi-estilo (12 estilos) de diseño frontend con movimiento real, cero clichés de IA y demos verificadas en PC y móvil. Incluye 6 Webs & Landings + 5 Dashboards (Fintech, Sales CRM Solar, AI & DevOps, Retail POS y Logistics Tracking).",
   "logo": "assets/logo.svg",
   "author": "OpenDev.lab (@hebertsb)",
   "license": "MIT",

@@ -12,7 +12,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/Licencia-MIT-2563EB?style=for-the-badge" alt="Licencia MIT" /></a>
   <img src="https://img.shields.io/badge/Agentes-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20Windsurf-059669?style=for-the-badge" alt="Multi-Agente" />
   <img src="https://img.shields.io/badge/Frameworks-React%20%7C%20Next%20%7C%20Vue%20%7C%20Angular%20%7C%20Astro%20%7C%20HTML-7C3AED?style=for-the-badge" alt="Multi-Framework" />
-  <img src="https://img.shields.io/badge/Estilos%20Disponibles-10%20%2F%2012%20(v1.9.0)-C85A32?style=for-the-badge" alt="Estilos Disponibles 10 de 12" />
+  <img src="https://img.shields.io/badge/Estilos%20Disponibles-11%20%2F%2012%20(v1.10.0)-1D4ED8?style=for-the-badge" alt="Estilos Disponibles 11 de 12" />
 </p>
 
 ---
@@ -197,6 +197,24 @@ Punto de venta táctil artesanal 100% sintético (**Masa Brava**): **6 ilustraci
 
 ---
 
+## Estilo #11 en Acción — Logistics & Order Tracking (Fase 3)
+
+Panel de seguimiento logístico en tiempo real 100% sintético (**Ruta Viva**): **mapa cartográfico Canvas animado** con curvas Bézier y vehículo EV desplazándose al avanzar de tramo, **stepper vivo de 5 etapas**, **comprobante digital con firma SVG animada**, **fotografía fotorrealista de unidad EV de estudio**, **conmutador `Vista Despacho` / `Vista Cliente`**, **3 paletas logísticas** y **Modo Día Cartográfico / Noche Radar**:
+
+<p align="center">
+  <img src="assets/media/11-logistics-order-tracking/demo-preview.gif" alt="Demo interactiva de OpenDev UI Studio — Estilo #11 Logistics & Order Tracking" width="100%" />
+</p>
+
+<p align="center">
+  <a href="assets/media/11-logistics-order-tracking/demo.mp4"><strong>Ver video HD (MP4)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="assets/media/11-logistics-order-tracking/demo.webm"><strong>Video ligero (WebM)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="demos/11-logistics-order-tracking/index.html"><strong>Código fuente de la demo viva</strong></a> &nbsp;&middot;&nbsp;
+  <a href="assets/media/11-logistics-order-tracking/preview-desktop.png"><strong>Captura 1440px</strong></a> &nbsp;&middot;&nbsp;
+  <a href="assets/media/11-logistics-order-tracking/preview-mobile.png"><strong>Captura 393px</strong></a>
+</p>
+
+---
+
 ## Instalación en 1 Comando
 
 Los instaladores detectan automáticamente los agentes instalados en tu equipo (o te permiten elegir exactamente cuáles configurar) sin sobrescribir tus reglas previas gracias a bloques gestionados (`OPENDEV-UI-STUDIO:START/END`).
@@ -293,7 +311,7 @@ Definido de forma estructurada en [`catalog.json`](catalog.json) y [`PLAN_MAESTR
 | **08** | **Sales CRM Solar** | Dashboard | **Disponible (v1.7.0 + Demo Viva + Video)** |
 | **09** | **AI & DevOps Command** | Dashboard | **Disponible (v1.8.0 + Demo Viva + Video)** |
 | **10** | **Retail / Bakery / POS** | Dashboard | **Disponible (v1.9.0 + Demo Viva + Video)** |
-| **11** | **Logistics & Order Tracking** | Dashboard | Fase 3 — Próximamente |
+| **11** | **Logistics & Order Tracking** | Dashboard | **Disponible (v1.10.0 + Demo Viva + Video)** |
 | **12** | **Interactive Software Sandbox** | Dashboard | Fase 3 — Próximamente |
 | **+** | **`client-brand-adapter`** | Adaptador de Marca | Fase 4 — Próximamente |
 
@@ -358,6 +376,10 @@ npm run record:09
 # Estilo #10: Retail / Bakery / POS
 npm run verify:10
 npm run record:10
+
+# Estilo #11: Logistics & Order Tracking
+npm run verify:11
+npm run record:11
 ```
 
 ---

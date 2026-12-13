@@ -149,7 +149,7 @@ if ($NormalizedAgents -contains "all") {
 
 try {
   Write-Host ""
-  Write-Info "OpenDev UI Studio v1.9.0 — 10 Estilos Disponibles (6 Webs + 4 Dashboards)"
+  Write-Info "OpenDev UI Studio v1.10.0 — 11 Estilos Disponibles (6 Webs + 5 Dashboards)"
   Write-Info ("Agentes seleccionados: " + ($Selected -join ", "))
   Write-Info ("Directorio de proyecto: " + $ProjectDir)
   if ($DryRun) { Write-Warn "Modo DryRun activo (no se modificarán archivos)." }
@@ -188,7 +188,7 @@ try {
           Get-ChildItem -Path (Join-Path $SourceRoot "skills") -Directory
         } else { @() }
         if ($Uninstall) {
-          foreach ($name in @("chromatic-motion-frontend", "corporate-precision-frontend", "luxury-editorial-frontend", "thematic-realism-frontend", "kinetic-sport-frontend", "playful-animated-studio", "fintech-cashflow-dashboard", "sales-crm-solar", "ai-devops-command", "retail-pos-warm")) {
+          foreach ($name in @("chromatic-motion-frontend", "corporate-precision-frontend", "luxury-editorial-frontend", "thematic-realism-frontend", "kinetic-sport-frontend", "playful-animated-studio", "fintech-cashflow-dashboard", "sales-crm-solar", "ai-devops-command", "retail-pos-warm", "logistics-order-tracking")) {
             $p = Join-Path $skillsBase $name
             if (Test-Path $p) {
               if ($DryRun) { Write-Ok "(DryRun) Eliminar $p" }
@@ -217,7 +217,7 @@ try {
           Get-ChildItem -Path (Join-Path $SourceRoot "skills") -Directory
         } else { @() }
         if ($Uninstall) {
-          foreach ($name in @("chromatic-motion-frontend", "corporate-precision-frontend", "luxury-editorial-frontend", "thematic-realism-frontend", "kinetic-sport-frontend", "playful-animated-studio", "fintech-cashflow-dashboard", "sales-crm-solar", "ai-devops-command", "retail-pos-warm")) {
+          foreach ($name in @("chromatic-motion-frontend", "corporate-precision-frontend", "luxury-editorial-frontend", "thematic-realism-frontend", "kinetic-sport-frontend", "playful-animated-studio", "fintech-cashflow-dashboard", "sales-crm-solar", "ai-devops-command", "retail-pos-warm", "logistics-order-tracking")) {
             $p = Join-Path $skillsBase $name
             if (Test-Path $p) {
               if ($DryRun) { Write-Ok "(DryRun) Eliminar $p" }

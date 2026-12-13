@@ -728,6 +728,61 @@ async function choreographRetailPosWarm(page) {
   await page.waitForTimeout(540);
 }
 
+async function choreographLogisticsTracking(page) {
+  // Acto 1: Avanzar tramo (#RV-4091 -> Última Milla 82% -> Confirmar Entrega 100%)
+  await page.waitForTimeout(280);
+  const adv1 = await centerOf(page, "#advanceStepBtn");
+  await page.mouse.move(adv1.x, adv1.y, { steps: 8 });
+  await page.mouse.click(adv1.x, adv1.y);
+  await page.waitForTimeout(900);
+
+  const adv2 = await centerOf(page, "#advanceStepBtn");
+  await page.mouse.move(adv2.x, adv2.y, { steps: 6 });
+  await page.mouse.click(adv2.x, adv2.y);
+  await page.waitForTimeout(950);
+
+  // Acto 2: Bajar brevemente para mostrar la ficha EV + firma digital de entrega verificada
+  await smoothScrollTo(page, 280, 460);
+  await page.waitForTimeout(780);
+
+  // Acto 3: Volver arriba, enfocar otro envío (#RV-4093 Café Sierra) y abrir Vista Cliente
+  await smoothScrollTo(page, 0, 440);
+  const ship3 = await centerOf(page, `[data-ship-id="rv-4093"]`);
+  await page.mouse.move(ship3.x, ship3.y, { steps: 7 });
+  await page.mouse.click(ship3.x, ship3.y);
+  await page.waitForTimeout(480);
+
+  const clientBtn = await centerOf(page, `.view-btn[data-view="client"]`);
+  await page.mouse.move(clientBtn.x, clientBtn.y, { steps: 7 });
+  await page.mouse.click(clientBtn.x, clientBtn.y);
+  await page.waitForTimeout(680);
+
+  // Acto 4: Probar paleta Esmeralda Express + Modo Noche Radar (el mapa Canvas cambia a radar nocturno)
+  const esmDot = await centerOf(page, `.route-dot[data-ruta-id="esmeralda"]`);
+  await page.mouse.move(esmDot.x, esmDot.y, { steps: 7 });
+  await page.mouse.click(esmDot.x, esmDot.y);
+  await page.waitForTimeout(260);
+
+  const themeBtn = await centerOf(page, "#themeToggleBtn");
+  await page.mouse.move(themeBtn.x, themeBtn.y, { steps: 7 });
+  await page.mouse.click(themeBtn.x, themeBtn.y);
+  await page.waitForTimeout(980);
+
+  // Acto 5: Restaurar Vista Despacho + Cobalto + Día Cartográfico para loop limpio
+  const dispBtn = await centerOf(page, `.view-btn[data-view="dispatch"]`);
+  await page.mouse.move(dispBtn.x, dispBtn.y, { steps: 6 });
+  await page.mouse.click(dispBtn.x, dispBtn.y);
+  const cobDot = await centerOf(page, `.route-dot[data-ruta-id="cobalto"]`);
+  await page.mouse.move(cobDot.x, cobDot.y, { steps: 6 });
+  await page.mouse.click(cobDot.x, cobDot.y);
+  await page.waitForTimeout(160);
+  const themeBack = await centerOf(page, "#themeToggleBtn");
+  await page.mouse.move(themeBack.x, themeBack.y, { steps: 6 });
+  await page.mouse.click(themeBack.x, themeBack.y);
+  await page.mouse.move(640, 320, { steps: 10 });
+  await page.waitForTimeout(540);
+}
+
 const CHOREOGRAPHIES = {
   "01-chromatic-motion": choreographChromaticMotion,
   "02-corporate-precision": choreographCorporatePrecision,
@@ -739,6 +794,7 @@ const CHOREOGRAPHIES = {
   "08-sales-crm-solar": choreographSalesCrmSolar,
   "09-ai-devops-command": choreographAiDevopsCommand,
   "10-retail-pos-warm": choreographRetailPosWarm,
+  "11-logistics-order-tracking": choreographLogisticsTracking,
 };
 
 const runChoreography = CHOREOGRAPHIES[styleId];

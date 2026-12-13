@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "suite": "OpenDev UI Studio",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "repository": "https://github.com/hebertsb/opendev-ui-studio",
   "agents": [
     { "id": "antigravity", "name": "Antigravity", "target": "~/.gemini/config/plugins/opendev-ui-studio" },
@@ -270,10 +270,23 @@
       "number": 11,
       "name": "Logistics & Order Tracking",
       "category": "dashboard",
-      "status": "planned",
+      "status": "available",
       "phase": 3,
+      "skill": "skills/logistics-order-tracking",
+      "demoPath": "demos/11-logistics-order-tracking/index.html",
+      "media": {
+        "mp4": "assets/media/11-logistics-order-tracking/demo.mp4",
+        "webm": "assets/media/11-logistics-order-tracking/demo.webm",
+        "gif": "assets/media/11-logistics-order-tracking/demo-preview.gif",
+        "desktop": "assets/media/11-logistics-order-tracking/preview-desktop.png",
+        "mobile": "assets/media/11-logistics-order-tracking/preview-mobile.png",
+        "cover": "assets/media/11-logistics-order-tracking/cover-blade.png"
+      },
       "highlights": [
-        "Seguimiento en vivo, estados paso a paso y diseño móvil/tablet"
+        "Mapa cartográfico Canvas animado con rutas Bézier, hubs y vehículo desplazándose en tiempo real",
+        "Stepper interactivo de 5 etapas con botón Avanzar tramo, actualización de ETA y comprobante digital de entrega",
+        "Conmutador Vista Despacho / Vista Cliente, selector de 4 envíos activos y telemetría de cadena de frío",
+        "3 paletas logísticas (Cobalto, Esmeralda, Ámbar) + Modo Día Cartográfico / Noche Radar sincronizado en Canvas"
       ]
     },
     {

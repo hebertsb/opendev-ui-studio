@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro" data-ruta="cobalto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenDev UI Studio — 11 · Logistics &amp; Order Tracking (RUTA VIVA)</title>
+  <meta name="description" content="Demo interactiva viva del Estilo #11 Logistics &amp; Order Tracking de OpenDev UI Studio: mapa cartográfico Canvas animado, vehículo desplazándose sobre curva Bézier, stepper de 5 etapas, Vista Despacho/Cliente y comprobante digital de entrega." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="map-backdrop" aria-hidden="true"></div>
+
+  <div class="log-shell" id="logShell">
+    <!-- BARRA SUPERIOR DE DESPACHO -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="34" height="34" fill="none">
+            <rect width="36" height="36" rx="11" fill="url(#rutaGrad)" />
+            <path d="M10 25C10 19.5 14 19 18 16.5C22 14 25.5 13 25.5 10" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="3 3" />
+            <circle cx="10" cy="25" r="3" fill="#FFFFFF" />
+            <circle cx="25.5" cy="10" r="3.4" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1.8" />
+            <defs>
+              <linearGradient id="rutaGrad" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1D4ED8" />
+                <stop offset="100%" stop-color="#0EA5E9" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <div>
+          <strong class="brand__name">Ruta Viva</strong>
+          <span class="brand__sub">11 · LOGISTICS &amp; ORDER TRACKING</span>
+        </div>
+      </div>
+
+      <div class="view-tabs" role="tablist" aria-label="Modo de vista">
+        <button type="button" class="view-btn is-active" role="tab" aria-selected="true" data-view="dispatch">Vista Despacho</button>
+        <button type="button" class="view-btn" role="tab" aria-selected="false" data-view="client">Vista Cliente</button>
+      </div>
+
+      <div class="topbar__right">
+        <div class="route-picker" role="group" aria-label="Paletas logísticas">
+          <button type="button" class="route-dot is-active" data-ruta-id="cobalto" style="background:linear-gradient(135deg,#1D4ED8,#0EA5E9)" aria-label="Cobalto Ruta"></button>
+          <button type="button" class="route-dot" data-ruta-id="esmeralda" style="background:linear-gradient(135deg,#047857,#10B981)" aria-label="Esmeralda Express"></button>
+          <button type="button" class="route-dot" data-ruta-id="ambar" style="background:linear-gradient(135deg,#D97706,#F59E0B)" aria-label="Ámbar Carga"></button>
+        </div>
+
+        <button type="button" class="btn btn--primary" id="advanceStepBtn">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          <span id="advanceBtnLabel">Avanzar tramo</span>
+        </button>
+
+        <button type="button" class="theme-btn" id="themeToggleBtn" aria-label="Alternar Día Cartográfico y Noche Radar">
+          <span id="themeIcon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </span>
+          <span id="themeLabel">Radar</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- BANNER EXCLUSIVO DE VISTA CLIENTE (VISIBLE SOLO EN MODO CLIENTE) -->
+    <section class="client-banner" id="clientBanner" hidden>
+      <div class="client-banner__left">
+        <span class="pill-ok">ENLACE DE SEGUIMIENTO EN VIVO</span>
+        <h1 id="clientBannerTitle">Tu pedido #RV-4091 llega en 22 min</h1>
+        <p id="clientBannerSub">Unidad EV-14 · Conducido por Camila Ortiz · Cadena de frío verificada 4.2 °C</p>
+      </div>
+      <div class="client-banner__eta">
+        <span class="eyebrow">LLEGADA ESTIMADA</span>
+        <strong id="clientBannerEta">17:12</strong>
+      </div>
+    </section>
+
+    <!-- CINTA DE 4 KPIS DE FLOTA (SOLO EN VISTA DESPACHO) -->
+    <section class="kpi-strip" id="dispatchKpis" aria-label="Indicadores logísticos">
+      <article class="kpi-tile">
+        <div class="kpi-tile__top">
+          <span class="eyebrow">ENVÍOS EN RUTA</span>
+          <span class="pill-soft" id="activeFleetPill">4 unidades EV</span>
+        </div>
+        <strong class="kpi-tile__val is-route" id="kpiInTransit">3</strong>
+        <span class="kpi-tile__sub">Flota eléctrica urbana activa</span>
+      </article>
+
+      <article class="kpi-tile">
+        <div class="kpi-tile__top">
+          <span class="eyebrow">A TIEMPO (SLA)</span>
+          <span class="pill-ok">+1.8 pts</span>
+        </div>
+        <strong class="kpi-tile__val" id="kpiSla">98.4%</strong>
+        <span class="kpi-tile__sub">Ventana garantizada de 30 min</span>
+      </article>
+
+      <article class="kpi-tile">
+        <div class="kpi-tile__top">
+          <span class="eyebrow">ETA PROMEDIO</span>
+          <span class="pill-ok" id="etaPill">Tráfico fluido</span>
+        </div>
+        <strong class="kpi-tile__val" id="kpiEta">21 min</strong>
+        <span class="kpi-tile__sub">Corredor Pacífico &amp; Cordillera</span>
+      </article>
+
+      <article class="kpi-tile">
+        <div class="kpi-tile__top">
+          <span class="eyebrow">ENTREGADOS HOY</span>
+          <span class="pill-ok" id="deliveredDelta">+1 hoy</span>
+        </div>
+        <strong class="kpi-tile__val" id="kpiDelivered">142</strong>
+        <span class="kpi-tile__sub">100% con firma digital verificada</span>
+      </article>
+    </section>
+
+    <!-- ZONA PRINCIPAL: MAPA CARTOGRÁFICO CANVAS + LISTA DE ENVÍOS & STEPPER -->
+    <section class="tracking-grid">
+      <!-- MAPA VIVO EN CANVAS -->
+      <article class="panel map-panel" id="mapSection">
+        <div class="panel__head panel__head--tight">
+          <div>
+            <span class="eyebrow">TELEMETRÍA GPS EN VIVO · CURVA BÉZIER ACTIVA</span>
+            <h2 id="mapHeadline">Corredor Urbano · Guía #RV-4091</h2>
+          </div>
+          <span class="live-chip" id="liveRouteBadge">
+            <span class="pulse-dot"></span>
+            <span id="liveRouteStatus">EN RUTA · 52%</span>
+          </span>
+        </div>
+
+        <div class="map-stage">
+          <canvas id="routeMapCanvas" aria-label="Mapa de seguimiento logístico en vivo"></canvas>
+
+          <div class="map-hud">
+            <div class="hud-cell">
+              <span class="eyebrow">ORIGEN → DESTINO</span>
+              <strong id="hudRouteText">Hub Pacífico → Clínica Andina</strong>
+            </div>
+            <div class="hud-cell">
+              <span class="eyebrow">VELOCIDAD</span>
+              <strong id="hudSpeed">44 km/h</strong>
+            </div>
+            <div class="hud-cell">
+              <span class="eyebrow">SENSOR CARGA</span>
+              <strong id="hudSensor">4.2 °C · Óptimo</strong>
+            </div>
+            <div class="hud-cell">
+              <span class="eyebrow">ETA RESTANTE</span>
+              <strong id="hudEta" class="is-accent">22 min</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEPPER DE 5 TRAMOS -->
+        <div class="stepper-wrap" id="stepperSection">
+          <div class="stepper-bar" id="stepperBar">
+            <!-- 5 pasos inyectados por app.js -->
+          </div>
+        </div>
+      </article>
+
+      <!-- COLUMNA DERECHA: ENVÍOS ACTIVOS + FICHA DE UNIDAD EV / COMPROBANTE -->
+      <aside class="side-col">
+        <article class="panel shipments-panel" id="shipmentsSection">
+          <div class="panel__head panel__head--tight">
+            <div>
+              <span class="eyebrow">GUÍAS ACTIVAS · CLIC PARA ENFOCAR RUTA</span>
+              <h2>Despachos en Curso</h2>
+            </div>
+            <span class="pill-soft" id="selectedCodePill">#RV-4091</span>
+          </div>
+
+          <div class="shipments-list" id="shipmentsList">
+            <!-- 4 envíos sintéticos inyectados por app.js -->
+          </div>
+        </article>
+
+        <!-- FICHA DE UNIDAD EV / COMPROBANTE DIGITAL -->
+        <article class="panel unit-panel" id="unitPanel">
+          <div class="unit-media">
+            <img src="./assets/ev-van.jpg" alt="Unidad eléctrica de reparto urbano Ruta Viva" id="unitPhoto" />
+            <span class="unit-badge" id="unitBadge">UNIDAD EV-14 · 88% BAT</span>
+          </div>
+          <div class="unit-body">
+            <div class="unit-head">
+              <div>
+                <span class="eyebrow" id="unitEyebrow">CONDUCTOR ASIGNADO</span>
+                <h3 id="unitDriver">Camila Ortiz</h3>
+              </div>
+              <span class="pill-ok" id="unitVerifyPill">GPS Activo</span>
+            </div>
+
+            <div class="pod-box" id="podBox" hidden>
+              <span class="eyebrow">COMPROBANTE DIGITAL DE ENTREGA</span>
+              <svg class="pod-sig" viewBox="0 0 240 48" width="240" height="48" fill="none" aria-label="Firma digital de recepción">
+                <path class="sig-path" d="M12 34 C28 10, 44 10, 52 30 C60 44, 78 12, 98 24 C114 34, 132 14, 152 22 C170 28, 198 18, 228 24" stroke="var(--ok)" stroke-width="2.6" stroke-linecap="round" />
+              </svg>
+              <span class="pod-meta" id="podMeta">Recibido conforme · Sello criptográfico #RV-OK</span>
+            </div>
+          </div>
+        </article>
+      </aside>
+    </section>
+
+    <!-- BITÁCORA CRONOLÓGICA INFERIOR -->
+    <section class="panel timeline-panel" id="timelineSection">
+      <div class="panel__head panel__head--tight">
+        <div>
+          <span class="eyebrow">TRAZABILIDAD DE HITOS · DATOS SINTÉTICOS</span>
+          <h2>Bitácora del Envío Seleccionado</h2>
+        </div>
+        <span class="pill-soft" id="timelineCountPill">3 eventos registrados</span>
+      </div>
+
+      <div class="timeline-row" id="timelineList">
+        <!-- Eventos cronológicos inyectados por app.js -->
+      </div>
+    </section>
+
+    <footer class="log-footer">
+      <span><strong>OpenDev UI Studio</strong> · Estilo #11: Logistics &amp; Order Tracking (Ruta Viva · Datos Sintéticos)</span>
+      <div class="footer-cmd">
+        <code id="installCmd">irm https://raw.githubusercontent.com/hebertsb/opendev-ui-studio/main/install.ps1 | iex</code>
+        <button type="button" class="btn btn--mini" id="copyBtn">Copiar</button>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
