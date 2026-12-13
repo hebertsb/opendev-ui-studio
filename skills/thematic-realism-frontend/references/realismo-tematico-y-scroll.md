@@ -44,5 +44,5 @@ Envuelve cada palabra de una declaración clave en `<span class="reveal-word">` 
 
 En lugar de un formulario pasivo de contacto, incrusta una calculadora operativa con estado real:
 - Selectores de origen, destino, peso/volumen y modalidad (`Carretera`, `Marítimo`, `Aéreo`).
-- Cálculo determinista instantáneo de rango estimado (`€2,100 – €2,800`), tiempo de tránsito (`3–4 días`) y huella de CO₂, actualizándose en vivo con `tabular-nums`.
-- Botón de confirmación interactivo con código de referencia generado (`NL-2027-XXXX`).
+- Cálculo determinista instantáneo de rango estimado (`$2,100 – $2,800`), tiempo de tránsito (`3–4 días`) y huella de CO₂, actualizándose en vivo con `tabular-nums`.
+- Botón de confirmación interactivo con código de referencia sintético generado (`VC-2027-XXXX`).

@@ -1,4 +1,4 @@
-// OpenDev UI Studio — Demo Estilo #4: Thematic Realism (Northline 2027)
+// OpenDev UI Studio — Demo Estilo #4: Thematic Realism (Vectra Cargo — Datos Sintéticos)
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -124,28 +124,28 @@ function initQuoteAndServices() {
   };
 
   const ROUTE_KM = {
-    "RTM-MAD": 1720, "RTM-MIL": 1060, "RTM-OSL": 1240, "RTM-WAW": 1190,
-    "HAM-MAD": 2120, "HAM-MIL": 1040, "HAM-OSL": 890, "HAM-WAW": 840,
-    "ANR-MAD": 1610, "ANR-MIL": 980, "ANR-OSL": 1310, "ANR-WAW": 1230,
-    "VLC-MAD": 360, "VLC-MIL": 1280, "VLC-OSL": 2740, "VLC-WAW": 2480,
+    "VLP-BUE": 1480, "VLP-BOG": 4210, "VLP-MTY": 6520, "VLP-SCL": 135,
+    "CLL-BUE": 3180, "CLL-BOG": 1910, "CLL-MTY": 4420, "CLL-SCL": 2480,
+    "ZLO-BUE": 7150, "ZLO-BOG": 3190, "ZLO-MTY": 960,  "ZLO-SCL": 6420,
+    "CTG-BUE": 5120, "CTG-BOG": 1060, "CTG-MTY": 2860, "CTG-SCL": 4680,
   };
 
   let activeMode = "road";
 
   function recalc() {
-    const o = originEl?.value || "RTM";
-    const d = destEl?.value || "MAD";
+    const o = originEl?.value || "VLP";
+    const d = destEl?.value || "BUE";
     const kg = Number(weightEl?.value || 12000);
-    const km = ROUTE_KM[`${o}-${d}`] || 1450;
+    const km = ROUTE_KM[`${o}-${d}`] || 1480;
     const meta = MODE_META[activeMode] || MODE_META.road;
 
-    const base = (520 + km * 0.74 + kg * 0.036) * meta.mult;
+    const base = (520 + km * 0.72 + kg * 0.036) * meta.mult;
     const low = Math.round(base / 20) * 20;
     const high = Math.round((base * 1.21) / 20) * 20;
     const co2 = ((km * kg * meta.co2Factor) / 1000).toFixed(2);
 
     if (weightDisp) weightDisp.textContent = `${kg.toLocaleString("en-US")} kg`;
-    if (priceOut) priceOut.textContent = `€${low.toLocaleString("en-US")} – €${high.toLocaleString("en-US")}`;
+    if (priceOut) priceOut.textContent = `$${low.toLocaleString("en-US")} – $${high.toLocaleString("en-US")}`;
     if (daysOut) daysOut.textContent = meta.days;
     if (co2Out) co2Out.textContent = `${co2} t`;
     if (modeTag) modeTag.textContent = meta.label;
@@ -172,7 +172,7 @@ function initQuoteAndServices() {
 
   form?.addEventListener("submit", (e) => {
     e.preventDefault();
-    const ref = `NL-2027-${Math.floor(1000 + Math.random() * 8999)}`;
+    const ref = `VC-2027-${Math.floor(1000 + Math.random() * 8999)}`;
     if (confirmEl) {
       confirmEl.textContent = `Cotización registrada · Ref ${ref} · Respuesta operativa en < 38 s.`;
     }
