@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "suite": "OpenDev UI Studio",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "repository": "https://github.com/hebertsb/opendev-ui-studio",
   "agents": [
     { "id": "antigravity", "name": "Antigravity", "target": "~/.gemini/config/plugins/opendev-ui-studio" },
@@ -222,10 +222,23 @@
       "number": 9,
       "name": "AI & DevOps Command",
       "category": "dashboard",
-      "status": "planned",
+      "status": "available",
       "phase": 3,
+      "skill": "skills/ai-devops-command",
+      "demoPath": "demos/09-ai-devops-command/index.html",
+      "media": {
+        "mp4": "assets/media/09-ai-devops-command/demo.mp4",
+        "webm": "assets/media/09-ai-devops-command/demo.webm",
+        "gif": "assets/media/09-ai-devops-command/demo-preview.gif",
+        "desktop": "assets/media/09-ai-devops-command/preview-desktop.png",
+        "mobile": "assets/media/09-ai-devops-command/preview-mobile.png",
+        "cover": "assets/media/09-ai-devops-command/cover-blade.png"
+      },
       "highlights": [
-        "Monitoreo de agentes, pipelines, radar en vivo y telemetría"
+        "Centro de control dual Día Técnico / Comando Nocturno + 3 acentos tácticos (Cian, Esmeralda, Índigo)",
+        "Radar Canvas interactivo de flota IA con nodos seleccionables, tráfico de paquetes y estados semánticos",
+        "Pipeline CI/CD de 5 etapas ejecutable en vivo con actualización de latencia P95 y trazas",
+        "Simulación de incidentes + auto-remediación en 1 clic, flota escalable y consola de logs filtrable"
       ]
     },
     {

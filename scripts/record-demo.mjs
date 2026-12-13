@@ -602,6 +602,68 @@ async function choreographSalesCrmSolar(page) {
   await page.waitForTimeout(600);
 }
 
+async function choreographAiDevopsCommand(page) {
+  // Acto 1: Ejecutar despliegue v4.9 en vivo (5 etapas CI/CD + Radar barriendo)
+  await page.waitForTimeout(260);
+  const deployBtn = await centerOf(page, "#deployBtn");
+  await page.mouse.move(deployBtn.x, deployBtn.y, { steps: 8 });
+  await page.mouse.click(deployBtn.x, deployBtn.y);
+  await page.waitForTimeout(1950);
+
+  // Acto 2: Simular incidente SRE en Kestrel-Router -> ver Radar & Sparkline en alerta -> Auto-remediar
+  const incBtn = await centerOf(page, "#incidentBtn");
+  await page.mouse.move(incBtn.x, incBtn.y, { steps: 7 });
+  await page.mouse.click(incBtn.x, incBtn.y);
+  await page.waitForTimeout(820);
+
+  const remBtn = await centerOf(page, "#incidentBtn");
+  await page.mouse.move(remBtn.x, remBtn.y, { steps: 6 });
+  await page.mouse.click(remBtn.x, remBtn.y);
+  await page.waitForTimeout(550);
+
+  // Acto 3: Bajar a Flota de Agentes + Consola de Trazas -> escalar Vega-SQL y filtrar DEPLOY
+  await smoothScrollTo(page, await sectionScrollY(page, "fleetSection", 88), 520);
+  await page.waitForTimeout(220);
+
+  const scaleSql = await centerOf(page, `[data-scale-id="ag-sql"]`);
+  await page.mouse.move(scaleSql.x, scaleSql.y, { steps: 7 });
+  await page.mouse.click(scaleSql.x, scaleSql.y);
+  await page.waitForTimeout(420);
+
+  const depFilter = await centerOf(page, `.filter-chip[data-log-filter="DEPLOY"]`);
+  await page.mouse.move(depFilter.x, depFilter.y, { steps: 7 });
+  await page.mouse.click(depFilter.x, depFilter.y);
+  await page.waitForTimeout(480);
+
+  const allFilter = await centerOf(page, `.filter-chip[data-log-filter="ALL"]`);
+  await page.mouse.move(allFilter.x, allFilter.y, { steps: 6 });
+  await page.mouse.click(allFilter.x, allFilter.y);
+  await page.waitForTimeout(260);
+
+  // Acto 4: Subir al centro de comando, probar acento Índigo + Modo Comando Nocturno
+  await smoothScrollTo(page, 0, 520);
+  const indDot = await centerOf(page, `.accent-dot[data-acento-id="indigo"]`);
+  await page.mouse.move(indDot.x, indDot.y, { steps: 7 });
+  await page.mouse.click(indDot.x, indDot.y);
+  await page.waitForTimeout(260);
+
+  const themeBtn = await centerOf(page, "#themeToggleBtn");
+  await page.mouse.move(themeBtn.x, themeBtn.y, { steps: 7 });
+  await page.mouse.click(themeBtn.x, themeBtn.y);
+  await page.waitForTimeout(950);
+
+  // Acto 5: Restaurar Cian Telemetría + Día Técnico para loop limpio
+  const cianDot = await centerOf(page, `.accent-dot[data-acento-id="cian"]`);
+  await page.mouse.move(cianDot.x, cianDot.y, { steps: 6 });
+  await page.mouse.click(cianDot.x, cianDot.y);
+  await page.waitForTimeout(160);
+  const themeBack = await centerOf(page, "#themeToggleBtn");
+  await page.mouse.move(themeBack.x, themeBack.y, { steps: 6 });
+  await page.mouse.click(themeBack.x, themeBack.y);
+  await page.mouse.move(640, 320, { steps: 10 });
+  await page.waitForTimeout(550);
+}
+
 const CHOREOGRAPHIES = {
   "01-chromatic-motion": choreographChromaticMotion,
   "02-corporate-precision": choreographCorporatePrecision,
@@ -611,6 +673,7 @@ const CHOREOGRAPHIES = {
   "06-playful-animated-studio": choreographPlayfulStudio,
   "07-fintech-cash-flow": choreographFintechCashFlow,
   "08-sales-crm-solar": choreographSalesCrmSolar,
+  "09-ai-devops-command": choreographAiDevopsCommand,
 };
 
 const runChoreography = CHOREOGRAPHIES[styleId];

@@ -12,7 +12,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/Licencia-MIT-2563EB?style=for-the-badge" alt="Licencia MIT" /></a>
   <img src="https://img.shields.io/badge/Agentes-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20Windsurf-059669?style=for-the-badge" alt="Multi-Agente" />
   <img src="https://img.shields.io/badge/Frameworks-React%20%7C%20Next%20%7C%20Vue%20%7C%20Angular%20%7C%20Astro%20%7C%20HTML-7C3AED?style=for-the-badge" alt="Multi-Framework" />
-  <img src="https://img.shields.io/badge/Estilos%20Disponibles-8%20%2F%2012%20(v1.7.0)-EA580C?style=for-the-badge" alt="Estilos Disponibles 8 de 12" />
+  <img src="https://img.shields.io/badge/Estilos%20Disponibles-9%20%2F%2012%20(v1.8.0)-0284C7?style=for-the-badge" alt="Estilos Disponibles 9 de 12" />
 </p>
 
 ---
@@ -161,6 +161,24 @@ Dashboard comercial luminoso cálido 100% sintético (**Solaris CRM**): **Anillo
 
 ---
 
+## Estilo #9 en Acción — AI & DevOps Command (Fase 3)
+
+Centro de control técnico 100% sintético (**Kestrel Ops**): **Radar Canvas interactivo de flota IA** con paquetes hacia el núcleo, **pipeline CI/CD ejecutable en 5 etapas**, **simulación de incidentes SRE con auto-remediación en 1 clic**, **curva de latencia P95 en vivo**, **flota escalable**, **consola de trazas filtrable**, **3 acentos tácticos** y **Modo Día Técnico / Comando Nocturno**:
+
+<p align="center">
+  <img src="assets/media/09-ai-devops-command/demo-preview.gif" alt="Demo interactiva de OpenDev UI Studio — Estilo #9 AI & DevOps Command" width="100%" />
+</p>
+
+<p align="center">
+  <a href="assets/media/09-ai-devops-command/demo.mp4"><strong>Ver video HD (MP4)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="assets/media/09-ai-devops-command/demo.webm"><strong>Video ligero (WebM)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="demos/09-ai-devops-command/index.html"><strong>Código fuente de la demo viva</strong></a> &nbsp;&middot;&nbsp;
+  <a href="assets/media/09-ai-devops-command/preview-desktop.png"><strong>Captura 1440px</strong></a> &nbsp;&middot;&nbsp;
+  <a href="assets/media/09-ai-devops-command/preview-mobile.png"><strong>Captura 393px</strong></a>
+</p>
+
+---
+
 ## Instalación en 1 Comando
 
 Los instaladores detectan automáticamente los agentes instalados en tu equipo (o te permiten elegir exactamente cuáles configurar) sin sobrescribir tus reglas previas gracias a bloques gestionados (`OPENDEV-UI-STUDIO:START/END`).
@@ -255,7 +273,7 @@ Definido de forma estructurada en [`catalog.json`](catalog.json) y [`PLAN_MAESTR
 | **06** | **Playful Animated Studio** | Web & Landing | **Disponible (v1.5.0 + Demo Viva + Video)** |
 | **07** | **Fintech & Cash Flow** | Dashboard | **Disponible (v1.6.0 + Demo Viva + Video)** |
 | **08** | **Sales CRM Solar** | Dashboard | **Disponible (v1.7.0 + Demo Viva + Video)** |
-| **09** | **AI & DevOps Command** | Dashboard | Fase 3 — Próximamente |
+| **09** | **AI & DevOps Command** | Dashboard | **Disponible (v1.8.0 + Demo Viva + Video)** |
 | **10** | **Retail / Bakery / POS** | Dashboard | Fase 3 — Próximamente |
 | **11** | **Logistics & Order Tracking** | Dashboard | Fase 3 — Próximamente |
 | **12** | **Interactive Software Sandbox** | Dashboard | Fase 3 — Próximamente |
@@ -314,6 +332,10 @@ npm run record:07
 # Estilo #8: Sales CRM Solar
 npm run verify:08
 npm run record:08
+
+# Estilo #9: AI & DevOps Command
+npm run verify:09
+npm run record:09
 ```
 
 ---
