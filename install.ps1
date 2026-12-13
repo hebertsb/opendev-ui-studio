@@ -149,7 +149,7 @@ if ($NormalizedAgents -contains "all") {
 
 try {
   Write-Host ""
-  Write-Info "OpenDev UI Studio v1.1.0 — Estilos #1 Chromatic Motion y #2 Corporate Precision"
+  Write-Info "OpenDev UI Studio v1.2.0 — Estilos #1 Chromatic Motion, #2 Corporate Precision y #3 Luxury Editorial"
   Write-Info ("Agentes seleccionados: " + ($Selected -join ", "))
   Write-Info ("Directorio de proyecto: " + $ProjectDir)
   if ($DryRun) { Write-Warn "Modo DryRun activo (no se modificarán archivos)." }
@@ -188,7 +188,7 @@ try {
           Get-ChildItem -Path (Join-Path $SourceRoot "skills") -Directory
         } else { @() }
         if ($Uninstall) {
-          foreach ($name in @("chromatic-motion-frontend", "corporate-precision-frontend")) {
+          foreach ($name in @("chromatic-motion-frontend", "corporate-precision-frontend", "luxury-editorial-frontend")) {
             $p = Join-Path $skillsBase $name
             if (Test-Path $p) {
               if ($DryRun) { Write-Ok "(DryRun) Eliminar $p" }
@@ -217,7 +217,7 @@ try {
           Get-ChildItem -Path (Join-Path $SourceRoot "skills") -Directory
         } else { @() }
         if ($Uninstall) {
-          foreach ($name in @("chromatic-motion-frontend", "corporate-precision-frontend")) {
+          foreach ($name in @("chromatic-motion-frontend", "corporate-precision-frontend", "luxury-editorial-frontend")) {
             $p = Join-Path $skillsBase $name
             if (Test-Path $p) {
               if ($DryRun) { Write-Ok "(DryRun) Eliminar $p" }

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es" data-edicion="marfil" data-acabado="champan">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenDev UI Studio — 03 · Luxury Editorial</title>
+  <meta name="description" content="Demo interactiva viva del Estilo #3 Luxury Editorial de OpenDev UI Studio: minimalismo de alto contraste, tipografía Cormorant Garamond, spotlight cinematográfico reactivo al cursor, índice editorial y comparador de cortina Marfil/Obsidiana." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="editorial-atmosphere" aria-hidden="true"></div>
+
+  <!-- Navegación minimalista de galería + 4 Acabados + Marfil/Obsidiana -->
+  <header class="topbar">
+    <div class="shell topbar__inner">
+      <a class="brand" href="#hero" aria-label="OpenDev UI Studio Luxury Editorial">
+        <span class="brand__monogram" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="34" height="34" fill="none">
+            <circle cx="18" cy="18" r="16" stroke="var(--metal)" stroke-width="1.3" />
+            <circle cx="18" cy="18" r="9.5" stroke="var(--ink)" stroke-width="1" stroke-opacity="0.55" />
+            <circle cx="18" cy="18" r="2.6" fill="var(--metal)" />
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">OpenDev UI Studio</span>
+          <span class="brand__edition">03 · LUXURY EDITORIAL</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación editorial">
+        <a href="#hero">Spotlight</a>
+        <a href="#chapters-section">Capítulos</a>
+        <a href="#compare-section">Comparador</a>
+        <a href="#specs-section">Calibración</a>
+      </nav>
+
+      <div class="topbar-controls">
+        <div class="finish-bar" role="group" aria-label="Acabados metálicos">
+          <button type="button" class="finish-chip is-active" data-finish="champan" aria-label="Acabado Champán">
+            <span class="finish-chip__dot" style="background:#B08D57"></span>
+            <span class="finish-chip__name">Champán</span>
+          </button>
+          <button type="button" class="finish-chip" data-finish="titanio" aria-label="Acabado Titanio">
+            <span class="finish-chip__dot" style="background:#6B7280"></span>
+            <span class="finish-chip__name">Titanio</span>
+          </button>
+          <button type="button" class="finish-chip" data-finish="zafiro" aria-label="Acabado Zafiro">
+            <span class="finish-chip__dot" style="background:#2E5AAC"></span>
+            <span class="finish-chip__name">Zafiro</span>
+          </button>
+          <button type="button" class="finish-chip" data-finish="esmeralda" aria-label="Acabado Esmeralda">
+            <span class="finish-chip__dot" style="background:#1F6F54"></span>
+            <span class="finish-chip__name">Esmeralda</span>
+          </button>
+        </div>
+
+        <button type="button" id="editionToggleBtn" class="edition-toggle">
+          <span class="edition-toggle__dot" aria-hidden="true"></span>
+          <span id="editionToggleLabel">Obsidiana</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO EDITORIAL + ESCENARIO SPOTLIGHT CINEMATOGRÁFICO -->
+    <section id="hero" class="hero shell reveal is-visible">
+      <div class="hero__copy">
+        <div class="editorial-kicker">
+          <span class="kicker-rule" aria-hidden="true"></span>
+          <span id="editionMetaLabel">EDICIÓN N° 03 · MARFIL GALERÍA · CHAMPÁN</span>
+        </div>
+
+        <h1 class="hero__title">
+          La precisión del silencio, <em>esculpida en luz.</em>
+        </h1>
+
+        <p class="hero__lead">
+          Minimalismo de alto contraste diseñado para lanzamientos flagship, arquitectura digital y productos de autor. Sin ruido visual: tipografía escultórica, filetes de 1px e iluminación especular que responde a cada movimiento del puntero.
+        </p>
+
+        <div class="hero__actions">
+          <a href="#compare-section" class="btn btn--solid magnetic-btn">
+            <span>Explorar comparador</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" /><path d="m13 6 6 6-6 6" />
+            </svg>
+          </a>
+          <button type="button" id="heroEditionBtn" class="btn btn--hairline magnetic-btn">
+            <span>Cambiar a Obsidiana</span>
+          </button>
+        </div>
+
+        <div class="hero-specs">
+          <div class="hero-spec">
+            <span class="hero-spec__val">0.02 mm</span>
+            <span class="hero-spec__label">Tolerancia visual</span>
+          </div>
+          <div class="hero-spec">
+            <span class="hero-spec__val">60 FPS</span>
+            <span class="hero-spec__label">Spotlight nativo</span>
+          </div>
+          <div class="hero-spec">
+            <span class="hero-spec__val">4 Acabados</span>
+            <span class="hero-spec__label">Metales color-mix</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Escenario Spotlight Cinematográfico de Producto -->
+      <div class="hero__stage">
+        <figure class="spotlight-chamber" id="spotlightStage">
+          <div class="chamber-head">
+            <span class="mono-micro">SPOTLIGHT DE ESTUDIO · REFLEXIÓN ESPECULAR</span>
+            <span class="mono-micro" id="lightAngleReadout">AZIMUT 38°</span>
+          </div>
+          <canvas id="spotlightCanvas" aria-label="Escenario spotlight interactivo con iluminación especular reactiva al cursor"></canvas>
+          <figcaption class="chamber-foot">
+            <span>Desliza el cursor para esculpir el reflejo metálico</span>
+            <span class="mono-micro" id="finishBadge">CHAMPÁN CEPILLADO</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: ÍNDICE EDITORIAL INTERACTIVO + VISOR ARQUITECTÓNICO -->
+    <section id="chapters-section" class="section shell reveal">
+      <div class="section-header">
+        <div>
+          <span class="mono-micro section-tag">MONOGRÁFICO DE DISEÑO</span>
+          <h2 class="section-title">Cuatro principios, <em>cero exceso.</em></h2>
+        </div>
+        <p class="section-intro">
+          Selecciona cada capítulo para inspeccionar su lámina arquitectónica en tiempo real y observar cómo la dirección de arte mantiene el foco absoluto en el producto.
+        </p>
+      </div>
+
+      <div class="editorial-split">
+        <div class="chapter-list" role="tablist" aria-label="Capítulos editoriales">
+          <button type="button" class="chapter-row is-active" role="tab" aria-selected="true" data-chapter="0">
+            <span class="chapter-row__num">01</span>
+            <span class="chapter-row__body">
+              <span class="chapter-row__title">Arquitectura de Luz</span>
+              <span class="chapter-row__desc">Iluminación direccional suave y reflejos metálicos calibrados sin halos neón estridentes.</span>
+            </span>
+            <span class="chapter-row__spec">LUM 94%</span>
+          </button>
+
+          <button type="button" class="chapter-row" role="tab" aria-selected="false" data-chapter="1">
+            <span class="chapter-row__num">02</span>
+            <span class="chapter-row__body">
+              <span class="chapter-row__title">Tipografía Escultórica</span>
+              <span class="chapter-row__desc">Contraste sereno entre Cormorant Garamond cursiva, sans geométrica y cotas monoespaciadas.</span>
+            </span>
+            <span class="chapter-row__spec">RATIO 1.618</span>
+          </button>
+
+          <button type="button" class="chapter-row" role="tab" aria-selected="false" data-chapter="2">
+            <span class="chapter-row__num">03</span>
+            <span class="chapter-row__body">
+              <span class="chapter-row__title">Micro-Física Silenciosa</span>
+              <span class="chapter-row__desc">Interpolación sedosa con amortiguación natural y pausa automática fuera del viewport.</span>
+            </span>
+            <span class="chapter-row__spec">EASE 650ms</span>
+          </button>
+
+          <button type="button" class="chapter-row" role="tab" aria-selected="false" data-chapter="3">
+            <span class="chapter-row__num">04</span>
+            <span class="chapter-row__body">
+              <span class="chapter-row__title">Materiales Adaptativos</span>
+              <span class="chapter-row__desc">Transición impecable entre edición Marfil Galería y Obsidiana Cinematográfica con 4 metales.</span>
+            </span>
+            <span class="chapter-row__spec">WCAG AA+</span>
+          </button>
+        </div>
+
+        <div class="chapter-plate">
+          <div class="chapter-plate__frame">
+            <canvas id="chapterCanvas" aria-label="Lámina arquitectónica del capítulo seleccionado"></canvas>
+          </div>
+          <div class="chapter-plate__meta">
+            <span class="mono-micro" id="plateNumber">LÁMINA 01 / 04</span>
+            <span class="plate-caption" id="plateCaption">Caústicas radiales y retícula de foco especular</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: COMPARADOR INTERACTIVO DE CORTINA (MARFIL VS OBSIDIANA) -->
+    <section id="compare-section" class="section shell reveal">
+      <div class="section-header">
+        <div>
+          <span class="mono-micro section-tag">ESTUDIO DE CONTRASTE</span>
+          <h2 class="section-title">Marfil Galería <em>vs.</em> Obsidiana Estudio</h2>
+        </div>
+
+        <div class="curtain-presets" role="group" aria-label="Posiciones rápidas del comparador">
+          <button type="button" class="preset-btn" data-split="24">24% Obsidiana</button>
+          <button type="button" class="preset-btn is-active" data-split="52">52% Equilibrio</button>
+          <button type="button" class="preset-btn" data-split="78">78% Marfil</button>
+        </div>
+      </div>
+
+      <div class="curtain-compare" id="curtainCompare" style="--split: 52%;">
+        <!-- Capa Base: Obsidiana Cinematográfica -->
+        <div class="curtain-layer curtain-layer--dark">
+          <div class="curtain-label curtain-label--right">EDICIÓN OBSIDIANA · ESTUDIO</div>
+          <svg class="curtain-art" viewBox="0 0 1100 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <radialGradient id="obsGlow" cx="50%" cy="50%" r="48%">
+                <stop offset="0%" stop-color="var(--metal-bright)" stop-opacity="0.34" />
+                <stop offset="55%" stop-color="var(--metal)" stop-opacity="0.09" />
+                <stop offset="100%" stop-color="#09090B" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <rect width="1100" height="440" fill="#0A0A0D" />
+            <rect width="1100" height="440" fill="url(#obsGlow)" />
+            <g stroke="rgba(243,239,230,0.14)" stroke-width="1" fill="none">
+              <line x1="0" y1="220" x2="1100" y2="220" />
+              <line x1="550" y1="0" x2="550" y2="440" />
+              <circle cx="550" cy="220" r="176" stroke-dasharray="4 6" />
+            </g>
+            <circle cx="550" cy="220" r="136" fill="#111116" stroke="var(--metal-bright)" stroke-width="2.2" />
+            <circle cx="550" cy="220" r="96" fill="none" stroke="rgba(243,239,230,0.28)" stroke-width="1.2" />
+            <circle cx="550" cy="220" r="46" fill="none" stroke="var(--metal)" stroke-width="1.6" />
+            <line x1="550" y1="220" x2="624" y2="152" stroke="var(--metal-bright)" stroke-width="2.4" stroke-linecap="round" />
+            <circle cx="550" cy="220" r="7" fill="var(--metal-bright)" />
+            <text x="760" y="196" fill="#F3EFE6" font-family="Cormorant Garamond, serif" font-size="38" font-style="italic">Contraste Nocturno</text>
+            <text x="760" y="228" fill="#A39D92" font-family="JetBrains Mono, monospace" font-size="13">FONDO #0A0A0C · LUZ RIM ESPECULAR</text>
+          </svg>
+        </div>
+
+        <!-- Capa Frontal Recortada: Marfil Galería -->
+        <div class="curtain-layer curtain-layer--light">
+          <div class="curtain-label curtain-label--left">EDICIÓN MARFIL · GALERÍA</div>
+          <svg class="curtain-art" viewBox="0 0 1100 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <radialGradient id="marfilGlow" cx="50%" cy="50%" r="48%">
+                <stop offset="0%" stop-color="var(--metal)" stop-opacity="0.22" />
+                <stop offset="62%" stop-color="#E7E0D2" stop-opacity="0.25" />
+                <stop offset="100%" stop-color="#F5F2EB" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <rect width="1100" height="440" fill="#F5F2EB" />
+            <rect width="1100" height="440" fill="url(#marfilGlow)" />
+            <g stroke="rgba(20,18,16,0.12)" stroke-width="1" fill="none">
+              <line x1="0" y1="220" x2="1100" y2="220" />
+              <line x1="550" y1="0" x2="550" y2="440" />
+              <circle cx="550" cy="220" r="176" stroke-dasharray="4 6" />
+            </g>
+            <circle cx="550" cy="220" r="136" fill="#FFFDF9" stroke="var(--metal)" stroke-width="2.2" />
+            <circle cx="550" cy="220" r="96" fill="none" stroke="rgba(20,18,16,0.22)" stroke-width="1.2" />
+            <circle cx="550" cy="220" r="46" fill="none" stroke="var(--metal)" stroke-width="1.6" />
+            <line x1="550" y1="220" x2="624" y2="152" stroke="#141210" stroke-width="2.4" stroke-linecap="round" />
+            <circle cx="550" cy="220" r="7" fill="var(--metal)" />
+            <text x="96" y="196" fill="#141210" font-family="Cormorant Garamond, serif" font-size="38" font-style="italic">Claridad Editorial</text>
+            <text x="96" y="228" fill="#5A534A" font-family="JetBrains Mono, monospace" font-size="13">FONDO #F5F2EB · TRAZO ARQUITECTÓNICO</text>
+          </svg>
+        </div>
+
+        <!-- Divisor arrastrable -->
+        <div class="curtain-divider" id="curtainHandle" role="slider" tabindex="0" aria-label="Deslizar comparador de luz Marfil y Obsidiana" aria-valuemin="12" aria-valuemax="88" aria-valuenow="52">
+          <span class="curtain-knob" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m9 18-6-6 6-6" /><path d="m15 6 6 6-6 6" />
+            </svg>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: CALIBRACIÓN MONOGRÁFICA (3 COLUMNAS CON FILETES DE 1PX) -->
+    <section id="specs-section" class="section shell reveal">
+      <div class="spec-grid">
+        <article class="spec-col">
+          <span class="mono-micro">01 · COMPOSICIÓN</span>
+          <h3 class="spec-col__title">Ritmo &amp; Vacío</h3>
+          <p>Proporciones amplias (<code>1420px</code>), márgenes generosos y separadores de <code>1px</code> que elevan el producto sin depender de tarjetas pesadas.</p>
+        </article>
+        <article class="spec-col">
+          <span class="mono-micro">02 · MOVIMIENTO</span>
+          <h3 class="spec-col__title">Curva Sedosa</h3>
+          <p>Transiciones calibradas en <code>cubic-bezier(0.22, 1, 0.36, 1)</code> con desaceleración larga y respeto estricto de <code>prefers-reduced-motion</code>.</p>
+        </article>
+        <article class="spec-col">
+          <span class="mono-micro">03 · PORTABILIDAD</span>
+          <h3 class="spec-col__title">Agnóstico al Stack</h3>
+          <p>Tokens CSS + Canvas limpio listos para Next.js, Astro, React, Vue, Angular, Svelte o HTML Vanilla en 1 comando de instalación.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer shell">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <strong>OpenDev UI Studio</strong>
+        <span>Estilo #3: Luxury Editorial · Licencia MIT</span>
+      </div>
+      <div class="footer__cmd">
+        <code id="installCmd">irm https://raw.githubusercontent.com/hebertsb/opendev-ui-studio/main/install.ps1 | iex</code>
+        <button type="button" class="btn btn--mini magnetic-btn" id="copyBtn">Copiar</button>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

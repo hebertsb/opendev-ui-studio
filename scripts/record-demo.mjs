@@ -254,9 +254,68 @@ async function choreographCorporatePrecision(page) {
   await page.waitForTimeout(450);
 }
 
+async function choreographLuxuryEditorial(page) {
+  // Acto 1: Esculpir el reflejo metálico en el Escenario Spotlight
+  const spot = await centerOf(page, "#spotlightStage");
+  for (let i = 0; i <= 16; i++) {
+    const a = (i / 16) * Math.PI * 1.5;
+    await page.mouse.move(spot.x + Math.cos(a) * 145, spot.y + Math.sin(a) * 115, { steps: 2 });
+    await page.waitForTimeout(32);
+  }
+
+  // Acto 2: Edición Obsidiana + Acabados Metálicos (Zafiro -> Esmeralda)
+  const edBtn = await centerOf(page, "#editionToggleBtn");
+  await page.mouse.move(edBtn.x, edBtn.y, { steps: 8 });
+  await page.mouse.click(edBtn.x, edBtn.y);
+  await page.waitForTimeout(750);
+
+  for (const [fin, pauseMs] of [["zafiro", 550], ["esmeralda", 550]]) {
+    const chip = await centerOf(page, `.finish-chip[data-finish="${fin}"]`);
+    await page.mouse.move(chip.x, chip.y, { steps: 7 });
+    await page.mouse.click(chip.x, chip.y);
+    await page.waitForTimeout(pauseMs);
+  }
+
+  // Acto 3: Índice Editorial Interactivo (Capítulos 02 -> 03 -> 04)
+  await smoothScrollTo(page, await sectionScrollY(page, "chapters-section", 76), 480);
+  await page.waitForTimeout(200);
+  for (const ch of [1, 2, 3]) {
+    const row = await centerOf(page, `.chapter-row[data-chapter="${ch}"]`);
+    await page.mouse.move(row.x, row.y, { steps: 7 });
+    await page.mouse.click(row.x, row.y);
+    await page.waitForTimeout(540);
+  }
+
+  // Acto 4: Comparador Interactivo de Cortina (Marfil vs Obsidiana)
+  await smoothScrollTo(page, await sectionScrollY(page, "compare-section", 84), 500);
+  await page.waitForTimeout(200);
+  const comp = await centerOf(page, "#curtainCompare");
+  const handle = await centerOf(page, "#curtainHandle");
+  await page.mouse.move(handle.x, handle.y, { steps: 7 });
+  await page.mouse.down();
+  await page.mouse.move(comp.box.x + comp.box.width * 0.22, comp.y, { steps: 12 });
+  await page.waitForTimeout(240);
+  await page.mouse.move(comp.box.x + comp.box.width * 0.80, comp.y, { steps: 14 });
+  await page.waitForTimeout(240);
+  await page.mouse.move(comp.box.x + comp.box.width * 0.52, comp.y, { steps: 10 });
+  await page.mouse.up();
+  await page.waitForTimeout(280);
+
+  // Acto 5: Regresar al Hero y restaurar Champán + Marfil
+  await smoothScrollTo(page, 0, 500);
+  const champ = await centerOf(page, `.finish-chip[data-finish="champan"]`);
+  await page.mouse.move(champ.x, champ.y, { steps: 7 });
+  await page.mouse.click(champ.x, champ.y);
+  const backMarfil = await centerOf(page, "#editionToggleBtn");
+  await page.mouse.move(backMarfil.x, backMarfil.y, { steps: 7 });
+  await page.mouse.click(backMarfil.x, backMarfil.y);
+  await page.waitForTimeout(450);
+}
+
 const CHOREOGRAPHIES = {
   "01-chromatic-motion": choreographChromaticMotion,
   "02-corporate-precision": choreographCorporatePrecision,
+  "03-luxury-editorial": choreographLuxuryEditorial,
 };
 
 const runChoreography = CHOREOGRAPHIES[styleId];

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "suite": "OpenDev UI Studio",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "repository": "https://github.com/hebertsb/opendev-ui-studio",
   "agents": [
     { "id": "antigravity", "name": "Antigravity", "target": "~/.gemini/config/plugins/opendev-ui-studio" },
@@ -75,10 +75,24 @@
       "number": 3,
       "name": "Luxury Editorial",
       "category": "web-landing",
-      "status": "planned",
+      "status": "available",
       "phase": 2,
+      "skill": "skills/luxury-editorial-frontend",
+      "demoPath": "demos/03-luxury-editorial/index.html",
+      "media": {
+        "mp4": "assets/media/03-luxury-editorial/demo.mp4",
+        "webm": "assets/media/03-luxury-editorial/demo.webm",
+        "gif": "assets/media/03-luxury-editorial/demo-preview.gif",
+        "desktop": "assets/media/03-luxury-editorial/preview-desktop.png",
+        "mobile": "assets/media/03-luxury-editorial/preview-mobile.png",
+        "cover": "assets/media/03-luxury-editorial/cover-blade.png"
+      },
       "highlights": [
-        "Minimalismo de alto contraste y spotlight cinematográfico"
+        "Edición dual Marfil Galería / Obsidiana Cinematográfica + 4 acabados metálicos",
+        "Tipografía escultórica Cormorant Garamond + Plus Jakarta Sans + JetBrains Mono",
+        "Escenario Spotlight de producto con iluminación especular reactiva al cursor",
+        "Comparador interactivo de cortina (Luz Día vs Estudio Nocturno)",
+        "Índice editorial numerado (01–04) con visor arquitectónico sincronizado"
       ]
     },
     {
