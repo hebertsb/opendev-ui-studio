@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro" data-lab="violeta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenDev UI Studio — 12 · Interactive Software Sandbox (FORMA FLOW)</title>
+  <meta name="description" content="Demo interactiva viva del Estilo #12 Interactive Software Sandbox de OpenDev UI Studio: workbench visual por nodos con cables SVG Bézier y paquetes de datos animados, escenarios reales, slider de umbral IA y consola JSON/Waterfall/cURL." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="lab-backdrop" aria-hidden="true"></div>
+
+  <div class="lab-shell">
+    <!-- BARRA SUPERIOR DEL WORKBENCH -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="34" height="34" fill="none">
+            <rect width="36" height="36" rx="10" fill="url(#formaGrad)" />
+            <rect x="8.5" y="13.5" width="7" height="7" rx="2" fill="#FFFFFF" />
+            <rect x="20.5" y="9.5" width="7" height="7" rx="2" fill="#FFFFFF" fill-opacity="0.92" />
+            <rect x="20.5" y="19.5" width="7" height="7" rx="2" fill="#38BDF8" />
+            <path d="M15.5 17h2.5c1 0 1.5-.8 1.5-2v-2h1M15.5 17h2.5c1 0 1.5.8 1.5 2v4h1" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="formaGrad" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#6D28D9" />
+                <stop offset="100%" stop-color="#06B6D4" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <div>
+          <strong class="brand__name">Forma Flow</strong>
+          <span class="brand__sub">12 · INTERACTIVE SOFTWARE SANDBOX</span>
+        </div>
+      </div>
+
+      <div class="scenario-tabs" role="tablist" aria-label="Escenarios de prueba">
+        <button type="button" class="scen-btn is-active" role="tab" aria-selected="true" data-scen="normal">Pedido Normal</button>
+        <button type="button" class="scen-btn" role="tab" aria-selected="false" data-scen="fraud">Riesgo Alto</button>
+        <button type="button" class="scen-btn" role="tab" aria-selected="false" data-scen="vip">VIP Express</button>
+      </div>
+
+      <div class="topbar__right">
+        <div class="lab-picker" role="group" aria-label="Paletas de laboratorio">
+          <button type="button" class="lab-dot is-active" data-lab-id="violeta" style="background:linear-gradient(135deg,#6D28D9,#06B6D4)" aria-label="Violeta Prisma"></button>
+          <button type="button" class="lab-dot" data-lab-id="esmeralda" style="background:linear-gradient(135deg,#059669,#14B8A6)" aria-label="Esmeralda API"></button>
+          <button type="button" class="lab-dot" data-lab-id="cobalto" style="background:linear-gradient(135deg,#2563EB,#6366F1)" aria-label="Cobalto Dev"></button>
+        </div>
+
+        <button type="button" class="btn btn--primary" id="runFlowBtn">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M6.5 4.8a1 1 0 0 1 1.52-.85l11.2 7.2a1 1 0 0 1 0 1.7l-11.2 7.2a1 1 0 0 1-1.52-.85V4.8Z"/></svg>
+          <span id="runFlowLabel">Ejecutar flujo</span>
+        </button>
+
+        <button type="button" class="theme-btn" id="themeToggleBtn" aria-label="Alternar Estudio Claro y Laboratorio Oscuro">
+          <span id="themeIcon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </span>
+          <span id="themeLabel">Oscuro</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- CINTA DE 4 KPIS DE EJECUCIÓN ALINEADOS -->
+    <section class="kpi-strip" aria-label="Métricas del sandbox">
+      <article class="kpi-tile">
+        <div class="kpi-tile__top">
+          <span class="eyebrow">ESTADO HTTP</span>
+          <span class="pill-ok" id="httpStatusPill">APROBADO</span>
+        </div>
+        <strong class="kpi-tile__val is-accent" id="kpiStatus">200 OK</strong>
+        <span class="kpi-tile__sub" id="kpiStatusSub">POST /v2/orders · Respuesta en vivo</span>
+      </article>
+
+      <article class="kpi-tile">
+        <div class="kpi-tile__top">
+          <span class="eyebrow">LATENCIA TOTAL</span>
+          <span class="pill-soft" id="runCountPill">1 corrida</span>
+        </div>
+        <strong class="kpi-tile__val" id="kpiLatency">84 ms</strong>
+        <span class="kpi-tile__sub">Suma real de los nodos ejecutados</span>
+      </article>
+
+      <article class="kpi-tile">
+        <div class="kpi-tile__top">
+          <span class="eyebrow">NODOS EJECUTADOS</span>
+          <span class="pill-ok" id="flowHealthPill">Flujo completo</span>
+        </div>
+        <strong class="kpi-tile__val" id="kpiNodes">4 / 4</strong>
+        <span class="kpi-tile__sub">Orquestación determinista con IA</span>
+      </article>
+
+      <article class="kpi-tile">
+        <div class="kpi-tile__top">
+          <span class="eyebrow">RIESGO EVALUADO</span>
+          <span class="pill-soft" id="thresholdPill">Umbral 0.45</span>
+        </div>
+        <strong class="kpi-tile__val" id="kpiRisk">0.14</strong>
+        <span class="kpi-tile__sub" id="kpiRiskSub">Por debajo del corte antifraude</span>
+      </article>
+    </section>
+
+    <!-- LIENZO INTERACTIVO DE NODOS + CABLES SVG ANIMADOS -->
+    <section class="panel flow-panel" id="flowSection">
+      <div class="panel__head panel__head--tight">
+        <div>
+          <span class="eyebrow">SANDBOX DE AUTOMATIZACIÓN · CLIC EN CUALQUIER NODO PARA INSPECCIONAR</span>
+          <h2>Flujo Visual de Procesamiento</h2>
+        </div>
+        <span class="live-chip" id="flowLiveChip">
+          <span class="pulse-dot"></span>
+          <span id="flowLiveText">LISTO · ESCENARIO NORMAL</span>
+        </span>
+      </div>
+
+      <div class="flow-board" id="flowBoard">
+        <svg class="flow-svg" id="flowSvg" aria-hidden="true"></svg>
+        <div class="nodes-grid" id="nodesGrid">
+          <!-- 4 nodos interactivos inyectados por app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKBENCH DIVIDIDO: INSPECTOR DE REGLAS + CONSOLA JSON / WATERFALL / cURL -->
+    <section class="workbench-grid">
+      <!-- INSPECTOR INTERACTIVO DE NODO Y REGLAS -->
+      <article class="panel inspector-panel" id="inspectorSection">
+        <div class="panel__head panel__head--tight">
+          <div>
+            <span class="eyebrow">CONFIGURACIÓN EN VIVO · ALTERA EL RESULTADO REAL</span>
+            <h2 id="inspectorTitle">Inspector · Filtro Antifraude IA</h2>
+          </div>
+          <span class="pill-soft" id="inspectorBadge">IA GUARD</span>
+        </div>
+
+        <div class="rule-card">
+          <div class="rule-row">
+            <div>
+              <strong>Filtro Antifraude IA activo</strong>
+              <small>Evalúa el riesgo antes de facturar y despachar</small>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="guardToggle" checked />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+
+          <div class="slider-block">
+            <div class="slider-head">
+              <span>Umbral máximo de riesgo permitido</span>
+              <strong id="thresholdValLabel">0.45</strong>
+            </div>
+            <input type="range" id="thresholdSlider" min="0.10" max="0.90" step="0.05" value="0.45" />
+            <div class="risk-meter">
+              <div class="risk-meter__fill" id="riskMeterFill" style="width:14%"></div>
+              <div class="risk-meter__cut" id="riskMeterCut" style="left:45%"></div>
+            </div>
+            <div class="risk-legend">
+              <span id="riskScoreTag">Score escenario actual: <strong>0.14</strong></span>
+              <span id="riskVerdictTag" class="is-ok">Aprobará automáticamente</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="payload-box">
+          <div class="payload-head">
+            <span class="eyebrow">PAYLOAD DE ENTRADA (SINTÉTICO)</span>
+            <span class="mono-tag" id="payloadEndpoint">POST /v2/orders</span>
+          </div>
+          <pre class="code-mini" id="payloadPreview"></pre>
+        </div>
+      </article>
+
+      <!-- CONSOLA DE SALIDA MULTI-PESTAÑA -->
+      <article class="panel output-panel" id="outputSection">
+        <div class="panel__head panel__head--tight">
+          <div>
+            <span class="eyebrow">RESPUESTA DEL SANDBOX EN TIEMPO REAL</span>
+            <h2>Salida &amp; Telemetría</h2>
+          </div>
+          <div class="out-tabs" role="tablist" aria-label="Formato de salida">
+            <button type="button" class="out-tab is-active" data-out-tab="json">JSON</button>
+            <button type="button" class="out-tab" data-out-tab="waterfall">Waterfall</button>
+            <button type="button" class="out-tab" data-out-tab="curl">cURL</button>
+          </div>
+        </div>
+
+        <div class="terminal-wrap" id="outputView">
+          <!-- Contenido dinámico JSON / Waterfall / cURL -->
+        </div>
+      </article>
+    </section>
+
+    <footer class="lab-footer">
+      <span><strong>OpenDev UI Studio</strong> · Estilo #12: Interactive Software Sandbox (Forma Flow · Datos Sintéticos)</span>
+      <div class="footer-cmd">
+        <code id="installCmd">irm https://raw.githubusercontent.com/hebertsb/opendev-ui-studio/main/install.ps1 | iex</code>
+        <button type="button" class="btn btn--mini" id="copyBtn">Copiar</button>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

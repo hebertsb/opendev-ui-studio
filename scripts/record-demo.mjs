@@ -784,6 +784,69 @@ async function choreographLogisticsTracking(page) {
   await page.waitForTimeout(540);
 }
 
+async function choreographInteractiveSandbox(page) {
+  // Acto 1: Ejecutar flujo en Escenario Normal -> paquetes luminosos viajando por los 3 cables SVG
+  await page.waitForTimeout(260);
+  const runBtn = await centerOf(page, "#runFlowBtn");
+  await page.mouse.move(runBtn.x, runBtn.y, { steps: 8 });
+  await page.mouse.click(runBtn.x, runBtn.y);
+  await page.waitForTimeout(1950);
+
+  // Acto 2: Cambiar a "Riesgo Alto" y ejecutar -> bloqueo 403 en vivo en Filtro Antifraude IA
+  const fraudTab = await centerOf(page, `.scen-btn[data-scen="fraud"]`);
+  await page.mouse.move(fraudTab.x, fraudTab.y, { steps: 7 });
+  await page.mouse.click(fraudTab.x, fraudTab.y);
+  await page.waitForTimeout(260);
+
+  await page.mouse.move(runBtn.x, runBtn.y, { steps: 7 });
+  await page.mouse.click(runBtn.x, runBtn.y);
+  await page.waitForTimeout(1100);
+
+  // Acto 3: Bajar al Inspector + Consola -> cambiar pestañas Waterfall -> cURL -> JSON
+  await smoothScrollTo(page, await sectionScrollY(page, "outputSection", 96), 500);
+  await page.waitForTimeout(220);
+
+  for (const tab of ["waterfall", "curl", "json"]) {
+    const tBtn = await centerOf(page, `.out-tab[data-out-tab="${tab}"]`);
+    await page.mouse.move(tBtn.x, tBtn.y, { steps: 6 });
+    await page.mouse.click(tBtn.x, tBtn.y);
+    await page.waitForTimeout(480);
+  }
+
+  // Acto 4: Subir, elegir VIP Express + Esmeralda API + Modo Laboratorio Oscuro + Ejecutar en vivo
+  await smoothScrollTo(page, 0, 500);
+  const vipTab = await centerOf(page, `.scen-btn[data-scen="vip"]`);
+  await page.mouse.move(vipTab.x, vipTab.y, { steps: 6 });
+  await page.mouse.click(vipTab.x, vipTab.y);
+  const esmDot = await centerOf(page, `.lab-dot[data-lab-id="esmeralda"]`);
+  await page.mouse.move(esmDot.x, esmDot.y, { steps: 6 });
+  await page.mouse.click(esmDot.x, esmDot.y);
+
+  const themeBtn = await centerOf(page, "#themeToggleBtn");
+  await page.mouse.move(themeBtn.x, themeBtn.y, { steps: 6 });
+  await page.mouse.click(themeBtn.x, themeBtn.y);
+  await page.waitForTimeout(280);
+
+  const runDark = await centerOf(page, "#runFlowBtn");
+  await page.mouse.move(runDark.x, runDark.y, { steps: 6 });
+  await page.mouse.click(runDark.x, runDark.y);
+  await page.waitForTimeout(1900);
+
+  // Acto 5: Restaurar Escenario Normal + Violeta Prisma + Estudio Claro para loop limpio
+  const normTab = await centerOf(page, `.scen-btn[data-scen="normal"]`);
+  await page.mouse.move(normTab.x, normTab.y, { steps: 6 });
+  await page.mouse.click(normTab.x, normTab.y);
+  const vioDot = await centerOf(page, `.lab-dot[data-lab-id="violeta"]`);
+  await page.mouse.move(vioDot.x, vioDot.y, { steps: 6 });
+  await page.mouse.click(vioDot.x, vioDot.y);
+  await page.waitForTimeout(140);
+  const themeBack = await centerOf(page, "#themeToggleBtn");
+  await page.mouse.move(themeBack.x, themeBack.y, { steps: 6 });
+  await page.mouse.click(themeBack.x, themeBack.y);
+  await page.mouse.move(640, 320, { steps: 10 });
+  await page.waitForTimeout(540);
+}
+
 const CHOREOGRAPHIES = {
   "01-chromatic-motion": choreographChromaticMotion,
   "02-corporate-precision": choreographCorporatePrecision,
@@ -796,6 +859,7 @@ const CHOREOGRAPHIES = {
   "09-ai-devops-command": choreographAiDevopsCommand,
   "10-retail-pos-warm": choreographRetailPosWarm,
   "11-logistics-order-tracking": choreographLogisticsTracking,
+  "12-interactive-software-sandbox": choreographInteractiveSandbox,
 };
 
 const runChoreography = CHOREOGRAPHIES[styleId];

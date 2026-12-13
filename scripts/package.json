@@ -26,7 +26,9 @@
     "verify:10": "node verify-visual.mjs 10-retail-pos-warm",
     "record:10": "node record-demo.mjs 10-retail-pos-warm",
     "verify:11": "node verify-visual.mjs 11-logistics-order-tracking",
-    "record:11": "node record-demo.mjs 11-logistics-order-tracking"
+    "record:11": "node record-demo.mjs 11-logistics-order-tracking",
+    "verify:12": "node verify-visual.mjs 12-interactive-software-sandbox",
+    "record:12": "node record-demo.mjs 12-interactive-software-sandbox"
   },
   "dependencies": {
     "ffmpeg-static": "^5.2.0",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "suite": "OpenDev UI Studio",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "repository": "https://github.com/hebertsb/opendev-ui-studio",
   "agents": [
     { "id": "antigravity", "name": "Antigravity", "target": "~/.gemini/config/plugins/opendev-ui-studio" },
@@ -294,10 +294,23 @@
       "number": 12,
       "name": "Interactive Software Sandbox",
       "category": "dashboard",
-      "status": "planned",
+      "status": "available",
       "phase": 3,
+      "skill": "skills/interactive-software-sandbox",
+      "demoPath": "demos/12-interactive-software-sandbox/index.html",
+      "media": {
+        "mp4": "assets/media/12-interactive-software-sandbox/demo.mp4",
+        "webm": "assets/media/12-interactive-software-sandbox/demo.webm",
+        "gif": "assets/media/12-interactive-software-sandbox/demo-preview.gif",
+        "desktop": "assets/media/12-interactive-software-sandbox/preview-desktop.png",
+        "mobile": "assets/media/12-interactive-software-sandbox/preview-mobile.png",
+        "cover": "assets/media/12-interactive-software-sandbox/cover-blade.png"
+      },
       "highlights": [
-        "Demo interactiva embebida de producto con simulador real y estados en vivo"
+        "Lienzo interactivo de automatización con 4 nodos conectados por cables SVG Bézier y paquetes luminosos en vivo",
+        "Motor real de ejecución con 3 escenarios (Normal, Riesgo Alto con bloqueo 403 en vivo y VIP Express)",
+        "Inspector de nodo con slider de umbral de riesgo e interruptor activo/inactivo en tiempo real",
+        "Salida multi-pestaña (JSON con sintaxis, Waterfall de latencia ms, cURL), 3 acentos y Modo Estudio / Oscuro"
       ]
     }
   ],
