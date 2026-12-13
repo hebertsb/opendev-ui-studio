@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es" data-colorway="volt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenDev UI Studio — 05 · Kinetic Sport (STRIDE LAB X9)</title>
+  <meta name="description" content="Demo interactiva viva del Estilo #5 Kinetic Sport de OpenDev UI Studio: producto atlético fotorrealista con micro-tilt 3D, tipografía condensada, diagonales dinámicas, 4 colorways deportivos y simulador de ritmo y cadencia." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800;1,900&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Barra superior deportiva + Selector de 4 Colorways -->
+  <header class="topbar">
+    <div class="shell topbar__inner">
+      <a class="brand" href="#hero" aria-label="STRIDE LAB — OpenDev UI Studio 05">
+        <span class="brand__badge" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="30" height="30" fill="none">
+            <rect width="32" height="32" rx="7" fill="var(--carbon)" />
+            <path d="M7 22L15 10H25L17 22H7Z" fill="var(--kinetic)" />
+          </svg>
+        </span>
+        <span class="brand__copy">
+          <span class="brand__name">STRIDE LAB</span>
+          <span class="brand__tag">05 · KINETIC SPORT</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación deportiva">
+        <a href="#hero">Modelo X9</a>
+        <a href="#tech-section">Ingeniería</a>
+        <a href="#track-section">Pista</a>
+        <a href="#pace-section">Simulador</a>
+      </nav>
+
+      <div class="topbar__right">
+        <div class="colorway-bar" role="group" aria-label="Selector de 4 colorways deportivos">
+          <button type="button" class="cw-btn is-active" data-cw="volt">
+            <span class="cw-dot" style="background:#B9FF1E"></span>
+            <span>Volt</span>
+          </button>
+          <button type="button" class="cw-btn" data-cw="solar">
+            <span class="cw-dot" style="background:#FF5A1F"></span>
+            <span>Solar</span>
+          </button>
+          <button type="button" class="cw-btn" data-cw="hyper">
+            <span class="cw-dot" style="background:#00D4FF"></span>
+            <span>Hyper</span>
+          </button>
+          <button type="button" class="cw-btn" data-cw="crimson">
+            <span class="cw-dot" style="background:#FF2442"></span>
+            <span>Crimson</span>
+          </button>
+        </div>
+        <a href="#pace-section" class="btn btn--kinetic">Simular ritmo</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO CINÉTICO CON PRODUCTO FOTORREALISTA + MICRO-TILT 3D -->
+    <section id="hero" class="hero-sport">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker">
+            <span class="skew-tag">EDICIÓN X9 CARBON</span>
+            <span class="mono-meta" id="colorwayLabel">COLORWAY: VOLT LIME</span>
+          </div>
+
+          <h1 class="hero-title">
+            ROMPE TU <em>MEJOR PARCIAL.</em>
+          </h1>
+
+          <p class="hero-lead">
+            Placa de carbono de doble curvatura, espuma reactiva de 184 gramos y geometría de propulsión calibrada para cada zancada. Mueve el cursor sobre el prototipo para inspeccionar su ángulo 3D.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#pace-section" class="btn btn--kinetic btn--lg">
+              <span>Calcular ganancia</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" /><path d="m13 6 6 6-6 6" />
+              </svg>
+            </a>
+            <button type="button" id="cycleCwBtn" class="btn btn--carbon btn--lg">
+              <span>Cambiar colorway</span>
+            </button>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="h-metric">
+              <strong>184 g</strong>
+              <span>Peso total (Talla 42)</span>
+            </div>
+            <div class="h-metric">
+              <strong>92.4%</strong>
+              <span>Retorno elástico</span>
+            </div>
+            <div class="h-metric">
+              <strong>8 mm</strong>
+              <span>Drop competitivo</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Escenario Fotorrealista con Tilt 3D + Hotspots Interactivos -->
+        <div class="hero-stage" id="shoeStage">
+          <div class="stage-bg-type" id="stageBgType" aria-hidden="true">STRIDE X9</div>
+
+          <div class="shoe-float-wrap" id="shoeTiltTarget">
+            <img
+              src="./assets/kinetic-shoe-studio.jpg"
+              alt="Prototipo fotorrealista de zapatilla de maratón con placa de carbono sobre fondo de estudio"
+              class="shoe-img"
+              width="1408"
+              height="768"
+            />
+          </div>
+
+          <!-- Selectores de zona técnica -->
+          <div class="hotspot-strip" role="tablist" aria-label="Zonas técnicas del prototipo">
+            <button type="button" class="hs-btn is-active" role="tab" aria-selected="true" data-zone="plate">
+              <span>01</span> Placa Carbono
+            </button>
+            <button type="button" class="hs-btn" role="tab" aria-selected="false" data-zone="foam">
+              <span>02</span> Espuma Nitro
+            </button>
+            <button type="button" class="hs-btn" role="tab" aria-selected="false" data-zone="mesh">
+              <span>03</span> Malla Aero
+            </button>
+          </div>
+
+          <div class="zone-readout" id="zoneReadout" aria-live="polite">
+            <strong id="zoneTitle">Placa de Carbono Split-Curve</strong>
+            <span id="zoneDesc">Rigidez torsional longitudinal que impulsa el despegue en cada transición del antepié.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CINTA CINÉTICA DIAGONAL INFINITA (PAUSABLE AL HOVER) -->
+    <section class="ticker-band" aria-label="Especificaciones cinéticas">
+      <div class="ticker-strip">
+        <div class="ticker-track">
+          <span>184 GRAMOS</span><i>/</i>
+          <span>PLACA CARBONO 3K</span><i>/</i>
+          <span>RETORNO 92.4%</span><i>/</i>
+          <span>DROP 8 MM</span><i>/</i>
+          <span>TRACCIÓN EN MOJADO</span><i>/</i>
+          <span>TESTADO EN TÚNEL AERO</span><i>/</i>
+          <span>184 GRAMOS</span><i>/</i>
+          <span>PLACA CARBONO 3K</span><i>/</i>
+          <span>RETORNO 92.4%</span><i>/</i>
+          <span>DROP 8 MM</span><i>/</i>
+          <span>TRACCIÓN EN MOJADO</span><i>/</i>
+          <span>TESTADO EN TÚNEL AERO</span><i>/</i>
+        </div>
+      </div>
+    </section>
+
+    <!-- INGENIERÍA EN 3 TARJETAS DE ALTO CONTRASTE -->
+    <section id="tech-section" class="section shell reveal">
+      <div class="section-head">
+        <div>
+          <span class="mono-meta section-eyebrow">ARQUITECTURA DE VELOCIDAD</span>
+          <h2 class="section-title">DISEÑADA PARA <em>DECISIÓN EN MILISEGUNDOS.</em></h2>
+        </div>
+        <span class="skew-tag skew-tag--dark">LABORATORIO BIOMECÁNICO</span>
+      </div>
+
+      <div class="tech-grid">
+        <article class="tech-card">
+          <div class="tech-card__top">
+            <span class="tech-num">01</span>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
+          </div>
+          <h3>PROPULSIÓN LINEAL</h3>
+          <p>Curvatura delantera en 14 grados que acorta el tiempo de contacto contra el asfalto a ritmos sub-3:30/km.</p>
+          <div class="tech-bar"><span style="width:94%"></span></div>
+        </article>
+
+        <article class="tech-card">
+          <div class="tech-card__top">
+            <span class="tech-num">02</span>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          </div>
+          <h3>ESTABILIDAD EN CURVA</h3>
+          <p>Base ensanchada de talón con compuesto micro-adherente probado sobre pista húmeda y curvas cerradas.</p>
+          <div class="tech-bar"><span style="width:88%"></span></div>
+        </article>
+
+        <article class="tech-card">
+          <div class="tech-card__top">
+            <span class="tech-num">03</span>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+          </div>
+          <h3>VENTILACIÓN ACTIVA</h3>
+          <p>Tejido monofilamento hidrofóbico que evacua humedad en carrera sin añadir peso muerto en maratón.</p>
+          <div class="tech-bar"><span style="width:91%"></span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TOMA FOTORREALISTA DE PISTA NOCTURNA CON CORTE DIAGONAL -->
+    <section id="track-section" class="track-band reveal">
+      <div class="track-media" aria-hidden="true">
+        <img src="./assets/kinetic-track-motion.jpg" alt="Velocista saliendo desde tacos de partida sobre pista nocturna iluminada" class="track-img" />
+        <div class="track-scrim"></div>
+      </div>
+
+      <div class="shell track-content">
+        <div class="track-copy">
+          <span class="skew-tag">PRUEBA EN PISTA HÚMEDA</span>
+          <h2 class="track-title">TRACCIÓN TOTAL BAJO PRESIÓN.</h2>
+          <p class="track-desc">
+            Cada compuesto se valida con sensores de fuerza plantar a 1,000 Hz en condiciones reales de lluvia, noche y asfalto abrasivo.
+          </p>
+        </div>
+
+        <div class="track-splits" aria-label="Parciales sintéticos de prueba">
+          <div class="split-box">
+            <span>0–100 M</span>
+            <strong>10.18 s</strong>
+          </div>
+          <div class="split-box">
+            <span>CONTACTO</span>
+            <strong>168 ms</strong>
+          </div>
+          <div class="split-box">
+            <span>IMPULSO</span>
+            <strong>+4.2%</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIMULADOR INTERACTIVO DE RITMO, CADENCIA Y GANANCIA -->
+    <section id="pace-section" class="pace-band reveal">
+      <div class="shell pace-grid">
+        <div class="pace-copy">
+          <span class="mono-meta section-eyebrow">TELEMETRÍA EN VIVO</span>
+          <h2 class="section-title">SIMULADOR DE <em>RITMO &amp; ZANCADA.</em></h2>
+          <p class="pace-desc">
+            Selecciona tu distancia objetivo y tu ritmo medio para proyectar marca final, cadencia óptima y ganancia estimada con placa de carbono.
+          </p>
+
+          <div class="telemetry-bars" aria-label="Indicadores biométricos proyectados">
+            <div class="tbar-item">
+              <div class="tbar-head"><span>Retorno energético</span><strong id="energyVal">92%</strong></div>
+              <div class="tbar-track"><div class="tbar-fill" id="energyFill" style="width:92%"></div></div>
+            </div>
+            <div class="tbar-item">
+              <div class="tbar-head"><span>Eficiencia de cadencia</span><strong id="cadencePct">88%</strong></div>
+              <div class="tbar-track"><div class="tbar-fill" id="cadenceFill" style="width:88%"></div></div>
+            </div>
+            <div class="tbar-item">
+              <div class="tbar-head"><span>Índice de propulsión</span><strong id="propulsionVal">95%</strong></div>
+              <div class="tbar-track"><div class="tbar-fill" id="propulsionFill" style="width:95%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pace-console">
+          <div class="console-head">
+            <h3>Configura tu sesión</h3>
+            <span class="mono-meta" id="distBadge">21.1 KM · MEDIA MARATÓN</span>
+          </div>
+
+          <div class="dist-tabs" role="group" aria-label="Distancia de carrera">
+            <button type="button" class="dist-btn" data-km="5" data-label="5 KM · VELOCIDAD">5K</button>
+            <button type="button" class="dist-btn" data-km="10" data-label="10 KM · RUTA">10K</button>
+            <button type="button" class="dist-btn is-active" data-km="21.0975" data-label="21.1 KM · MEDIA MARATÓN">21K</button>
+            <button type="button" class="dist-btn" data-km="42.195" data-label="42.2 KM · MARATÓN">42K</button>
+          </div>
+
+          <label class="pace-slider-wrap">
+            <span class="pace-slider-top">
+              <span>Ritmo objetivo</span>
+              <strong id="paceDisplay">4:05 /km</strong>
+            </span>
+            <input type="range" id="paceSlider" min="180" max="360" step="5" value="245" />
+          </label>
+
+          <div class="console-outputs" aria-live="polite">
+            <div class="out-card out-card--main">
+              <span>Tiempo proyectado</span>
+              <strong id="finishTimeOut">1:26:08</strong>
+            </div>
+            <div class="out-card">
+              <span>Cadencia</span>
+              <strong id="cadenceOut">184 spm</strong>
+            </div>
+            <div class="out-card">
+              <span>Ahorro est.</span>
+              <strong id="gainOut">-2m 18s</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer shell">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <strong>OpenDev UI Studio</strong>
+        <span>Estilo #5: Kinetic Sport (STRIDE LAB · Datos Sintéticos) · Licencia MIT</span>
+      </div>
+      <div class="footer__cmd">
+        <code id="installCmd">irm https://raw.githubusercontent.com/hebertsb/opendev-ui-studio/main/install.ps1 | iex</code>
+        <button type="button" class="btn btn--mini" id="copyBtn">Copiar</button>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

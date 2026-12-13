@@ -12,7 +12,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/Licencia-MIT-2563EB?style=for-the-badge" alt="Licencia MIT" /></a>
   <img src="https://img.shields.io/badge/Agentes-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20Windsurf-059669?style=for-the-badge" alt="Multi-Agente" />
   <img src="https://img.shields.io/badge/Frameworks-React%20%7C%20Next%20%7C%20Vue%20%7C%20Angular%20%7C%20Astro%20%7C%20HTML-7C3AED?style=for-the-badge" alt="Multi-Framework" />
-  <img src="https://img.shields.io/badge/Estilos%20Disponibles-4%20%2F%2012%20(v1.3.0)-EC4899?style=for-the-badge" alt="Estilos Disponibles 4 de 12" />
+  <img src="https://img.shields.io/badge/Estilos%20Disponibles-5%20%2F%2012%20(v1.4.0)-EC4899?style=for-the-badge" alt="Estilos Disponibles 5 de 12" />
 </p>
 
 ---
@@ -85,6 +85,24 @@ Demo realista inspirada en interfaces ligadas a la función real del software: *
   <a href="demos/04-thematic-realism/index.html"><strong>Código fuente de la demo viva</strong></a> &nbsp;&middot;&nbsp;
   <a href="assets/media/04-thematic-realism/preview-desktop.png"><strong>Captura 1440px</strong></a> &nbsp;&middot;&nbsp;
   <a href="assets/media/04-thematic-realism/preview-mobile.png"><strong>Captura 393px</strong></a>
+</p>
+
+---
+
+## Estilo #5 en Acción — Kinetic Sport
+
+Demo deportiva de alta energía con marca y telemetría 100% sintéticas (**STRIDE LAB X9**): **zapatilla de competición fotorrealista con micro-tilt 3D y cambio de colorway en vivo** (`Volt`, `Solar`, `Hyper`, `Crimson`), **cinta cinética diagonal pausable**, **toma nocturna de pista** y **simulador interactivo de ritmo y zancada (5K–42K)**:
+
+<p align="center">
+  <img src="assets/media/05-kinetic-sport/demo-preview.gif" alt="Demo interactiva de OpenDev UI Studio — Estilo #5 Kinetic Sport" width="100%" />
+</p>
+
+<p align="center">
+  <a href="assets/media/05-kinetic-sport/demo.mp4"><strong>Ver video HD (MP4)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="assets/media/05-kinetic-sport/demo.webm"><strong>Video ligero (WebM)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="demos/05-kinetic-sport/index.html"><strong>Código fuente de la demo viva</strong></a> &nbsp;&middot;&nbsp;
+  <a href="assets/media/05-kinetic-sport/preview-desktop.png"><strong>Captura 1440px</strong></a> &nbsp;&middot;&nbsp;
+  <a href="assets/media/05-kinetic-sport/preview-mobile.png"><strong>Captura 393px</strong></a>
 </p>
 
 ---
@@ -179,7 +197,7 @@ Definido de forma estructurada en [`catalog.json`](catalog.json) y [`PLAN_MAESTR
 | **02** | **Corporate Precision** | Web & Landing | **Disponible (v1.1.0 + Demo Viva + Video)** |
 | **03** | **Luxury Editorial** | Web & Landing | **Disponible (v1.2.0 + Demo Viva + Video)** |
 | **04** | **Thematic Realism (2027)** | Web & Landing | **Disponible (v1.3.0 + Demo Viva + Video)** |
-| **05** | **Kinetic Sport** | Web & Landing | Fase 2 — Próximamente |
+| **05** | **Kinetic Sport** | Web & Landing | **Disponible (v1.4.0 + Demo Viva + Video)** |
 | **06** | **Playful Animated Studio** | Web & Landing | Fase 2 — Próximamente (X-Ray, Gooey Blob, Draggable Cards) |
 | **07** | **Fintech & Cash Flow** | Dashboard | Fase 3 — Próximamente (Odometer, Freeze Card 3D) |
 | **08** | **Sales CRM Solar** | Dashboard | Fase 3 — Próximamente |
@@ -226,6 +244,10 @@ npm run record:03
 # Estilo #4: Thematic Realism (2027)
 npm run verify:04
 npm run record:04
+
+# Estilo #5: Kinetic Sport
+npm run verify:05
+npm run record:05
 ```
 
 ---

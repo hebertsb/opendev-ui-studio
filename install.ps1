@@ -149,7 +149,7 @@ if ($NormalizedAgents -contains "all") {
 
 try {
   Write-Host ""
-  Write-Info "OpenDev UI Studio v1.3.0 — 4 Estilos Disponibles (Catálogo de 12)"
+  Write-Info "OpenDev UI Studio v1.4.0 — 5 Estilos Disponibles (Catálogo de 12)"
   Write-Info ("Agentes seleccionados: " + ($Selected -join ", "))
   Write-Info ("Directorio de proyecto: " + $ProjectDir)
   if ($DryRun) { Write-Warn "Modo DryRun activo (no se modificarán archivos)." }
@@ -188,7 +188,7 @@ try {
           Get-ChildItem -Path (Join-Path $SourceRoot "skills") -Directory
         } else { @() }
         if ($Uninstall) {
-          foreach ($name in @("chromatic-motion-frontend", "corporate-precision-frontend", "luxury-editorial-frontend", "thematic-realism-frontend")) {
+          foreach ($name in @("chromatic-motion-frontend", "corporate-precision-frontend", "luxury-editorial-frontend", "thematic-realism-frontend", "kinetic-sport-frontend")) {
             $p = Join-Path $skillsBase $name
             if (Test-Path $p) {
               if ($DryRun) { Write-Ok "(DryRun) Eliminar $p" }
@@ -217,7 +217,7 @@ try {
           Get-ChildItem -Path (Join-Path $SourceRoot "skills") -Directory
         } else { @() }
         if ($Uninstall) {
-          foreach ($name in @("chromatic-motion-frontend", "corporate-precision-frontend", "luxury-editorial-frontend", "thematic-realism-frontend")) {
+          foreach ($name in @("chromatic-motion-frontend", "corporate-precision-frontend", "luxury-editorial-frontend", "thematic-realism-frontend", "kinetic-sport-frontend")) {
             $p = Join-Path $skillsBase $name
             if (Test-Path $p) {
               if ($DryRun) { Write-Ok "(DryRun) Eliminar $p" }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "suite": "OpenDev UI Studio",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "repository": "https://github.com/hebertsb/opendev-ui-studio",
   "agents": [
     { "id": "antigravity", "name": "Antigravity", "target": "~/.gemini/config/plugins/opendev-ui-studio" },
@@ -125,10 +125,23 @@
       "number": 5,
       "name": "Kinetic Sport",
       "category": "web-landing",
-      "status": "planned",
+      "status": "available",
       "phase": 2,
+      "skill": "skills/kinetic-sport-frontend",
+      "demoPath": "demos/05-kinetic-sport/index.html",
+      "media": {
+        "mp4": "assets/media/05-kinetic-sport/demo.mp4",
+        "webm": "assets/media/05-kinetic-sport/demo.webm",
+        "gif": "assets/media/05-kinetic-sport/demo-preview.gif",
+        "desktop": "assets/media/05-kinetic-sport/preview-desktop.png",
+        "mobile": "assets/media/05-kinetic-sport/preview-mobile.png",
+        "cover": "assets/media/05-kinetic-sport/cover-blade.png"
+      },
       "highlights": [
-        "Diagonales dinámicas, tipografía condensada y micro-interacciones rápidas"
+        "4 colorways deportivos de alto contraste (Volt Lime, Solar Orange, Hyper Cyan, Crimson)",
+        "Producto atlético fotorrealista con micro-tilt 3D y parallax sobre tipografía condensada",
+        "Cinta cinética diagonal infinita pausable + toma fotorrealista de pista nocturna",
+        "Simulador interactivo de ritmo de carrera (5K–42K), cadencia y retorno de energía"
       ]
     },
     {

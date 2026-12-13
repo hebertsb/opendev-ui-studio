@@ -12,7 +12,9 @@
     "verify:03": "node verify-visual.mjs 03-luxury-editorial",
     "record:03": "node record-demo.mjs 03-luxury-editorial",
     "verify:04": "node verify-visual.mjs 04-thematic-realism",
-    "record:04": "node record-demo.mjs 04-thematic-realism"
+    "record:04": "node record-demo.mjs 04-thematic-realism",
+    "verify:05": "node verify-visual.mjs 05-kinetic-sport",
+    "record:05": "node record-demo.mjs 05-kinetic-sport"
   },
   "dependencies": {
     "ffmpeg-static": "^5.2.0",

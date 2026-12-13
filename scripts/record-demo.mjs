@@ -362,11 +362,69 @@ async function choreographThematicRealism(page) {
   await page.waitForTimeout(450);
 }
 
+async function choreographKineticSport(page) {
+  // Acto 1: Micro-tilt 3D sobre la zapatilla + explorar zonas técnicas
+  const stage = await centerOf(page, "#shoeStage");
+  await page.mouse.move(stage.x - 140, stage.y - 50, { steps: 10 });
+  await page.mouse.move(stage.x + 150, stage.y + 40, { steps: 12 });
+  await page.mouse.move(stage.x, stage.y, { steps: 8 });
+
+  for (const z of ["foam", "mesh"]) {
+    const btn = await centerOf(page, `.hs-btn[data-zone="${z}"]`);
+    await page.mouse.move(btn.x, btn.y, { steps: 7 });
+    await page.mouse.click(btn.x, btn.y);
+    await page.waitForTimeout(420);
+  }
+
+  // Acto 2: Cambiar colorways deportivos (Solar -> Hyper -> Crimson)
+  for (const [cw, ms] of [["solar", 550], ["hyper", 550], ["crimson", 550]]) {
+    const cbtn = await centerOf(page, `.cw-btn[data-cw="${cw}"]`);
+    await page.mouse.move(cbtn.x, cbtn.y, { steps: 7 });
+    await page.mouse.click(cbtn.x, cbtn.y);
+    await page.waitForTimeout(ms);
+  }
+
+  // Acto 3: Cinta cinética + Ingeniería + Pista nocturna
+  await smoothScrollTo(page, await sectionScrollY(page, "tech-section", 76), 540);
+  await page.waitForTimeout(450);
+  await smoothScrollTo(page, await sectionScrollY(page, "track-section", 72), 620);
+  await page.waitForTimeout(680);
+
+  // Acto 4: Simulador de Ritmo & Zancada (42K -> mover ritmo -> 10K)
+  await smoothScrollTo(page, await sectionScrollY(page, "pace-section", 76), 620);
+  await page.waitForTimeout(220);
+
+  const d42 = await centerOf(page, `.dist-btn[data-km="42.195"]`);
+  await page.mouse.move(d42.x, d42.y, { steps: 7 });
+  await page.mouse.click(d42.x, d42.y);
+  await page.waitForTimeout(400);
+
+  const slider = await centerOf(page, "#paceSlider");
+  await page.mouse.move(slider.x, slider.y, { steps: 6 });
+  await page.mouse.down();
+  await page.mouse.move(slider.box.x + slider.box.width * 0.22, slider.y, { steps: 10 });
+  await page.mouse.up();
+  await page.waitForTimeout(550);
+
+  const d10 = await centerOf(page, `.dist-btn[data-km="10"]`);
+  await page.mouse.move(d10.x, d10.y, { steps: 7 });
+  await page.mouse.click(d10.x, d10.y);
+  await page.waitForTimeout(550);
+
+  // Acto 5: Regresar al Hero y restaurar Volt Lime
+  await smoothScrollTo(page, 0, 620);
+  const voltBtn = await centerOf(page, `.cw-btn[data-cw="volt"]`);
+  await page.mouse.move(voltBtn.x, voltBtn.y, { steps: 7 });
+  await page.mouse.click(voltBtn.x, voltBtn.y);
+  await page.waitForTimeout(420);
+}
+
 const CHOREOGRAPHIES = {
   "01-chromatic-motion": choreographChromaticMotion,
   "02-corporate-precision": choreographCorporatePrecision,
   "03-luxury-editorial": choreographLuxuryEditorial,
   "04-thematic-realism": choreographThematicRealism,
+  "05-kinetic-sport": choreographKineticSport,
 };
 
 const runChoreography = CHOREOGRAPHIES[styleId];
